@@ -160,6 +160,12 @@
     .series-item, .series-item img, .reveal{ transition:none !important; transform:none !important; opacity:1 !important; filter:none !important; }
     .series-track{ scroll-behavior:auto; }
   }
+  /* image protection (deterrent) */
+  .series-item, .lb, .poster-frame, .hero{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+  .series-item img, .lb img, .poster-frame img{ -webkit-user-drag:none; user-drag:none; pointer-events:none; }
+  .series-item::before{ content:""; position:absolute; inset:0; z-index:1; }
+  .lb-shield{ position:absolute; inset:0; z-index:0; }
+  .lb button, .lb-cap{ z-index:1; }
 </style>
 </head>
 <body>
@@ -184,8 +190,8 @@
 
   <section id="obras">
     <h2>The work on show</h2>
-    <div class="poster-frame">
-      <img src="https://CrisMaturana.b-cdn.net/Expo/Crowfunding/Expo-vietnacreativeawards.jpg" alt="Cristobal Maturana — Featured Creative Works, Vietnam Creative Awards">
+    <div class="poster-frame" oncontextmenu="return false;">
+      <img draggable="false" src="https://CrisMaturana.b-cdn.net/Expo/Crowfunding/Expo-vietnacreativeawards.jpg" alt="Cristobal Maturana — Featured Creative Works, Vietnam Creative Awards">
     </div>
     <div class="works-list">
       <div class="work-row"><span class="work-title">Shared Laughter</span><span class="work-meta">2026 · 60×40 cm</span></div>
@@ -202,9 +208,9 @@
       <div class="series-nav"><span class="series-count">01 / 03</span><button class="series-btn series-prev" aria-label="Previous">←</button><button class="series-btn series-next" aria-label="Next">→</button></div>
     </div>
     <div class="series-track" role="region" aria-label="The photographs">
-        <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-hand-on-cheek-laughing-portrait-hoi-an-vietnam-cris-maturana-3165.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-hand-on-cheek-laughing-portrait-hoi-an-vietnam-cris-maturana-3165.jpg" alt="Shared Laughter — Elderly woman laughing with her hand on her cheek, portrait in Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"><span class="series-cap">Shared Laughter · 2026</span></a>
-        <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/hands-preparing-betel-quid-documentary-hoi-an-vietnam-cris-maturana-3196.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/hands-preparing-betel-quid-documentary-hoi-an-vietnam-cris-maturana-3196.jpg" alt="Hands That Prepare — Hands of an elderly woman preparing a betel quid, documentary photography in Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"><span class="series-cap">Hands That Prepare · 2026</span></a>
-        <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-street-vendor-vegetables-market-hoi-an-vietnam-cris-maturana-3174.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-street-vendor-vegetables-market-hoi-an-vietnam-cris-maturana-3174.jpg" alt="Waiting at the Market — Elderly street vendor sitting with her vegetables at a market in Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"><span class="series-cap">Waiting at the Market · 2026</span></a>
+        <a class="series-item" href="#serie" data-full="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-hand-on-cheek-laughing-portrait-hoi-an-vietnam-cris-maturana-3165.jpg" draggable="false"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-hand-on-cheek-laughing-portrait-hoi-an-vietnam-cris-maturana-3165.jpg" alt="Shared Laughter — Elderly woman laughing with her hand on her cheek, portrait in Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"><span class="series-cap">Shared Laughter · 2026</span></a>
+        <a class="series-item" href="#serie" data-full="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/hands-preparing-betel-quid-documentary-hoi-an-vietnam-cris-maturana-3196.jpg" draggable="false"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/hands-preparing-betel-quid-documentary-hoi-an-vietnam-cris-maturana-3196.jpg" alt="Hands That Prepare — Hands of an elderly woman preparing a betel quid, documentary photography in Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"><span class="series-cap">Hands That Prepare · 2026</span></a>
+        <a class="series-item" href="#serie" data-full="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-street-vendor-vegetables-market-hoi-an-vietnam-cris-maturana-3174.jpg" draggable="false"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-street-vendor-vegetables-market-hoi-an-vietnam-cris-maturana-3174.jpg" alt="Waiting at the Market — Elderly street vendor sitting with her vegetables at a market in Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"><span class="series-cap">Waiting at the Market · 2026</span></a>
     </div>
     <div class="series-progress"><span></span></div>
   </section>
@@ -247,7 +253,7 @@
 
 </div>
 
-<div class="lb" id="lb" aria-hidden="true"><button class="close" aria-label="Close">✕</button><button class="prev" aria-label="Previous">‹</button><img alt=""><button class="next" aria-label="Next">›</button><div class="lb-cap"></div></div>
+<div class="lb" id="lb" aria-hidden="true"><button class="close" aria-label="Close">✕</button><button class="prev" aria-label="Previous">‹</button><img alt="" draggable="false"><div class="lb-shield"></div><button class="next" aria-label="Next">›</button><div class="lb-cap"></div></div>
 <script>
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -290,14 +296,15 @@
   // lightbox with view transitions
   var lb=document.getElementById('lb'), im=lb.querySelector('img'), cap=lb.querySelector('.lb-cap'), k=0;
   function vt(fn){ if(document.startViewTransition && !reduce) document.startViewTransition(fn); else fn(); }
-  function set(i){ k=(i+n)%n; var a=items[k]; im.src=a.getAttribute('href'); im.alt=a.querySelector('img').alt; cap.textContent=pad(k+1)+' / '+pad(n)+' — '+im.alt; }
+  function set(i){ k=(i+n)%n; var a=items[k]; im.src=a.getAttribute('data-full'); im.alt=a.querySelector('img').alt; cap.textContent=pad(k+1)+' / '+pad(n)+' — '+im.alt; }
   function open(i){ items[i].querySelector('img').style.viewTransitionName='series-photo'; vt(function(){ items[i].querySelector('img').style.viewTransitionName=''; set(i); lb.classList.add('open'); document.body.style.overflow='hidden'; }); }
   function close(){ vt(function(){ lb.classList.remove('open'); document.body.style.overflow=''; center(k); }); }
   items.forEach(function(a,i){ a.addEventListener('click',function(e){ e.preventDefault(); if(moved>6){ moved=0; return; } if(i!==cur){ center(i); return; } open(i); }); });
   lb.querySelector('.prev').addEventListener('click',function(e){ e.stopPropagation(); vt(function(){ set(k-1); }); });
   lb.querySelector('.next').addEventListener('click',function(e){ e.stopPropagation(); vt(function(){ set(k+1); }); });
   lb.querySelector('.close').addEventListener('click',function(e){ e.stopPropagation(); close(); });
-  lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+  lb.addEventListener('click',function(e){ if(e.target===lb||e.target.classList.contains('lb-shield')) close(); });
+  ['contextmenu','dragstart'].forEach(function(ev){ document.addEventListener(ev,function(e){ if(e.target.closest && e.target.closest('.series-item, .lb, .poster-frame, .hero')) e.preventDefault(); }); });
   var tx=0; lb.addEventListener('touchstart',function(e){ tx=e.touches[0].clientX; },{passive:true});
   lb.addEventListener('touchend',function(e){ var d=e.changedTouches[0].clientX-tx; if(Math.abs(d)>50) vt(function(){ set(k+(d<0?1:-1)); }); });
   document.addEventListener('keydown',function(e){
