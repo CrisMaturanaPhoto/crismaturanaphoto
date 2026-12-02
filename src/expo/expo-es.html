@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Apoya la exposición — Vietnam Creative Awards | Cris Maturana Photo</title>
+<title>Exposición — Vietnam Creative Awards, Museo de Bellas Artes de Ho Chi Minh | Cris Maturana Photo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -105,45 +105,25 @@
   .work-title{ font-family:'Cormorant Garamond', serif; font-size:19px; color:var(--ink); }
   .work-meta{ color:var(--ink-dim); font-size:14px; }
 
-  table{ width:100%; border-collapse:collapse; margin-top:8px; }
-  th{
-    text-align:left; font-family:'Jost', sans-serif; font-size:12px; font-weight:500;
-    letter-spacing:.03em; color:var(--ink-dim); padding-bottom:10px; border-bottom:1px solid var(--rule);
-  }
-  th:last-child, td:last-child{ text-align:right; }
-  td{ padding:13px 0; border-bottom:1px solid var(--rule); font-size:15px; color:var(--ink-dim); }
-  tr.total td{ color:var(--ink); font-weight:500; border-bottom:none; padding-top:16px; }
-
-  .progress-wrap{ margin-top:28px; }
-  .progress-track{ width:100%; height:3px; background:var(--rule); margin-bottom:12px; }
-  .progress-fill{ height:100%; width:0%; background:var(--green); }
-  .progress-labels{ display:flex; justify-content:space-between; font-size:13px; color:var(--ink-dim); }
-  .progress-labels strong{ color:var(--ink); font-weight:500; }
-
-  .tier{ display:flex; justify-content:space-between; align-items:flex-start; gap:24px; padding:24px 0; border-bottom:1px solid var(--rule); }
-  .tier:last-child{ border-bottom:none; }
-  .tier-info{ flex:1; }
-  .tier-amount{ font-family:'Cormorant Garamond', serif; font-size:23px; color:var(--ink); margin-bottom:6px; }
-  .tier-label{ font-size:16px; font-family:'Jost',sans-serif; color:var(--amber); letter-spacing:.02em; margin-bottom:6px; }
-  .tier-desc{ font-size:14.5px; color:var(--ink-dim); max-width:46ch; }
-
-  .qr-box{ margin-top:16px; max-width:220px; }
-  .qr-box img{ width:100%; border-radius:4px; display:block; }
-
   footer{ padding:50px 0 80px; color:var(--ink-dim); font-size:14px; }
   footer a{ color:var(--amber); text-decoration:none; }
   .ig-embed{ display:flex; justify-content:center; margin-top:28px; }
   .ig-embed iframe{ max-width:540px !important; }
+  .thanks-list{ column-count:2; column-gap:32px; list-style:none; margin-top:22px; }
+  .thanks-list li{ font-weight:500; font-size:16px; color:var(--ink); margin-bottom:6px; break-inside:avoid; }
+  .series-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; margin-top:22px; }
+  .series-grid img{ width:100%; display:block; }
+  @media (max-width:480px){ .thanks-list{ column-count:1; } }
 </style>
 </head>
 <body>
 
 <section class="hero" oncontextmenu="return false;">
   <div class="hero-inner wrap">
-    <div class="plate">Vietnam Creative Awards · Fine Arts Museum, Ho Chi Minh</div>
-    <h1>Que estos retratos cuelguen donde merecen estar</h1>
-    <p>Fui seleccionado para exponer mis retratos en el Fine Arts Museum de Ho Chi Minh. Necesito tu ayuda para imprimirlos y enmarcarlos con la calidad que un museo exige.</p>
-    <a href="#aportar" class="btn">Apoyar el proyecto</a>
+    <div class="plate">Vietnam Creative Awards · Fine Arts Museum, Ho Chi Minh · 2026</div>
+    <h1>Retratos en la pared de un museo</h1>
+    <p>En septiembre de 2026 tres de mis retratos se expusieron en el Museo de Bellas Artes de Ho Chi Minh, como parte de los Vietnam Creative Awards.</p>
+    <a href="#obras" class="btn">Ver las obras</a>
   </div>
 </section>
 
@@ -151,13 +131,13 @@
 
   <section>
     <h2>La historia</h2>
-    <p>Soy Cris Maturana, fotógrafo documental y de retratos chileno radicado en Hội An, Vietnam desde 2024. Llevo más de 15 años detrás de la cámara contando historias reales de personas reales.</p>
-    <p>Este año fui invitado a exponer una selección de mis retratos dentro de los <strong>Vietnam Creative Awards</strong>, en el <strong>Fine Arts Museum de Ho Chi Minh</strong> — compartiendo sala con otros artistas locales e internacionales.</p>
-    <p>Exponer en un museo trae un costo que como fotógrafo independiente cubro yo mismo: impresión fine art de gran formato y enmarcado profesional, según los estándares que exige el espacio. Aquí es donde te pido una mano — tu aporte se traduce directamente en que estas imágenes cuelguen en la pared de un museo, en vez de quedarse en una carpeta digital.</p>
+    <p>Soy Cris Maturana, fotógrafo documental y de retrato chileno, radicado en Hội An, Vietnam, desde 2024. Llevo más de 15 años detrás de la cámara contando historias reales de personas reales.</p>
+    <p>Este año fui seleccionado para exponer una selección de mis retratos en los <strong>Vietnam Creative Awards</strong>, en el <strong>Museo de Bellas Artes de Ho Chi Minh</strong>, compartiendo el espacio con artistas locales e internacionales.</p>
+    <p>Las fotos se imprimieron en papel fine art ILFORD Cotton Rag y se enmarcaron en metal negro con paspartú y cristal acrílico en Vietnam Giclée Lab, con el estándar que exige el museo.</p>
   </section>
 
-  <section>
-    <h2>El trabajo a exponer</h2>
+  <section id="obras">
+    <h2>Las obras expuestas</h2>
     <div class="poster-frame">
       <img src="https://CrisMaturana.b-cdn.net/Expo/Crowfunding/Expo-vietnacreativeawards.jpg" alt="Cristobal Maturana — Featured Creative Works, Vietnam Creative Awards">
     </div>
@@ -166,126 +146,52 @@
       <div class="work-row"><span class="work-title">Hands That Prepare</span><span class="work-meta">2026 · 60×40 cm</span></div>
       <div class="work-row"><span class="work-title">Waiting at the Market</span><span class="work-meta">2026 · 60×40 cm</span></div>
     </div>
-    <p style="margin-top:22px;"><strong>Ho Chi Minh City Fine Arts Museum · 18–25 de septiembre, 2026</strong><br>
+    <p style="margin-top:22px;"><strong>Ho Chi Minh City Fine Arts Museum · 18 al 25 de septiembre de 2026</strong><br>
     Más sobre el evento en <a href="https://vietnamcreativeawards.com" class="link" target="_blank" rel="noopener">vietnamcreativeawards.com</a></p>
   </section>
 
   <section>
     <h2>La exposición en Instagram</h2>
-    <p>Los retratos ya colgados en el Fine Arts Museum de Ho Chi Minh.</p>
+    <p>Los retratos, enmarcados y colgados en el Museo de Bellas Artes de Ho Chi Minh.</p>
     <div class="ig-embed">
       <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Dd8EunKCbJX/?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff; border:0; margin:0 auto; max-width:540px; min-width:280px; width:100%;">
-        <a href="https://www.instagram.com/p/Dd8EunKCbJX/" target="_blank" rel="noopener" class="link">Ver la publicación en Instagram</a>
+        <a href="https://www.instagram.com/p/Dd8EunKCbJX/" target="_blank" rel="noopener" class="link">Ver esta publicación en Instagram</a>
       </blockquote>
     </div>
   </section>
 
-
-  <section>
-    <h2>En qué se usa</h2>
-    <p style="margin-bottom:20px;">Cotización real de Vietnam Giclée Lab, para 3 fotos (impresión fine art ILFORD Cotton Rag A2/40x60cm + marco metálico negro con passe-partout y vidrio acrílico 50x70cm):</p>
-    <table>
-      <tr><th>Concepto (3 fotos)</th><th>Costo</th></tr>
-      <tr><td>Impresión fine art</td><td>2.356.587 đ · US$90 · $85.000 CLP</td></tr>
-      <tr><td>Enmarcado profesional</td><td>8.158.926 đ · US$310 · $291.000 CLP</td></tr>
-      <tr><td>Despacho</td><td>320.000 đ · US$12 · $11.000 CLP</td></tr>
-      <tr><td>Subtotal</td><td>10.835.513 đ · US$411 · $386.000 CLP</td></tr>
-      <tr><td>IVA</td><td>866.841 đ · US$33 · $31.000 CLP</td></tr>
-      <tr class="total"><td>Meta total</td><td>11.702.354 đ · US$444 · $417.000 CLP</td></tr>
-    </table>
-    <div class="progress-wrap">
-      <div class="progress-track"><div class="progress-fill" style="width:17%"></div></div>
-      <div class="progress-labels">
-        <span><strong>US$76</strong> recaudados</span>
-        <span>Meta: <strong>US$444</strong></span>
-      </div>
-      <div style="margin-top:14px;">
-        <p style="font-size:14px; margin-bottom:10px;">Gracias a 🙏</p>
-        <ul style="column-count:2; column-gap:32px; list-style:none; padding:0; margin:0;">
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Carlos Díaz</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Carlos Maturana</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Carolina Bustos</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Erin Schembri</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">James Wills</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Leandra Farkas</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Lilia Maturana</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Lilian Farkas</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Luca Scale</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Manuel Olivares</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Marianela Maturana</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Marianela Morales</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Mauricio Avendaño</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Michael Knispel</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Osvaldo Muñoz</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Yasna Cortés</li>
-        </ul>
-      </div>
-    </div>
+  <!-- La serie completa: pending photos from Cris. Uncomment and add <img> tags.
+  <section id="serie">
+    <h2>La serie completa</h2>
+    <div class="series-grid"></div>
   </section>
-
-  <section id="niveles">
-    <h2>Niveles de aporte</h2>
-    <div class="tier"><div class="tier-info">
-      <div class="tier-amount">$10</div>
-      <div class="tier-desc">Tu nombre en la lista de agradecimientos de la exposición y en redes.</div>
-    </div></div>
-    <div class="tier"><div class="tier-info">
-      <div class="tier-amount">$25</div>
-      <div class="tier-desc">Lo anterior + acceso a descarga de la imagen para usar de wallpaper.</div>
-    </div></div>
-    <div class="tier"><div class="tier-info">
-      <div class="tier-amount">$50</div>
-      <div class="tier-desc">Lo anterior + una postal firmada de una de las fotos de la exposición.</div>
-    </div></div>
-    <div class="tier"><div class="tier-info">
-      <div class="tier-amount">$100</div>
-      <div class="tier-desc">Lo anterior + descarga en alta resolución de una foto de la serie + una postal firmada de una de las fotos de la exposición.</div>
-    </div></div>
-    <div class="tier"><div class="tier-info">
-      <div class="tier-amount">$250</div>
-      <div class="tier-desc">Lo anterior + un print físico A4 de una foto a elección, enviado a tu domicilio.</div>
-    </div></div>
-    <div class="tier"><div class="tier-info">
-      <div class="tier-amount">$500+</div>
-      <div class="tier-desc">Lo anterior + una mini sesión de retrato + tu nombre como patrocinador destacado en la exposición.</div>
-    </div></div>
+  <section id="mas">
+    <h2>Más de la serie</h2>
+    <p>Fotografías de la misma serie que no formaron parte de la exposición.</p>
+    <div class="series-grid"></div>
   </section>
+  -->
 
-  <section id="aportar">
-    <h2>Cómo aportar</h2>
-    <p>Elige el método más simple según dónde estés. Después de aportar, escríbeme a <a href="mailto:info@crismaturana.com" class="link">info@crismaturana.com</a> contándome tu nivel elegido para hacerte llegar la recompensa.</p>
-
-    <div class="tier"><div class="tier-info">
-      <div class="tier-label">Chile — transferencia</div>
-      <div class="tier-desc">
-        Banco Estado, Cuenta RUT<br>
-        15.402.765-3<br>
-        Cristobal Alberto Maturana Gormaz<br>
-        info@crismaturana.com
-      </div>
-    </div></div>
-
-    <div class="tier"><div class="tier-info">
-      <div class="tier-label">Vietnam — VietQR</div>
-      <div class="tier-desc">
-        Escanea el código desde la app de tu banco vietnamita (VietQR / Napas 247).<br>
-        Vietcombank · Cristobal Maturana Gormaz · 1057312903
-        <div class="qr-box"><img src="https://CrisMaturana.b-cdn.net/Expo/Crowfunding/QR-VietcomBank-Cristobal.jpg" alt="Código QR Vietcombank"></div>
-      </div>
-    </div></div>
-
-    <div class="tier"><div class="tier-info">
-      <div class="tier-label">Internacional — Wise (USD)</div>
-      <div class="tier-desc">
-        Desde la app de Wise, busca el Wisetag <strong style="color:var(--ink); font-weight:500;">@cristobalalbertom4</strong> y envía cualquier monto en USD.<br><br>
-        Si prefieres transferencia bancaria directa en USD:<br>
-        Cristobal Alberto Maturana Gormaz — Cuenta corriente<br>
-        N° de cuenta: 217210626547<br>
-        Routing number (ACH/wire desde EE.UU.): 101019628<br>
-        Swift/BIC (desde fuera de EE.UU.): TRWIUS35XXX<br>
-        Banco: Wise US Inc, 108 W 13th St, Wilmington, DE, 19801, Estados Unidos
-      </div>
-    </div></div>
+  <section id="gracias">
+    <h2>Gracias 🙏</h2>
+    <p>La impresión y el enmarcado fueron posibles gracias al apoyo de amigos, familia y personas que creen en este trabajo. <strong>Cumplimos el objetivo</strong>, y estas imágenes colgaron en la pared de un museo en vez de quedarse en una carpeta digital. Gracias a:</p>
+    <ul class="thanks-list">
+        <li>Carlos Díaz</li>
+        <li>Carlos Maturana</li>
+        <li>Carolina Bustos</li>
+        <li>James Wills</li>
+        <li>Leandra Farkas</li>
+        <li>Lilia Maturana</li>
+        <li>Lilian Farkas</li>
+        <li>Luca Scale</li>
+        <li>Manuel Olivares</li>
+        <li>Marianela Maturana</li>
+        <li>Marianela Morales</li>
+        <li>Mauricio Avendaño</li>
+        <li>Michael Knispel</li>
+        <li>Osvaldo Muñoz</li>
+        <li>Yasna Cortés</li>
+    </ul>
   </section>
 
   <footer>
