@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Support the exhibition — Vietnam Creative Awards | Cris Maturana Photo</title>
+<title>Exhibition — Vietnam Creative Awards, Fine Arts Museum Ho Chi Minh City | Cris Maturana Photo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -58,7 +58,7 @@
     font-weight:500;
     font-size:clamp(36px, 6.4vw, 58px);
     line-height:1.1;
-    max-width:12ch;
+    max-width:18ch;
     margin-bottom:22px;
   }
   .hero p{ font-size:18px; color:var(--ink-dim); max-width:48ch; margin-bottom:36px; }
@@ -105,45 +105,71 @@
   .work-title{ font-family:'Cormorant Garamond', serif; font-size:19px; color:var(--ink); }
   .work-meta{ color:var(--ink-dim); font-size:14px; }
 
-  table{ width:100%; border-collapse:collapse; margin-top:8px; }
-  th{
-    text-align:left; font-family:'Jost', sans-serif; font-size:12px; font-weight:500;
-    letter-spacing:.03em; color:var(--ink-dim); padding-bottom:10px; border-bottom:1px solid var(--rule);
-  }
-  th:last-child, td:last-child{ text-align:right; }
-  td{ padding:13px 0; border-bottom:1px solid var(--rule); font-size:15px; color:var(--ink-dim); }
-  tr.total td{ color:var(--ink); font-weight:500; border-bottom:none; padding-top:16px; }
-
-  .progress-wrap{ margin-top:28px; }
-  .progress-track{ width:100%; height:3px; background:var(--rule); margin-bottom:12px; }
-  .progress-fill{ height:100%; width:0%; background:var(--green); }
-  .progress-labels{ display:flex; justify-content:space-between; font-size:13px; color:var(--ink-dim); }
-  .progress-labels strong{ color:var(--ink); font-weight:500; }
-
-  .tier{ display:flex; justify-content:space-between; align-items:flex-start; gap:24px; padding:24px 0; border-bottom:1px solid var(--rule); }
-  .tier:last-child{ border-bottom:none; }
-  .tier-info{ flex:1; }
-  .tier-amount{ font-family:'Cormorant Garamond', serif; font-size:23px; color:var(--ink); margin-bottom:6px; }
-  .tier-label{ font-size:16px; font-family:'Jost',sans-serif; color:var(--amber); letter-spacing:.02em; margin-bottom:6px; }
-  .tier-desc{ font-size:14.5px; color:var(--ink-dim); max-width:46ch; }
-
-  .qr-box{ margin-top:16px; max-width:220px; }
-  .qr-box img{ width:100%; border-radius:4px; display:block; }
-
   footer{ padding:50px 0 80px; color:var(--ink-dim); font-size:14px; }
   footer a{ color:var(--amber); text-decoration:none; }
   .ig-embed{ display:flex; justify-content:center; margin-top:28px; }
   .ig-embed iframe{ max-width:540px !important; }
+  .thanks-list{ column-count:2; column-gap:32px; list-style:none; margin-top:22px; }
+  .thanks-list li{ font-weight:500; font-size:16px; color:var(--ink); margin-bottom:6px; break-inside:avoid; }
+  @media (max-width:480px){ .thanks-list{ column-count:1; } }
+  /* ---- Series gallery: draggable filmstrip ---- */
+  .series-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:16px; }
+  .series-head h2{ margin-bottom:10px; }
+  .series-nav{ display:flex; align-items:center; gap:10px; flex-shrink:0; }
+  .series-count{ font-size:13px; letter-spacing:.08em; color:var(--ink-dim); font-variant-numeric:tabular-nums; min-width:56px; text-align:right; }
+  .series-btn{ width:44px; height:44px; border-radius:50%; border:1px solid var(--rule); background:var(--bg); color:var(--ink); font-size:18px; cursor:pointer; transition:background .2s, color .2s, border-color .2s; }
+  .series-btn:hover{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .series-track{
+    width:100vw; margin-left:calc(50% - 50vw); margin-top:30px;
+    display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth;
+    padding:10px max(28px, calc(50vw - 360px)) 26px; scrollbar-width:none; cursor:grab; overscroll-behavior-x:contain;
+  }
+  .series-track::-webkit-scrollbar{ display:none; }
+  .series-track.dragging{ cursor:grabbing; scroll-snap-type:none; scroll-behavior:auto; }
+  .series-item{
+    flex:0 0 min(78vw, 860px); aspect-ratio:3/2; scroll-snap-align:center; position:relative; overflow:hidden;
+    background:var(--panel); border-radius:3px; display:block;
+    transform:scale(.9); opacity:.45; filter:saturate(.6);
+    transition:transform .7s cubic-bezier(.2,.7,.2,1), opacity .7s, filter .7s, box-shadow .7s;
+  }
+  .series-item.is-active{ transform:scale(1); opacity:1; filter:none; box-shadow:0 30px 60px -30px rgba(20,17,13,.55); }
+  .series-item img{ width:115%; height:100%; max-width:none; object-fit:cover; display:block; transform:translateX(var(--px,-6.5%)); transition:transform .2s linear; pointer-events:none; user-select:none; }
+  .series-item::after{ content:"⤢"; position:absolute; right:14px; bottom:12px; color:#fff; font-size:18px; opacity:0; transition:opacity .3s; text-shadow:0 1px 6px rgba(0,0,0,.5); }
+  .series-item.is-active:hover::after{ opacity:.9; }
+  .series-progress{ height:2px; background:var(--rule); margin-top:4px; position:relative; overflow:hidden; }
+  .series-progress span{ position:absolute; inset:0; background:var(--amber); transform-origin:left; transform:scaleX(0); transition:transform .4s ease; }
+  .series-cap{ position:absolute; left:16px; bottom:12px; color:#fff; font-family:'Cormorant Garamond',serif; font-size:20px; text-shadow:0 1px 8px rgba(0,0,0,.55); opacity:0; transform:translateY(6px); transition:opacity .6s .15s, transform .6s .15s; }
+  .series-item.is-active .series-cap{ opacity:1; transform:none; }
+  .series-hint{ font-size:13px; color:var(--ink-dim); margin-top:12px; }
+  @media (max-width:600px){ .series-item{ flex-basis:86vw; } .series-track{ gap:12px; } .series-btn{ display:none; } }
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in{ opacity:1; transform:none; }
+  /* lightbox */
+  .lb{ position:fixed; inset:0; background:rgba(13,12,10,.96); display:none; align-items:center; justify-content:center; z-index:10000; touch-action:pan-y; }
+  .lb.open{ display:flex; }
+  .lb img{ max-width:92vw; max-height:84vh; object-fit:contain; view-transition-name:series-photo; }
+  .lb button{ position:absolute; background:none; border:0; color:#f2ead9; cursor:pointer; padding:18px; opacity:.8; }
+  .lb button:hover{ opacity:1; }
+  .lb .prev{ left:6px; top:50%; transform:translateY(-50%); font-size:44px; }
+  .lb .next{ right:6px; top:50%; transform:translateY(-50%); font-size:44px; }
+  .lb .close{ right:10px; top:10px; font-size:30px; }
+  .lb-cap{ position:absolute; bottom:18px; left:0; right:0; text-align:center; color:rgba(242,234,217,.75); font-size:13px; padding:0 60px; }
+  ::view-transition-old(series-photo), ::view-transition-new(series-photo){ animation-duration:.45s; animation-timing-function:cubic-bezier(.2,.7,.2,1); }
+  @media (prefers-reduced-motion: reduce){
+    .series-item, .series-item img, .reveal{ transition:none !important; transform:none !important; opacity:1 !important; filter:none !important; }
+    .series-track{ scroll-behavior:auto; }
+  }
 </style>
 </head>
 <body>
 
 <section class="hero" oncontextmenu="return false;">
   <div class="hero-inner wrap">
-    <div class="plate">Vietnam Creative Awards · Fine Arts Museum, Ho Chi Minh</div>
-    <h1>Help these portraits hang where they belong</h1>
-    <p>I've been selected to exhibit my portraits at the Fine Arts Museum in Ho Chi Minh City. I need your help printing and framing them to museum-grade quality.</p>
-    <a href="#aportar" class="btn">Support the project</a>
+    <div class="plate">Vietnam Creative Awards · Fine Arts Museum, Ho Chi Minh · 2026</div>
+    <h1>Exhibition at the Fine Arts Museum, Ho Chi Minh City</h1>
+    <p>In September 2026 three of my portraits were exhibited at the Fine Arts Museum in Ho Chi Minh City, as part of the Vietnam Creative Awards.</p>
+    <a href="#obras" class="btn">See the work</a>
   </div>
 </section>
 
@@ -152,11 +178,11 @@
   <section>
     <h2>The story</h2>
     <p>I'm Cris Maturana, a Chilean documentary and portrait photographer based in Hội An, Vietnam since 2024. I've spent over 15 years behind the camera telling real stories about real people.</p>
-    <p>This year I was invited to exhibit a selection of my portraits as part of the <strong>Vietnam Creative Awards</strong>, at the <strong>Fine Arts Museum in Ho Chi Minh City</strong> — sharing the space with other local and international artists.</p>
-    <p>Exhibiting in a museum comes with a cost that, as an independent photographer, I cover myself: large-format fine art printing and professional framing, to the standard the space requires. This is where I'm asking for a hand — your contribution translates directly into these images hanging on a museum wall, instead of staying in a digital folder.</p>
+    <p>This year I was selected to exhibit a selection of my portraits as part of the <strong>Vietnam Creative Awards</strong>, at the <strong>Fine Arts Museum in Ho Chi Minh City</strong>, sharing the space with other local and international artists.</p>
+    <p>The photos were printed on ILFORD Cotton Rag fine art paper and framed in black ILFORD aluminium frames with mat and acrylic glazing by Vietnam Giclée Lab, to the standard the museum requires.</p>
   </section>
 
-  <section>
+  <section id="obras">
     <h2>The work on show</h2>
     <div class="poster-frame">
       <img src="https://CrisMaturana.b-cdn.net/Expo/Crowfunding/Expo-vietnacreativeawards.jpg" alt="Cristobal Maturana — Featured Creative Works, Vietnam Creative Awards">
@@ -170,6 +196,19 @@
     More about the event at <a href="https://vietnamcreativeawards.com" class="link" target="_blank" rel="noopener">vietnamcreativeawards.com</a></p>
   </section>
 
+  <section id="serie" class="series-section">
+    <div class="series-head">
+      <div><h2>The photographs</h2><p>The three photographs exhibited at the museum. Drag or swipe to browse them.</p></div>
+      <div class="series-nav"><span class="series-count">01 / 03</span><button class="series-btn series-prev" aria-label="Previous">←</button><button class="series-btn series-next" aria-label="Next">→</button></div>
+    </div>
+    <div class="series-track" role="region" aria-label="The photographs">
+        <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-hand-on-cheek-laughing-portrait-hoi-an-vietnam-cris-maturana-3165.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-hand-on-cheek-laughing-portrait-hoi-an-vietnam-cris-maturana-3165.jpg" alt="Shared Laughter — Elderly woman laughing with her hand on her cheek, portrait in Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"><span class="series-cap">Shared Laughter · 2026</span></a>
+        <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/hands-preparing-betel-quid-documentary-hoi-an-vietnam-cris-maturana-3196.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/hands-preparing-betel-quid-documentary-hoi-an-vietnam-cris-maturana-3196.jpg" alt="Hands That Prepare — Hands of an elderly woman preparing a betel quid, documentary photography in Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"><span class="series-cap">Hands That Prepare · 2026</span></a>
+        <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-street-vendor-vegetables-market-hoi-an-vietnam-cris-maturana-3174.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-street-vendor-vegetables-market-hoi-an-vietnam-cris-maturana-3174.jpg" alt="Waiting at the Market — Elderly street vendor sitting with her vegetables at a market in Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"><span class="series-cap">Waiting at the Market · 2026</span></a>
+    </div>
+    <div class="series-progress"><span></span></div>
+  </section>
+
   <section>
     <h2>The exhibition on Instagram</h2>
     <p>The portraits, framed and hanging at the Fine Arts Museum in Ho Chi Minh City.</p>
@@ -180,112 +219,26 @@
     </div>
   </section>
 
-
-  <section>
-    <h2>Where the money goes</h2>
-    <p style="margin-bottom:20px;">Actual quote from Vietnam Giclée Lab, for 3 photos (fine art printing on ILFORD Cotton Rag A2/40x60cm + black metal frame with mat and acrylic glazing 50x70cm):</p>
-    <table>
-      <tr><th>Item (3 photos)</th><th>Cost</th></tr>
-      <tr><td>Fine art printing</td><td>2,356,587 đ · US$90 · $85,000 CLP</td></tr>
-      <tr><td>Professional framing</td><td>8,158,926 đ · US$310 · $291,000 CLP</td></tr>
-      <tr><td>Delivery</td><td>320,000 đ · US$12 · $11,000 CLP</td></tr>
-      <tr><td>Subtotal</td><td>10,835,513 đ · US$411 · $386,000 CLP</td></tr>
-      <tr><td>VAT</td><td>866,841 đ · US$33 · $31,000 CLP</td></tr>
-      <tr class="total"><td>Total goal</td><td>11,702,354 đ · US$444 · $417,000 CLP</td></tr>
-    </table>
-    <div class="progress-wrap">
-      <div class="progress-track"><div class="progress-fill" style="width:17%"></div></div>
-      <div class="progress-labels">
-        <span><strong>US$76</strong> raised</span>
-        <span>Goal: <strong>US$444</strong></span>
-      </div>
-      <div style="margin-top:14px;">
-        <p style="font-size:14px; margin-bottom:10px;">Thank you 🙏</p>
-        <ul style="column-count:2; column-gap:32px; list-style:none; padding:0; margin:0;">
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Carlos Díaz</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Carlos Maturana</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Carolina Bustos</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Erin Schembri</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">James Wills</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Leandra Farkas</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Lilia Maturana</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Lilian Farkas</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Luca Scale</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Manuel Olivares</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Marianela Maturana</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Marianela Morales</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Mauricio Avendaño</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Michael Knispel</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Osvaldo Muñoz</li>
-          <li style="font-weight:700; font-size:16px; margin-bottom:6px;">Yasna Cortés</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="niveles">
-    <h2>Contribution tiers</h2>
-    <div class="tier"><div class="tier-info">
-      <div class="tier-amount">$10</div>
-      <div class="tier-desc">Your name in the exhibition's thank-you list and on social media.</div>
-    </div></div>
-    <div class="tier"><div class="tier-info">
-      <div class="tier-amount">$25</div>
-      <div class="tier-desc">The above + a downloadable image to use as a wallpaper.</div>
-    </div></div>
-    <div class="tier"><div class="tier-info">
-      <div class="tier-amount">$50</div>
-      <div class="tier-desc">The above + a signed postcard of one of the exhibited photos.</div>
-    </div></div>
-    <div class="tier"><div class="tier-info">
-      <div class="tier-amount">$100</div>
-      <div class="tier-desc">The above + a high-resolution download of a photo from the series + a signed postcard of one of the exhibited photos.</div>
-    </div></div>
-    <div class="tier"><div class="tier-info">
-      <div class="tier-amount">$250</div>
-      <div class="tier-desc">The above + a physical A4 print of a photo of your choice, shipped to your address.</div>
-    </div></div>
-    <div class="tier"><div class="tier-info">
-      <div class="tier-amount">$500+</div>
-      <div class="tier-desc">The above + a mini portrait session + your name as a featured sponsor in the exhibition.</div>
-    </div></div>
-  </section>
-
-  <section id="aportar">
-    <h2>How to contribute</h2>
-    <p>Pick whichever method is easiest for you. After contributing, email me at <a href="mailto:info@crismaturana.com" class="link">info@crismaturana.com</a> letting me know which tier you chose so I can send your reward.</p>
-
-    <div class="tier"><div class="tier-info">
-      <div class="tier-label">Chile — bank transfer</div>
-      <div class="tier-desc">
-        Banco Estado, Cuenta RUT<br>
-        15.402.765-3<br>
-        Cristobal Alberto Maturana Gormaz<br>
-        info@crismaturana.com
-      </div>
-    </div></div>
-
-    <div class="tier"><div class="tier-info">
-      <div class="tier-label">Vietnam — VietQR</div>
-      <div class="tier-desc">
-        Scan the code from your Vietnamese banking app (VietQR / Napas 247).<br>
-        Vietcombank · Cristobal Maturana Gormaz · 1057312903
-        <div class="qr-box"><img src="https://CrisMaturana.b-cdn.net/Expo/Crowfunding/QR-VietcomBank-Cristobal.jpg" alt="Código QR Vietcombank"></div>
-      </div>
-    </div></div>
-
-    <div class="tier"><div class="tier-info">
-      <div class="tier-label">International — Wise (USD)</div>
-      <div class="tier-desc">
-        From the Wise app, search for the Wisetag <strong style="color:var(--ink); font-weight:500;">@cristobalalbertom4</strong> and send any amount in USD.<br><br>
-        If you prefer a direct USD bank transfer:<br>
-        Cristobal Alberto Maturana Gormaz — Checking account<br>
-        Account number: 217210626547<br>
-        Routing number (US wire/ACH): 101019628<br>
-        Swift/BIC (from outside the US): TRWIUS35XXX<br>
-        Bank: Wise US Inc, 108 W 13th St, Wilmington, DE, 19801, United States
-      </div>
-    </div></div>
+  <section id="gracias">
+    <h2>Thank you</h2>
+    <p>This exhibition was possible thanks to the people who contributed to cover the printing and framing of the works. <strong>We reached the goal.</strong> Heartfelt thanks to:</p>
+    <ul class="thanks-list">
+        <li>Carlos Díaz</li>
+        <li>Carlos Maturana</li>
+        <li>Carolina Bustos</li>
+        <li>James Wills</li>
+        <li>Leandra Farkas</li>
+        <li>Lilia Maturana</li>
+        <li>Lilian Farkas</li>
+        <li>Luca Scale</li>
+        <li>Manuel Olivares</li>
+        <li>Marianela Maturana</li>
+        <li>Marianela Morales</li>
+        <li>Mauricio Avendaño</li>
+        <li>Michael Knispel</li>
+        <li>Osvaldo Muñoz</li>
+        <li>Yasna Cortés</li>
+    </ul>
   </section>
 
   <footer>
@@ -294,6 +247,65 @@
 
 </div>
 
-<script async src="https://www.instagram.com/embed.js"></script>
+<div class="lb" id="lb" aria-hidden="true"><button class="close" aria-label="Close">✕</button><button class="prev" aria-label="Previous">‹</button><img alt=""><button class="next" aria-label="Next">›</button><div class="lb-cap"></div></div>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // reveal sections on scroll
+  var revs=[].slice.call(document.querySelectorAll('.wrap > section'));
+  if('IntersectionObserver' in window && !reduce){
+    revs.forEach(function(s){ s.classList.add('reveal'); });
+    var ro=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); ro.unobserve(e.target);} }); },{threshold:.12});
+    revs.forEach(function(s){ ro.observe(s); });
+  }
+  var track=document.querySelector('.series-track'); if(!track) return;
+  var items=[].slice.call(track.querySelectorAll('.series-item')), n=items.length, cur=0;
+  var count=document.querySelector('.series-count'), bar=document.querySelector('.series-progress span');
+  function pad(x){ return (x<10?'0':'')+x; }
+  function center(i){ var it=items[i]; track.scrollTo({left: it.offsetLeft - (track.clientWidth - it.clientWidth)/2}); }
+  function update(){
+    var mid=track.scrollLeft + track.clientWidth/2, best=0, bd=1e9;
+    items.forEach(function(it,i){
+      var c=it.offsetLeft + it.clientWidth/2, d=c-mid;
+      if(Math.abs(d)<bd){ bd=Math.abs(d); best=i; }
+      if(!reduce){ var r=Math.max(-1,Math.min(1,d/track.clientWidth)); it.querySelector('img').style.setProperty('--px',(-6.5 + r*6.5)+'%'); }
+    });
+    if(best!==cur || !items[cur].classList.contains('is-active')){
+      items.forEach(function(it,i){ it.classList.toggle('is-active', i===best); });
+      cur=best;
+    }
+    if(count) count.textContent=pad(cur+1)+' / '+pad(n);
+    if(bar) bar.style.transform='scaleX('+((cur+1)/n)+')';
+  }
+  var raf=0; track.addEventListener('scroll',function(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(update); },{passive:true});
+  window.addEventListener('resize',update);
+  var pb=document.querySelector('.series-prev'), nb=document.querySelector('.series-next');
+  if(pb) pb.addEventListener('click',function(){ center(Math.max(0,cur-1)); });
+  if(nb) nb.addEventListener('click',function(){ center(Math.min(n-1,cur+1)); });
+  // drag with mouse
+  var down=false, sx=0, sl=0, moved=0;
+  track.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse') return; down=true; moved=0; sx=e.clientX; sl=track.scrollLeft; track.classList.add('dragging'); });
+  window.addEventListener('pointermove',function(e){ if(!down) return; var dx=e.clientX-sx; moved=Math.max(moved,Math.abs(dx)); track.scrollLeft=sl-dx; });
+  window.addEventListener('pointerup',function(){ if(!down) return; down=false; track.classList.remove('dragging'); update(); center(cur); });
+  // lightbox with view transitions
+  var lb=document.getElementById('lb'), im=lb.querySelector('img'), cap=lb.querySelector('.lb-cap'), k=0;
+  function vt(fn){ if(document.startViewTransition && !reduce) document.startViewTransition(fn); else fn(); }
+  function set(i){ k=(i+n)%n; var a=items[k]; im.src=a.getAttribute('href'); im.alt=a.querySelector('img').alt; cap.textContent=pad(k+1)+' / '+pad(n)+' — '+im.alt; }
+  function open(i){ items[i].querySelector('img').style.viewTransitionName='series-photo'; vt(function(){ items[i].querySelector('img').style.viewTransitionName=''; set(i); lb.classList.add('open'); document.body.style.overflow='hidden'; }); }
+  function close(){ vt(function(){ lb.classList.remove('open'); document.body.style.overflow=''; center(k); }); }
+  items.forEach(function(a,i){ a.addEventListener('click',function(e){ e.preventDefault(); if(moved>6){ moved=0; return; } if(i!==cur){ center(i); return; } open(i); }); });
+  lb.querySelector('.prev').addEventListener('click',function(e){ e.stopPropagation(); vt(function(){ set(k-1); }); });
+  lb.querySelector('.next').addEventListener('click',function(e){ e.stopPropagation(); vt(function(){ set(k+1); }); });
+  lb.querySelector('.close').addEventListener('click',function(e){ e.stopPropagation(); close(); });
+  lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+  var tx=0; lb.addEventListener('touchstart',function(e){ tx=e.touches[0].clientX; },{passive:true});
+  lb.addEventListener('touchend',function(e){ var d=e.changedTouches[0].clientX-tx; if(Math.abs(d)>50) vt(function(){ set(k+(d<0?1:-1)); }); });
+  document.addEventListener('keydown',function(e){
+    if(lb.classList.contains('open')){ if(e.key==='Escape') close(); if(e.key==='ArrowLeft') vt(function(){ set(k-1); }); if(e.key==='ArrowRight') vt(function(){ set(k+1); }); }
+  });
+  update(); center(0);
+})();
+</script>
+<script async src="https://www.instagram.com/embed.js" onload="window.instgrm&&window.instgrm.Embeds.process()"></script>
 </body>
 </html>
