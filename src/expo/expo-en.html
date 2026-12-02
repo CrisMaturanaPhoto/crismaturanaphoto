@@ -111,9 +111,19 @@
   .ig-embed iframe{ max-width:540px !important; }
   .thanks-list{ column-count:2; column-gap:32px; list-style:none; margin-top:22px; }
   .thanks-list li{ font-weight:500; font-size:16px; color:var(--ink); margin-bottom:6px; break-inside:avoid; }
-  .series-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; margin-top:22px; }
-  .series-grid img{ width:100%; display:block; }
   @media (max-width:480px){ .thanks-list{ column-count:1; } }
+  .series-section{ }
+  .series-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:28px; }
+  .series-item{ display:block; overflow:hidden; background:var(--panel); aspect-ratio:3/2; cursor:zoom-in; }
+  .series-item.series-lead{ grid-column:1 / -1; }
+  .series-item img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease; }
+  .series-item:hover img{ transform:scale(1.02); }
+  @media (max-width:560px){ .series-grid{ grid-template-columns:1fr; } }
+  .lb{ position:fixed; inset:0; background:rgba(13,12,10,.94); display:none; align-items:center; justify-content:center; z-index:10000; cursor:zoom-out; }
+  .lb.open{ display:flex; }
+  .lb img{ max-width:92vw; max-height:90vh; object-fit:contain; }
+  .lb button{ position:absolute; top:50%; transform:translateY(-50%); background:none; border:0; color:#f2ead9; font-size:44px; padding:20px; cursor:pointer; }
+  .lb .prev{ left:8px; } .lb .next{ right:8px; }
 </style>
 </head>
 <body>
@@ -150,6 +160,18 @@
     More about the event at <a href="https://vietnamcreativeawards.com" class="link" target="_blank" rel="noopener">vietnamcreativeawards.com</a></p>
   </section>
 
+  <section id="serie" class="series-section">
+    <h2>The series</h2>
+    <p>Portraits from the series the exhibited works belong to.</p>
+    <div class="series-grid">
+      <a class="series-item series-lead" href="https://CrisMaturana.b-cdn.net/Expo/DSC_3134.jpg" data-full><img src="https://CrisMaturana.b-cdn.net/Expo/DSC_3134.jpg" alt="Portrait from the series 1" loading="lazy" decoding="async"></a>
+      <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/DSC_3165.jpg" data-full><img src="https://CrisMaturana.b-cdn.net/Expo/DSC_3165.jpg" alt="Portrait from the series 2" loading="lazy" decoding="async"></a>
+      <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/DSC_3169.jpg" data-full><img src="https://CrisMaturana.b-cdn.net/Expo/DSC_3169.jpg" alt="Portrait from the series 3" loading="lazy" decoding="async"></a>
+      <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/DSC_3174.jpg" data-full><img src="https://CrisMaturana.b-cdn.net/Expo/DSC_3174.jpg" alt="Portrait from the series 4" loading="lazy" decoding="async"></a>
+      <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/DSC_3196.jpg" data-full><img src="https://CrisMaturana.b-cdn.net/Expo/DSC_3196.jpg" alt="Portrait from the series 5" loading="lazy" decoding="async"></a>
+    </div>
+  </section>
+
   <section>
     <h2>The exhibition on Instagram</h2>
     <p>The portraits, framed and hanging at the Fine Arts Museum in Ho Chi Minh City.</p>
@@ -160,20 +182,8 @@
     </div>
   </section>
 
-  <!-- The full series: pending photos from Cris. Uncomment and add <img> tags.
-  <section id="serie">
-    <h2>The full series</h2>
-    <div class="series-grid"></div>
-  </section>
-  <section id="mas">
-    <h2>More from the series</h2>
-    <p>Photographs from the same series that were not part of the exhibition.</p>
-    <div class="series-grid"></div>
-  </section>
-  -->
-
   <section id="gracias">
-    <h2>Thank you 🙏</h2>
+    <h2>Thank you</h2>
     <p>This exhibition was possible thanks to the people who contributed to cover the printing and framing of the works. <strong>We reached the goal.</strong> Heartfelt thanks to:</p>
     <ul class="thanks-list">
         <li>Carlos Díaz</li>
@@ -200,6 +210,16 @@
 
 </div>
 
-<script async src="https://www.instagram.com/embed.js"></script>
+<div class="lb" id="lb" aria-hidden="true"><button class="prev" aria-label="Previous">‹</button><img alt=""><button class="next" aria-label="Next">›</button></div>
+<script>
+(function(){var items=[].slice.call(document.querySelectorAll('.series-item')),lb=document.getElementById('lb'),im=lb.querySelector('img'),k=0;
+function show(i){k=(i+items.length)%items.length;im.src=items[k].getAttribute('href');im.alt=items[k].querySelector('img').alt;lb.classList.add('open');}
+items.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault();show(i);});});
+lb.addEventListener('click',function(e){if(e.target===lb||e.target===im)lb.classList.remove('open');});
+lb.querySelector('.prev').addEventListener('click',function(e){e.stopPropagation();show(k-1);});
+lb.querySelector('.next').addEventListener('click',function(e){e.stopPropagation();show(k+1);});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1);});})();
+</script>
+<script async src="https://www.instagram.com/embed.js" onload="window.instgrm&&window.instgrm.Embeds.process()"></script>
 </body>
 </html>
