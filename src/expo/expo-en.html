@@ -138,6 +138,8 @@
   .series-item.is-active:hover::after{ opacity:.9; }
   .series-progress{ height:2px; background:var(--rule); margin-top:4px; position:relative; overflow:hidden; }
   .series-progress span{ position:absolute; inset:0; background:var(--amber); transform-origin:left; transform:scaleX(0); transition:transform .4s ease; }
+  .series-cap{ position:absolute; left:16px; bottom:12px; color:#fff; font-family:'Cormorant Garamond',serif; font-size:20px; text-shadow:0 1px 8px rgba(0,0,0,.55); opacity:0; transform:translateY(6px); transition:opacity .6s .15s, transform .6s .15s; }
+  .series-item.is-active .series-cap{ opacity:1; transform:none; }
   .series-hint{ font-size:13px; color:var(--ink-dim); margin-top:12px; }
   @media (max-width:600px){ .series-item{ flex-basis:86vw; } .series-track{ gap:12px; } .series-btn{ display:none; } }
   /* reveal on scroll */
@@ -196,19 +198,15 @@
 
   <section id="serie" class="series-section">
     <div class="series-head">
-      <div><h2>The series</h2><p>Portraits from the series the exhibited works belong to.</p></div>
-      <div class="series-nav"><span class="series-count">01 / 06</span><button class="series-btn series-prev" aria-label="Previous">←</button><button class="series-btn series-next" aria-label="Next">→</button></div>
+      <div><h2>The photographs</h2><p>The three photographs exhibited at the museum. Drag or swipe to browse them.</p></div>
+      <div class="series-nav"><span class="series-count">01 / 03</span><button class="series-btn series-prev" aria-label="Previous">←</button><button class="series-btn series-next" aria-label="Next">→</button></div>
     </div>
-    <div class="series-track" role="region" aria-label="The series">
-        <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-betel-nut-smile-portrait-hoi-an-vietnam-cris-maturana-3134.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-betel-nut-smile-portrait-hoi-an-vietnam-cris-maturana-3134.jpg" alt="Portrait of an elderly woman in a conical hat smiling while chewing betel nut, Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"></a>
-        <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-conical-hat-expression-portrait-hoi-an-vietnam-cris-maturana-3135.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-conical-hat-expression-portrait-hoi-an-vietnam-cris-maturana-3135.jpg" alt="Elderly woman in a conical hat with a surprised expression, documentary portrait in Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"></a>
-        <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-hand-on-cheek-laughing-portrait-hoi-an-vietnam-cris-maturana-3165.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-hand-on-cheek-laughing-portrait-hoi-an-vietnam-cris-maturana-3165.jpg" alt="Elderly woman laughing with her hand on her cheek, portrait in Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"></a>
-        <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-looking-up-smiling-portrait-hoi-an-vietnam-cris-maturana-3169.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-looking-up-smiling-portrait-hoi-an-vietnam-cris-maturana-3169.jpg" alt="Elderly woman looking up and smiling, portrait in Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"></a>
-        <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/hands-preparing-betel-quid-documentary-hoi-an-vietnam-cris-maturana-3196.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/hands-preparing-betel-quid-documentary-hoi-an-vietnam-cris-maturana-3196.jpg" alt="Hands of an elderly woman preparing a betel quid, documentary photography in Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"></a>
-        <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-street-vendor-vegetables-market-hoi-an-vietnam-cris-maturana-3174.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-street-vendor-vegetables-market-hoi-an-vietnam-cris-maturana-3174.jpg" alt="Elderly street vendor sitting with her vegetables at a market in Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"></a>
+    <div class="series-track" role="region" aria-label="The photographs">
+        <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-hand-on-cheek-laughing-portrait-hoi-an-vietnam-cris-maturana-3165.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-hand-on-cheek-laughing-portrait-hoi-an-vietnam-cris-maturana-3165.jpg" alt="Shared Laughter — Elderly woman laughing with her hand on her cheek, portrait in Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"><span class="series-cap">Shared Laughter · 2026</span></a>
+        <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/hands-preparing-betel-quid-documentary-hoi-an-vietnam-cris-maturana-3196.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/hands-preparing-betel-quid-documentary-hoi-an-vietnam-cris-maturana-3196.jpg" alt="Hands That Prepare — Hands of an elderly woman preparing a betel quid, documentary photography in Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"><span class="series-cap">Hands That Prepare · 2026</span></a>
+        <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-street-vendor-vegetables-market-hoi-an-vietnam-cris-maturana-3174.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-street-vendor-vegetables-market-hoi-an-vietnam-cris-maturana-3174.jpg" alt="Waiting at the Market — Elderly street vendor sitting with her vegetables at a market in Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"><span class="series-cap">Waiting at the Market · 2026</span></a>
     </div>
     <div class="series-progress"><span></span></div>
-    <p class="series-hint">Drag or swipe to browse the series. Tap a photo to view it full screen.</p>
   </section>
 
   <section>
