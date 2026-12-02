@@ -112,18 +112,52 @@
   .thanks-list{ column-count:2; column-gap:32px; list-style:none; margin-top:22px; }
   .thanks-list li{ font-weight:500; font-size:16px; color:var(--ink); margin-bottom:6px; break-inside:avoid; }
   @media (max-width:480px){ .thanks-list{ column-count:1; } }
-  .series-section{ }
-  .series-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:28px; }
-  .series-item{ display:block; overflow:hidden; background:var(--panel); aspect-ratio:3/2; cursor:zoom-in; }
-  .series-item.series-wide{ grid-column:1 / -1; }
-  .series-item img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease; }
-  .series-item:hover img{ transform:scale(1.02); }
-  @media (max-width:560px){ .series-grid{ grid-template-columns:1fr; } }
-  .lb{ position:fixed; inset:0; background:rgba(13,12,10,.94); display:none; align-items:center; justify-content:center; z-index:10000; cursor:zoom-out; }
+  /* ---- Series gallery: draggable filmstrip ---- */
+  .series-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:16px; }
+  .series-head h2{ margin-bottom:10px; }
+  .series-nav{ display:flex; align-items:center; gap:10px; flex-shrink:0; }
+  .series-count{ font-size:13px; letter-spacing:.08em; color:var(--ink-dim); font-variant-numeric:tabular-nums; min-width:56px; text-align:right; }
+  .series-btn{ width:44px; height:44px; border-radius:50%; border:1px solid var(--rule); background:var(--bg); color:var(--ink); font-size:18px; cursor:pointer; transition:background .2s, color .2s, border-color .2s; }
+  .series-btn:hover{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .series-track{
+    width:100vw; margin-left:calc(50% - 50vw); margin-top:30px;
+    display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth;
+    padding:10px max(28px, calc(50vw - 360px)) 26px; scrollbar-width:none; cursor:grab; overscroll-behavior-x:contain;
+  }
+  .series-track::-webkit-scrollbar{ display:none; }
+  .series-track.dragging{ cursor:grabbing; scroll-snap-type:none; scroll-behavior:auto; }
+  .series-item{
+    flex:0 0 min(78vw, 860px); aspect-ratio:3/2; scroll-snap-align:center; position:relative; overflow:hidden;
+    background:var(--panel); border-radius:3px; display:block;
+    transform:scale(.9); opacity:.45; filter:saturate(.6);
+    transition:transform .7s cubic-bezier(.2,.7,.2,1), opacity .7s, filter .7s, box-shadow .7s;
+  }
+  .series-item.is-active{ transform:scale(1); opacity:1; filter:none; box-shadow:0 30px 60px -30px rgba(20,17,13,.55); }
+  .series-item img{ width:115%; height:100%; max-width:none; object-fit:cover; display:block; transform:translateX(var(--px,-6.5%)); transition:transform .2s linear; pointer-events:none; user-select:none; }
+  .series-item::after{ content:"⤢"; position:absolute; right:14px; bottom:12px; color:#fff; font-size:18px; opacity:0; transition:opacity .3s; text-shadow:0 1px 6px rgba(0,0,0,.5); }
+  .series-item.is-active:hover::after{ opacity:.9; }
+  .series-progress{ height:2px; background:var(--rule); margin-top:4px; position:relative; overflow:hidden; }
+  .series-progress span{ position:absolute; inset:0; background:var(--amber); transform-origin:left; transform:scaleX(0); transition:transform .4s ease; }
+  .series-hint{ font-size:13px; color:var(--ink-dim); margin-top:12px; }
+  @media (max-width:600px){ .series-item{ flex-basis:86vw; } .series-track{ gap:12px; } .series-btn{ display:none; } }
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in{ opacity:1; transform:none; }
+  /* lightbox */
+  .lb{ position:fixed; inset:0; background:rgba(13,12,10,.96); display:none; align-items:center; justify-content:center; z-index:10000; touch-action:pan-y; }
   .lb.open{ display:flex; }
-  .lb img{ max-width:92vw; max-height:90vh; object-fit:contain; }
-  .lb button{ position:absolute; top:50%; transform:translateY(-50%); background:none; border:0; color:#f2ead9; font-size:44px; padding:20px; cursor:pointer; }
-  .lb .prev{ left:8px; } .lb .next{ right:8px; }
+  .lb img{ max-width:92vw; max-height:84vh; object-fit:contain; view-transition-name:series-photo; }
+  .lb button{ position:absolute; background:none; border:0; color:#f2ead9; cursor:pointer; padding:18px; opacity:.8; }
+  .lb button:hover{ opacity:1; }
+  .lb .prev{ left:6px; top:50%; transform:translateY(-50%); font-size:44px; }
+  .lb .next{ right:6px; top:50%; transform:translateY(-50%); font-size:44px; }
+  .lb .close{ right:10px; top:10px; font-size:30px; }
+  .lb-cap{ position:absolute; bottom:18px; left:0; right:0; text-align:center; color:rgba(242,234,217,.75); font-size:13px; padding:0 60px; }
+  ::view-transition-old(series-photo), ::view-transition-new(series-photo){ animation-duration:.45s; animation-timing-function:cubic-bezier(.2,.7,.2,1); }
+  @media (prefers-reduced-motion: reduce){
+    .series-item, .series-item img, .reveal{ transition:none !important; transform:none !important; opacity:1 !important; filter:none !important; }
+    .series-track{ scroll-behavior:auto; }
+  }
 </style>
 </head>
 <body>
@@ -161,16 +195,20 @@
   </section>
 
   <section id="serie" class="series-section">
-    <h2>La serie</h2>
-    <p>Retratos de la serie a la que pertenecen las obras expuestas.</p>
-    <div class="series-grid">
-      <a class="series-item series-wide" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-betel-nut-smile-portrait-hoi-an-vietnam-cris-maturana-3134.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-betel-nut-smile-portrait-hoi-an-vietnam-cris-maturana-3134.jpg" alt="Retrato de una mujer mayor con sombrero cónico sonriendo mientras mastica nuez de betel, Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"></a>
-      <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-conical-hat-expression-portrait-hoi-an-vietnam-cris-maturana-3135.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-conical-hat-expression-portrait-hoi-an-vietnam-cris-maturana-3135.jpg" alt="Mujer mayor con sombrero cónico y gesto de sorpresa, retrato documental en Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"></a>
-      <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-hand-on-cheek-laughing-portrait-hoi-an-vietnam-cris-maturana-3165.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-hand-on-cheek-laughing-portrait-hoi-an-vietnam-cris-maturana-3165.jpg" alt="Mujer mayor riendo con la mano en la mejilla, retrato en Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"></a>
-      <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-looking-up-smiling-portrait-hoi-an-vietnam-cris-maturana-3169.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-looking-up-smiling-portrait-hoi-an-vietnam-cris-maturana-3169.jpg" alt="Mujer mayor mirando hacia arriba y sonriendo, retrato en Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"></a>
-      <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/hands-preparing-betel-quid-documentary-hoi-an-vietnam-cris-maturana-3196.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/hands-preparing-betel-quid-documentary-hoi-an-vietnam-cris-maturana-3196.jpg" alt="Manos de una mujer mayor preparando hoja de betel, fotografía documental en Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"></a>
-      <a class="series-item series-wide" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-street-vendor-vegetables-market-hoi-an-vietnam-cris-maturana-3174.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-street-vendor-vegetables-market-hoi-an-vietnam-cris-maturana-3174.jpg" alt="Vendedora mayor sentada junto a sus verduras en un mercado de Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"></a>
+    <div class="series-head">
+      <div><h2>La serie</h2><p>Retratos de la serie a la que pertenecen las obras expuestas.</p></div>
+      <div class="series-nav"><span class="series-count">01 / 06</span><button class="series-btn series-prev" aria-label="Anterior">←</button><button class="series-btn series-next" aria-label="Siguiente">→</button></div>
     </div>
+    <div class="series-track" role="region" aria-label="La serie">
+        <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-betel-nut-smile-portrait-hoi-an-vietnam-cris-maturana-3134.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-betel-nut-smile-portrait-hoi-an-vietnam-cris-maturana-3134.jpg" alt="Retrato de una mujer mayor con sombrero cónico sonriendo mientras mastica nuez de betel, Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"></a>
+        <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-conical-hat-expression-portrait-hoi-an-vietnam-cris-maturana-3135.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-conical-hat-expression-portrait-hoi-an-vietnam-cris-maturana-3135.jpg" alt="Mujer mayor con sombrero cónico y gesto de sorpresa, retrato documental en Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"></a>
+        <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-hand-on-cheek-laughing-portrait-hoi-an-vietnam-cris-maturana-3165.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-hand-on-cheek-laughing-portrait-hoi-an-vietnam-cris-maturana-3165.jpg" alt="Mujer mayor riendo con la mano en la mejilla, retrato en Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"></a>
+        <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-looking-up-smiling-portrait-hoi-an-vietnam-cris-maturana-3169.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-looking-up-smiling-portrait-hoi-an-vietnam-cris-maturana-3169.jpg" alt="Mujer mayor mirando hacia arriba y sonriendo, retrato en Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"></a>
+        <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/hands-preparing-betel-quid-documentary-hoi-an-vietnam-cris-maturana-3196.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/hands-preparing-betel-quid-documentary-hoi-an-vietnam-cris-maturana-3196.jpg" alt="Manos de una mujer mayor preparando hoja de betel, fotografía documental en Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"></a>
+        <a class="series-item" href="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-street-vendor-vegetables-market-hoi-an-vietnam-cris-maturana-3174.jpg"><img src="https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-street-vendor-vegetables-market-hoi-an-vietnam-cris-maturana-3174.jpg" alt="Vendedora mayor sentada junto a sus verduras en un mercado de Hội An, Vietnam" loading="lazy" decoding="async" width="2000" height="1335"></a>
+    </div>
+    <div class="series-progress"><span></span></div>
+    <p class="series-hint">Arrastra o desliza para recorrer la serie. Toca una foto para verla en grande.</p>
   </section>
 
   <section>
@@ -211,15 +249,64 @@
 
 </div>
 
-<div class="lb" id="lb" aria-hidden="true"><button class="prev" aria-label="Previous">‹</button><img alt=""><button class="next" aria-label="Next">›</button></div>
+<div class="lb" id="lb" aria-hidden="true"><button class="close" aria-label="Cerrar">✕</button><button class="prev" aria-label="Anterior">‹</button><img alt=""><button class="next" aria-label="Siguiente">›</button><div class="lb-cap"></div></div>
 <script>
-(function(){var items=[].slice.call(document.querySelectorAll('.series-item')),lb=document.getElementById('lb'),im=lb.querySelector('img'),k=0;
-function show(i){k=(i+items.length)%items.length;im.src=items[k].getAttribute('href');im.alt=items[k].querySelector('img').alt;lb.classList.add('open');}
-items.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault();show(i);});});
-lb.addEventListener('click',function(e){if(e.target===lb||e.target===im)lb.classList.remove('open');});
-lb.querySelector('.prev').addEventListener('click',function(e){e.stopPropagation();show(k-1);});
-lb.querySelector('.next').addEventListener('click',function(e){e.stopPropagation();show(k+1);});
-document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1);});})();
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // reveal sections on scroll
+  var revs=[].slice.call(document.querySelectorAll('.wrap > section'));
+  if('IntersectionObserver' in window && !reduce){
+    revs.forEach(function(s){ s.classList.add('reveal'); });
+    var ro=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); ro.unobserve(e.target);} }); },{threshold:.12});
+    revs.forEach(function(s){ ro.observe(s); });
+  }
+  var track=document.querySelector('.series-track'); if(!track) return;
+  var items=[].slice.call(track.querySelectorAll('.series-item')), n=items.length, cur=0;
+  var count=document.querySelector('.series-count'), bar=document.querySelector('.series-progress span');
+  function pad(x){ return (x<10?'0':'')+x; }
+  function center(i){ var it=items[i]; track.scrollTo({left: it.offsetLeft - (track.clientWidth - it.clientWidth)/2}); }
+  function update(){
+    var mid=track.scrollLeft + track.clientWidth/2, best=0, bd=1e9;
+    items.forEach(function(it,i){
+      var c=it.offsetLeft + it.clientWidth/2, d=c-mid;
+      if(Math.abs(d)<bd){ bd=Math.abs(d); best=i; }
+      if(!reduce){ var r=Math.max(-1,Math.min(1,d/track.clientWidth)); it.querySelector('img').style.setProperty('--px',(-6.5 + r*6.5)+'%'); }
+    });
+    if(best!==cur || !items[cur].classList.contains('is-active')){
+      items.forEach(function(it,i){ it.classList.toggle('is-active', i===best); });
+      cur=best;
+    }
+    if(count) count.textContent=pad(cur+1)+' / '+pad(n);
+    if(bar) bar.style.transform='scaleX('+((cur+1)/n)+')';
+  }
+  var raf=0; track.addEventListener('scroll',function(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(update); },{passive:true});
+  window.addEventListener('resize',update);
+  var pb=document.querySelector('.series-prev'), nb=document.querySelector('.series-next');
+  if(pb) pb.addEventListener('click',function(){ center(Math.max(0,cur-1)); });
+  if(nb) nb.addEventListener('click',function(){ center(Math.min(n-1,cur+1)); });
+  // drag with mouse
+  var down=false, sx=0, sl=0, moved=0;
+  track.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse') return; down=true; moved=0; sx=e.clientX; sl=track.scrollLeft; track.classList.add('dragging'); });
+  window.addEventListener('pointermove',function(e){ if(!down) return; var dx=e.clientX-sx; moved=Math.max(moved,Math.abs(dx)); track.scrollLeft=sl-dx; });
+  window.addEventListener('pointerup',function(){ if(!down) return; down=false; track.classList.remove('dragging'); update(); center(cur); });
+  // lightbox with view transitions
+  var lb=document.getElementById('lb'), im=lb.querySelector('img'), cap=lb.querySelector('.lb-cap'), k=0;
+  function vt(fn){ if(document.startViewTransition && !reduce) document.startViewTransition(fn); else fn(); }
+  function set(i){ k=(i+n)%n; var a=items[k]; im.src=a.getAttribute('href'); im.alt=a.querySelector('img').alt; cap.textContent=pad(k+1)+' / '+pad(n)+' — '+im.alt; }
+  function open(i){ items[i].querySelector('img').style.viewTransitionName='series-photo'; vt(function(){ items[i].querySelector('img').style.viewTransitionName=''; set(i); lb.classList.add('open'); document.body.style.overflow='hidden'; }); }
+  function close(){ vt(function(){ lb.classList.remove('open'); document.body.style.overflow=''; center(k); }); }
+  items.forEach(function(a,i){ a.addEventListener('click',function(e){ e.preventDefault(); if(moved>6){ moved=0; return; } if(i!==cur){ center(i); return; } open(i); }); });
+  lb.querySelector('.prev').addEventListener('click',function(e){ e.stopPropagation(); vt(function(){ set(k-1); }); });
+  lb.querySelector('.next').addEventListener('click',function(e){ e.stopPropagation(); vt(function(){ set(k+1); }); });
+  lb.querySelector('.close').addEventListener('click',function(e){ e.stopPropagation(); close(); });
+  lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+  var tx=0; lb.addEventListener('touchstart',function(e){ tx=e.touches[0].clientX; },{passive:true});
+  lb.addEventListener('touchend',function(e){ var d=e.changedTouches[0].clientX-tx; if(Math.abs(d)>50) vt(function(){ set(k+(d<0?1:-1)); }); });
+  document.addEventListener('keydown',function(e){
+    if(lb.classList.contains('open')){ if(e.key==='Escape') close(); if(e.key==='ArrowLeft') vt(function(){ set(k-1); }); if(e.key==='ArrowRight') vt(function(){ set(k+1); }); }
+  });
+  update(); center(0);
+})();
 </script>
 <script async src="https://www.instagram.com/embed.js" onload="window.instgrm&&window.instgrm.Embeds.process()"></script>
 </body>
