@@ -35,7 +35,7 @@ export const roomImage = '/images/prints/living-gris.webp';
 export const prints: Print[] = [
   {
     slug: 'la-risa',
-    image: 'https://CrisMaturana.b-cdn.net/Mujer%20Tabaco/DSC_3165-1536x1025.jpg',
+    image: 'https://CrisMaturana.b-cdn.net/Expo/Mujer-Tabaco-%40/elderly-woman-hand-on-cheek-laughing-portrait-hoi-an-vietnam-cris-maturana-3165.jpg',
     title: { en: 'The Laugh', es: 'La risa' },
     place: 'Hội An, Vietnam',
     alt: {
