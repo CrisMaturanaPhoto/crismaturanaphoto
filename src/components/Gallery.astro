@@ -29,7 +29,7 @@ const galleryId = `gallery-${Math.random().toString(36).slice(2, 7)}`;
     </div>
     <div class="reel-count" aria-hidden="true"><span data-reel-n>01</span> / {String(images.length).padStart(2, '0')}</div>
     <div class="reel-bar" aria-hidden="true"><i data-reel-bar></i></div>
-    <p class="reel-hint" aria-hidden="true">Scroll ↓ · Desliza</p>
+    <p class="reel-hint" aria-hidden="true"><span class="reel-hint-d">Scroll ↓</span><span class="reel-hint-m">Desliza →</span></p>
   </div>
 </div>
 ) : (
@@ -118,15 +118,21 @@ const galleryId = `gallery-${Math.random().toString(36).slice(2, 7)}`;
   .reel-bar i { display: block; height: 100%; width: 0; background: #e8c070; }
   .reel-hint { position: absolute; left: 6vw; top: 5vh; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; opacity: .5; }
   .gallery-reel .gallery-item:hover img { transform: none; }
+  .reel-hint-m { display: none; }
   @media (max-width: 760px), (prefers-reduced-motion: reduce) {
     .gallery-reel { height: auto !important; }
     .reel-pin { position: relative; height: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding: 28px 0 56px; scrollbar-width: none; }
     .reel-pin::-webkit-scrollbar { display: none; }
     .reel-track { transform: none !important; padding: 0 6vw; }
-    .reel-item { height: 62vh; scroll-snap-align: center; }
+    .reel-track { gap: 12px; }
+    .reel-item { height: auto; width: 84vw; scroll-snap-align: center; }
+    .gallery-reel .reel-item img { width: 100%; height: auto; max-height: 72vh; object-fit: cover; }
+    .reel-cap { position: static; display: block; margin-top: 8px; }
     .reel-item:nth-child(even) { transform: none; }
     .reel-count, .reel-bar { display: none; }
     .reel-hint { position: static; padding: 0 6vw 12px; }
+    .reel-hint-d { display: none; }
+    .reel-hint-m { display: inline; }
   }
 
   /* Common item styles */
