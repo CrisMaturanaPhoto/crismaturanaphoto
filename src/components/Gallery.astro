@@ -21,7 +21,7 @@ const galleryId = `gallery-${Math.random().toString(36).slice(2, 7)}`;
   <div class="reel-pin">
     <div class="reel-track" data-reel-track>
       {images.map((img, i) => (
-        <figure class="gallery-item reel-item" data-index={i}>
+        <figure class={`gallery-item reel-item${img.vertical ? ' reel-v' : ''}`} data-index={i}>
           <img src={img.thumb} alt={img.alt ?? `Photo ${i + 1}`} width={img.vertical ? 1000 : 1500} height={img.vertical ? 1500 : 1000} loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
           <figcaption class="reel-cap">{String(i + 1).padStart(2, '0')}</figcaption>
         </figure>
@@ -121,19 +121,17 @@ const galleryId = `gallery-${Math.random().toString(36).slice(2, 7)}`;
   .reel-hint-m { display: none; }
   @media (max-width: 760px), (prefers-reduced-motion: reduce) {
     .gallery-reel { height: auto !important; }
-    .reel-pin { position: relative; height: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding: 24px 0 40px; scrollbar-width: none; flex-direction: column; align-items: flex-start; }
-    .reel-track { width: max-content; align-items: flex-start; }
+    .reel-pin { position: relative; height: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding: 36px 0 36px; scrollbar-width: none; }
     .reel-pin::-webkit-scrollbar { display: none; }
     .reel-track { transform: none !important; padding: 0 6vw; }
     .reel-track { gap: 12px; }
     .reel-item { height: auto; width: 84vw; scroll-snap-align: center; }
+    .reel-item.reel-v { width: 62vw; }
     .gallery-reel .reel-item img { width: 100%; height: auto; max-height: 64vh; object-fit: cover; }
     .reel-cap { position: static; display: block; margin-top: 8px; }
     .reel-item:nth-child(even) { transform: none; }
     .reel-count, .reel-bar { display: none; }
-    .reel-hint { position: sticky; left: 0; order: -1; padding: 0 6vw 14px; }
-    .reel-hint-d { display: none; }
-    .reel-hint-m { display: inline; }
+    .reel-hint { display: none; }
   }
 
   /* Common item styles */
