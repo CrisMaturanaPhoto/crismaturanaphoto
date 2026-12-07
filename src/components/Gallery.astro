@@ -105,6 +105,7 @@ const galleryId = `gallery-${Math.random().toString(36).slice(2, 7)}`;
   .gallery-rows.is-ready .gallery-item { margin-bottom: 0; }
 
   /* Reel layout: horizontal film strip driven by vertical scroll */
+  :global(html:has(.gallery-reel)), :global(body:has(.gallery-reel)) { overflow-x: clip; }
   .gallery-reel { position: relative; width: 100vw; margin-left: calc(50% - 50vw); background: #0d0c0a; color: #f3ede2; }
   .reel-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; }
   .reel-track { display: flex; align-items: center; gap: 2vw; padding: 0 6vw; will-change: transform; }
