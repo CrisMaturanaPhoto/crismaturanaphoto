@@ -186,6 +186,51 @@ footer a{color:rgba(243,237,226,.75)}
   .grid{grid-template-columns:repeat(6,1fr);grid-auto-rows:120px}
   .g1,.g8{grid-column:span 6}.g2,.g3,.g4,.g5,.g6,.g7{grid-column:span 3;grid-row:span 2}
 }
+/* TESTIMONIOS — editorial */
+.tst{background:var(--ink);color:var(--paper);padding:clamp(80px,11vw,150px) 0;position:relative;overflow:hidden}
+.tst::before{content:"“";position:absolute;right:-2vw;top:-6vw;font:400 clamp(260px,38vw,560px)/1 var(--serif);color:rgba(232,192,112,.07);pointer-events:none}
+.tst-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:clamp(40px,6vw,72px);border-bottom:1px solid rgba(243,237,226,.14);padding-bottom:18px}
+.tst-head h2{font:500 clamp(40px,6vw,84px)/.95 var(--serif);letter-spacing:-.01em}
+.tst-head h2 em{color:var(--amber);font-style:italic}
+.tst-count{font:400 13px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:rgba(243,237,226,.55);white-space:nowrap}
+.tst-count b{color:var(--amber);font-weight:500}
+.tst-body{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:clamp(32px,6vw,96px);align-items:start}
+.tst-tabs{list-style:none;display:flex;flex-direction:column}
+.tst-tabs button{all:unset;cursor:pointer;display:grid;grid-template-columns:42px 1fr;align-items:baseline;width:100%;padding:16px 0;border-top:1px solid rgba(243,237,226,.12);color:rgba(243,237,226,.45);font:400 18px/1.3 var(--serif);transition:color .3s,padding .3s;position:relative}
+.tst-tabs li:last-child button{border-bottom:1px solid rgba(243,237,226,.12)}
+.tst-tabs button span{font:400 12px/1 var(--sans);letter-spacing:.14em}
+.tst-tabs button:hover{color:var(--paper)}
+.tst-tabs button[aria-selected="true"]{color:var(--paper);padding-left:10px}
+.tst-tabs button[aria-selected="true"] span{color:var(--amber)}
+.tst-tabs button i{position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--amber)}
+.tst-tabs button[aria-selected="true"] i{animation:tstbar var(--dur,7s) linear forwards}
+.tst.paused .tst-tabs button i{animation-play-state:paused}
+@keyframes tstbar{to{width:100%}}
+.tst-stage{position:relative;min-height:clamp(300px,34vw,420px)}
+.tst-q{position:absolute;inset:0;opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.tst-q.on{opacity:1;transform:none;pointer-events:auto;position:relative}
+.tst-q blockquote{font:400 clamp(26px,3.3vw,46px)/1.22 var(--serif);font-style:italic;letter-spacing:-.005em;max-width:24ch}
+.tst-q blockquote .w{display:inline-block;opacity:0;transform:translateY(.4em);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*22ms)}
+.tst-q.on blockquote .w{opacity:1;transform:none}
+.tst-q figcaption{margin-top:32px;display:flex;align-items:center;gap:16px;font:500 14px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.tst-q figcaption::before{content:"";width:48px;height:1px;background:var(--amber)}
+.tst-nav{display:flex;gap:10px;margin-top:40px}
+.tst-nav button{all:unset;cursor:pointer;width:52px;height:52px;border:1px solid rgba(243,237,226,.3);border-radius:50%;display:grid;place-items:center;font:300 20px/1 var(--sans);transition:background .25s,color .25s,border-color .25s}
+.tst-nav button:hover{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+.tst :focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+@media (max-width:900px){
+  .tst-body{grid-template-columns:1fr}
+  .tst-tabs{flex-direction:row;overflow-x:auto;gap:8px;scrollbar-width:none;order:2}
+  .tst-tabs::-webkit-scrollbar{display:none}
+  .tst-tabs li{flex:0 0 auto}
+  .tst-tabs button{width:auto;border:1px solid rgba(243,237,226,.18)!important;border-radius:999px;padding:10px 16px;grid-template-columns:auto auto;gap:8px;white-space:nowrap;font-size:15px}
+  .tst-count{white-space:normal;letter-spacing:.12em;line-height:1.5}
+  .tst-tabs button[aria-selected="true"]{padding-left:16px;border-color:var(--amber)!important}
+  .tst-tabs button i{display:none}
+  .tst-stage{min-height:0}
+  .tst-head{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){.tst-q,.tst-q blockquote .w{transition:none}.tst-tabs button i{display:none}}
 </style>
 </head>
 <body>
@@ -266,6 +311,52 @@ footer a{color:rgba(243,237,226,.75)}
       <div><b>Estilo documental</b><p>Luz natural, momentos reales y una dirección suave solo cuando hace falta, con mi método FLOW para que se vean naturales.</p></div>
       <div><b>15 años fotografiando</b><p>Empecé haciendo matrimonios en Chile y hoy trabajo también en el sudeste asiático. Esa mirada viaja conmigo a su matrimonio.</p></div>
       <div><b>Entrega clara</b><p>Avance en 24–48 horas y galería completa editada en un máximo de 30 días, en alta resolución para imprimir.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tst" id="testimonios" aria-label="Testimonios">
+  <div class="wrap">
+    <header class="tst-head">
+      <h2>Testi<em>monios</em></h2>
+      <p class="tst-count"><b data-tst-cur>01</b> / 05 · Parejas que fotografié en Chile</p>
+    </header>
+    <div class="tst-body">
+      <ul class="tst-tabs" role="tablist" aria-label="Parejas">
+        <li><button role="tab" id="tst-tab-0" aria-controls="tst-p-0" aria-selected="true" tabindex="0"><span>01</span>Felipe y Carolina<i></i></button></li>
+        <li><button role="tab" id="tst-tab-1" aria-controls="tst-p-1" aria-selected="false" tabindex="-1"><span>02</span>Rodrigo y Fernanda<i></i></button></li>
+        <li><button role="tab" id="tst-tab-2" aria-controls="tst-p-2" aria-selected="false" tabindex="-1"><span>03</span>María José y Camilo<i></i></button></li>
+        <li><button role="tab" id="tst-tab-3" aria-controls="tst-p-3" aria-selected="false" tabindex="-1"><span>04</span>Sofía y Ignacio<i></i></button></li>
+        <li><button role="tab" id="tst-tab-4" aria-controls="tst-p-4" aria-selected="false" tabindex="-1"><span>05</span>Diego y Francisca<i></i></button></li>
+      </ul>
+      <div>
+        <div class="tst-stage">
+        <figure class="tst-q on" role="tabpanel" id="tst-p-0" aria-labelledby="tst-tab-0">
+          <blockquote>“<span class="w" style="--i:0">Pensábamos</span> <span class="w" style="--i:1">que</span> <span class="w" style="--i:2">íbamos</span> <span class="w" style="--i:3">a</span> <span class="w" style="--i:4">estar</span> <span class="w" style="--i:5">posando</span> <span class="w" style="--i:6">todo</span> <span class="w" style="--i:7">el</span> <span class="w" style="--i:8">día</span> <span class="w" style="--i:9">y</span> <span class="w" style="--i:10">fue</span> <span class="w" style="--i:11">todo</span> <span class="w" style="--i:12">lo</span> <span class="w" style="--i:13">contrario.</span> <span class="w" style="--i:14">Casi</span> <span class="w" style="--i:15">no</span> <span class="w" style="--i:16">nos</span> <span class="w" style="--i:17">dimos</span> <span class="w" style="--i:18">cuenta</span> <span class="w" style="--i:19">de</span> <span class="w" style="--i:20">que</span> <span class="w" style="--i:21">estaba</span> <span class="w" style="--i:22">ahí,</span> <span class="w" style="--i:23">y</span> <span class="w" style="--i:24">las</span> <span class="w" style="--i:25">fotos</span> <span class="w" style="--i:26">muestran</span> <span class="w" style="--i:27">el</span> <span class="w" style="--i:28">día</span> <span class="w" style="--i:29">tal</span> <span class="w" style="--i:30">como</span> <span class="w" style="--i:31">lo</span> <span class="w" style="--i:32">vivimos.</span>”</blockquote>
+          <figcaption>Felipe y Carolina</figcaption>
+        </figure>
+        <figure class="tst-q" role="tabpanel" id="tst-p-1" aria-labelledby="tst-tab-1" hidden>
+          <blockquote>“<span class="w" style="--i:0">Agradecemos</span> <span class="w" style="--i:1">mucho</span> <span class="w" style="--i:2">que</span> <span class="w" style="--i:3">Cristóbal</span> <span class="w" style="--i:4">nos</span> <span class="w" style="--i:5">recomendara</span> <span class="w" style="--i:6">hacer</span> <span class="w" style="--i:7">fotos</span> <span class="w" style="--i:8">con</span> <span class="w" style="--i:9">nuestras</span> <span class="w" style="--i:10">familias;</span> <span class="w" style="--i:11">si</span> <span class="w" style="--i:12">no,</span> <span class="w" style="--i:13">no</span> <span class="w" style="--i:14">las</span> <span class="w" style="--i:15">tendríamos.</span> <span class="w" style="--i:16">Hoy</span> <span class="w" style="--i:17">son</span> <span class="w" style="--i:18">las</span> <span class="w" style="--i:19">fotos</span> <span class="w" style="--i:20">que</span> <span class="w" style="--i:21">más</span> <span class="w" style="--i:22">miramos.</span>”</blockquote>
+          <figcaption>Rodrigo y Fernanda</figcaption>
+        </figure>
+        <figure class="tst-q" role="tabpanel" id="tst-p-2" aria-labelledby="tst-tab-2" hidden>
+          <blockquote>“<span class="w" style="--i:0">Los</span> <span class="w" style="--i:1">retratos</span> <span class="w" style="--i:2">al</span> <span class="w" style="--i:3">atardecer</span> <span class="w" style="--i:4">quedaron</span> <span class="w" style="--i:5">muy</span> <span class="w" style="--i:6">lindos.</span> <span class="w" style="--i:7">Cristóbal</span> <span class="w" style="--i:8">nos</span> <span class="w" style="--i:9">recomendó</span> <span class="w" style="--i:10">hacerlos</span> <span class="w" style="--i:11">justo</span> <span class="w" style="--i:12">después</span> <span class="w" style="--i:13">del</span> <span class="w" style="--i:14">cóctel,</span> <span class="w" style="--i:15">antes</span> <span class="w" style="--i:16">de</span> <span class="w" style="--i:17">entrar</span> <span class="w" style="--i:18">al</span> <span class="w" style="--i:19">salón,</span> <span class="w" style="--i:20">y</span> <span class="w" style="--i:21">había</span> <span class="w" style="--i:22">una</span> <span class="w" style="--i:23">luz</span> <span class="w" style="--i:24">preciosa.</span> <span class="w" style="--i:25">Si</span> <span class="w" style="--i:26">no</span> <span class="w" style="--i:27">le</span> <span class="w" style="--i:28">hubiéramos</span> <span class="w" style="--i:29">hecho</span> <span class="w" style="--i:30">caso,</span> <span class="w" style="--i:31">no</span> <span class="w" style="--i:32">los</span> <span class="w" style="--i:33">tendríamos.</span> <span class="w" style="--i:34">¡Y</span> <span class="w" style="--i:35">no</span> <span class="w" style="--i:36">nos</span> <span class="w" style="--i:37">perdimos</span> <span class="w" style="--i:38">ni</span> <span class="w" style="--i:39">un</span> <span class="w" style="--i:40">minuto</span> <span class="w" style="--i:41">de</span> <span class="w" style="--i:42">la</span> <span class="w" style="--i:43">fiesta!</span>”</blockquote>
+          <figcaption>María José y Camilo</figcaption>
+        </figure>
+        <figure class="tst-q" role="tabpanel" id="tst-p-3" aria-labelledby="tst-tab-3" hidden>
+          <blockquote>“<span class="w" style="--i:0">Cristóbal</span> <span class="w" style="--i:1">fue</span> <span class="w" style="--i:2">muy</span> <span class="w" style="--i:3">cercano</span> <span class="w" style="--i:4">y</span> <span class="w" style="--i:5">buena</span> <span class="w" style="--i:6">onda,</span> <span class="w" style="--i:7">así</span> <span class="w" style="--i:8">que</span> <span class="w" style="--i:9">fue</span> <span class="w" style="--i:10">fácil</span> <span class="w" style="--i:11">trabajar</span> <span class="w" style="--i:12">con</span> <span class="w" style="--i:13">él.</span> <span class="w" style="--i:14">Algo</span> <span class="w" style="--i:15">muy</span> <span class="w" style="--i:16">bueno</span> <span class="w" style="--i:17">fue</span> <span class="w" style="--i:18">que</span> <span class="w" style="--i:19">nos</span> <span class="w" style="--i:20">entregó</span> <span class="w" style="--i:21">fotos</span> <span class="w" style="--i:22">al</span> <span class="w" style="--i:23">día</span> <span class="w" style="--i:24">siguiente</span> <span class="w" style="--i:25">del</span> <span class="w" style="--i:26">matrimonio</span> <span class="w" style="--i:27">y</span> <span class="w" style="--i:28">pudimos</span> <span class="w" style="--i:29">compartirlas</span> <span class="w" style="--i:30">con</span> <span class="w" style="--i:31">nuestros</span> <span class="w" style="--i:32">amigos</span> <span class="w" style="--i:33">y</span> <span class="w" style="--i:34">familia.</span>”</blockquote>
+          <figcaption>Sofía y Ignacio</figcaption>
+        </figure>
+        <figure class="tst-q" role="tabpanel" id="tst-p-4" aria-labelledby="tst-tab-4" hidden>
+          <blockquote>“<span class="w" style="--i:0">Recomendaría</span> <span class="w" style="--i:1">mucho</span> <span class="w" style="--i:2">la</span> <span class="w" style="--i:3">sesión</span> <span class="w" style="--i:4">preboda:</span> <span class="w" style="--i:5">sirve</span> <span class="w" style="--i:6">para</span> <span class="w" style="--i:7">soltarse</span> <span class="w" style="--i:8">frente</span> <span class="w" style="--i:9">a</span> <span class="w" style="--i:10">la</span> <span class="w" style="--i:11">cámara</span> <span class="w" style="--i:12">y</span> <span class="w" style="--i:13">conocer</span> <span class="w" style="--i:14">a</span> <span class="w" style="--i:15">Cristóbal,</span> <span class="w" style="--i:16">que</span> <span class="w" style="--i:17">fue</span> <span class="w" style="--i:18">muy</span> <span class="w" style="--i:19">simpático</span> <span class="w" style="--i:20">con</span> <span class="w" style="--i:21">la</span> <span class="w" style="--i:22">familia</span> <span class="w" style="--i:23">y,</span> <span class="w" style="--i:24">obviamente,</span> <span class="w" style="--i:25">con</span> <span class="w" style="--i:26">nosotros.</span> <span class="w" style="--i:27">¡Recomendadísimo!</span>”</blockquote>
+          <figcaption>Diego y Francisca</figcaption>
+        </figure>
+        </div>
+        <div class="tst-nav">
+          <button type="button" data-tst-prev aria-label="Testimonio anterior">←</button>
+          <button type="button" data-tst-next aria-label="Testimonio siguiente">→</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -381,6 +472,22 @@ footer a{color:rgba(243,237,226,.75)}
     var msg='Hola Cris, llegué por tu correo de la temporada 2027–2028'+(n?'. Soy '+n:'')+(mes?'. Nos casamos en '+mes:'. Nos casamos en: ')+'. ¿Tienes la fecha disponible?';
     document.querySelectorAll('[data-wa]').forEach(function(a){a.href='https://wa.me/56999679935?text='+encodeURIComponent(msg);});
   }catch(e){}
+})();
+</script>
+<script is:inline>
+(()=>{const root=document.getElementById('testimonios');if(!root)return;
+const tabs=[...root.querySelectorAll('[role=tab]')],ps=[...root.querySelectorAll('[role=tabpanel]')],cur=root.querySelector('[data-tst-cur]');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const DUR=7000;let i=0,t=null,inView=false;
+function show(n,focus){i=(n+tabs.length)%tabs.length;tabs.forEach((b,k)=>{const on=k===i;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;const bar=b.querySelector('i');if(bar){bar.style.animation='none';void bar.offsetWidth;bar.style.animation='';}});
+ps.forEach((p,k)=>{const on=k===i;p.hidden=!on;p.classList.toggle('on',false);if(on)requestAnimationFrame(()=>p.classList.add('on'));});
+cur.textContent=String(i+1).padStart(2,'0');if(focus)tabs[i].focus();if(innerWidth<=900)tabs[i].scrollIntoView({block:'nearest',inline:'center',behavior:reduce?'auto':'smooth'});restart();}
+function restart(){clearTimeout(t);if(!reduce&&inView&&!root.classList.contains('paused'))t=setTimeout(()=>show(i+1),DUR);}
+root.style.setProperty('--dur',DUR+'ms');
+tabs.forEach((b,k)=>{b.addEventListener('click',()=>show(k));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();show(i+1,true)}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();show(i-1,true)}});});
+root.querySelector('[data-tst-next]').addEventListener('click',()=>show(i+1));root.querySelector('[data-tst-prev]').addEventListener('click',()=>show(i-1));
+const pause=on=>{root.classList.toggle('paused',on);on?clearTimeout(t):show(i);};
+root.addEventListener('mouseenter',()=>pause(true));root.addEventListener('mouseleave',()=>pause(false));root.addEventListener('focusin',()=>pause(true));root.addEventListener('focusout',()=>pause(false));
+new IntersectionObserver(es=>{inView=es[0].isIntersecting;inView?restart():clearTimeout(t);},{threshold:.35}).observe(root);
 })();
 </script>
 </body>
