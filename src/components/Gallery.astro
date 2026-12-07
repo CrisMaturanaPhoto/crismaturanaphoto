@@ -7,7 +7,7 @@ export interface GalleryImage {
 
 export interface Props {
   images: GalleryImage[];
-  layout?: 'masonry' | 'grid' | 'justified';
+  layout?: 'masonry' | 'grid' | 'justified' | 'rows';
   columns?: number;
 }
 
@@ -78,6 +78,13 @@ const galleryId = `gallery-${Math.random().toString(36).slice(2, 7)}`;
     overflow: hidden;
   }
 
+  /* Rows layout: masonry that keeps the reading order left-to-right, row by row */
+  .gallery-rows { columns: 3; column-gap: 6px; }
+  .gallery-rows .gallery-item { break-inside: avoid; margin-bottom: 6px; }
+  .gallery-rows.is-ready { columns: auto; display: flex; gap: 6px; align-items: flex-start; }
+  .gallery-rows.is-ready .gallery-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .gallery-rows.is-ready .gallery-item { margin-bottom: 0; }
+
   /* Common item styles */
   .gallery-item {
     position: relative;
@@ -127,17 +134,19 @@ const galleryId = `gallery-${Math.random().toString(36).slice(2, 7)}`;
   @media (max-width: 768px) {
     .gallery-masonry { columns: 2; }
     .gallery-masonry.gallery-cols-4 { columns: 2; }
+    .gallery-rows { columns: 2; }
     .gallery-grid { grid-template-columns: repeat(2, 1fr); }
     .gallery-grid.gallery-cols-4 { grid-template-columns: repeat(2, 1fr); }
   }
 
   @media (max-width: 480px) {
     .gallery-masonry { columns: 1; }
+    .gallery-rows { columns: 1; }
     .gallery-grid { grid-template-columns: 1fr; }
   }
 </style>
 
-<script define:vars={{ galleryId, images }}>
+<script define:vars={{ galleryId, images, layout, columns }}>
   const gallery = document.getElementById(galleryId);
   if (gallery) {
     const fullImages = images.map((img) => img.full);
@@ -149,5 +158,26 @@ const galleryId = `gallery-${Math.random().toString(36).slice(2, 7)}`;
         }
       });
     });
+    if (layout === 'rows') {
+      const items = [...gallery.querySelectorAll('.gallery-item')]
+        .sort((a, b) => +a.dataset.index - +b.dataset.index);
+      const count = () => (innerWidth <= 480 ? 1 : innerWidth <= 768 ? 2 : columns);
+      let current = 0;
+      const layoutRows = () => {
+        const n = count();
+        if (n === current) return;
+        current = n;
+        const cols = Array.from({ length: n }, () => {
+          const c = document.createElement('div');
+          c.className = 'gallery-col';
+          return c;
+        });
+        items.forEach((item, i) => cols[i % n].appendChild(item));
+        gallery.replaceChildren(...cols);
+        gallery.classList.add('is-ready');
+      };
+      layoutRows();
+      addEventListener('resize', layoutRows);
+    }
   }
 </script>
