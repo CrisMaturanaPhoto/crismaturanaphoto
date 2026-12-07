@@ -1,6 +1,62 @@
 ---
 // Landing exclusiva campaña email 2027-2028. Ruta: src/pages/es/novios-2027-2028.astro
 // noindex: no aparece en Google ni en el menú. Personalización: ?n=Nombre&f=MM-AAAA
+import Gallery from '../../components/Gallery.astro';
+const weddingImages = [
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-hero-01.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-hero-01.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-ceremony-01.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-ceremony-01.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-ceremony-02.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-ceremony-02.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-ceremony-03.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-ceremony-03.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-ceremony-04.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-ceremony-04.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-ceremony-05.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-ceremony-05.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-ceremony-06.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-ceremony-06.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-ceremony-07.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-ceremony-07.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-reception-01.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-reception-01.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-ceremony-08.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-ceremony-08.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-couple-portrait-01.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-couple-portrait-01.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-couple-portrait-02.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-couple-portrait-02.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-couple-portrait-03.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-couple-portrait-03.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-couple-portrait-04.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-couple-portrait-04.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-couple-portrait-05.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-couple-portrait-05.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-groom-portrait-01.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-groom-portrait-01.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-bouquet-rings-01.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-bouquet-rings-01.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-bride-01.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-bride-01.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-bride-02.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-bride-02.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-bride-03.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-bride-03.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-bride-bouquet-01.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-bride-bouquet-01.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-bride-make-up-03.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-bride-make-up-03.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-bride-make-up-01.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-bride-make-up-01.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-bride-make-up-02.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-bride-make-up-02.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-brindis-01.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-brindis-01.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-ceremony-01.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-ceremony-01.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-010.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-010.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-bride-shoes-01.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-bride-shoes-01.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-011.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-011.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-012.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-012.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-013.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-013.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-02.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-02.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-03.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-03.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-04.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-04.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-05.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-05.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-06.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-06.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-07.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-07.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-08.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-08.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-09.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-09.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-embrace-01.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-embrace-01.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-just-married-01.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-just-married-01.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-just-married-02.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-just-married-02.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-party-01.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-party-01.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-party-02.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-party-02.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-party-03.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-party-03.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-party-04.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-party-04.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-party-05.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-party-05.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-party-06.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-party-06.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-party-07.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-party-07.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-party-08.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-party-08.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-reception-decor-01.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-reception-decor-01.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-reception-night-01.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-reception-night-01.jpg' },
+  { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-veil-portrait-01.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-veil-portrait-01.jpg' },
+].map(img => ({ ...img, alt: 'Fotografía de matrimonio por Cris Maturana', vertical: ['hoi-an-couple-portrait-02','hoi-an-couple-portrait-03','hoi-an-couple-portrait-04','hoi-an-couple-portrait-05','hoi-an-groom-portrait-01','chile-couple-08'].some(v => img.thumb.includes(v)) }));
 ---
 <html lang="es">
 <head>
@@ -91,15 +147,6 @@ a{color:inherit}
 .season small{display:block;margin-top:14px;color:var(--muted);font-size:13px}
 
 /* GALLERY */
-.gallery{padding:0 0 clamp(64px,9vw,112px)}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(110px,13vw,170px);gap:10px}
-.grid figure{overflow:hidden;background:#cfc4b1}
-.grid img{width:100%;height:100%;object-fit:cover}
-.g1{grid-column:span 7;grid-row:span 3}.g2{grid-column:span 5;grid-row:span 2}.g3{grid-column:span 5;grid-row:span 1}
-.g4{grid-column:span 4;grid-row:span 2}.g5{grid-column:span 4;grid-row:span 2}.g6{grid-column:span 4;grid-row:span 2}
-.g7{grid-column:span 5;grid-row:span 2}.g8{grid-column:span 7;grid-row:span 2}
-.gallery .more{margin-top:20px;text-align:right}
-.gallery .more a{color:var(--amber-d);text-underline-offset:4px}
 
 /* APPROACH */
 .approach{background:var(--ink);color:var(--paper);padding:clamp(64px,9vw,112px) 0}
@@ -183,54 +230,47 @@ footer a{color:rgba(243,237,226,.75)}
   .pk{grid-template-columns:1fr}
   .p{border-right:0;border-bottom:1px solid var(--line)}
   .steps ol{grid-template-columns:1fr}
-  .grid{grid-template-columns:repeat(6,1fr);grid-auto-rows:120px}
-  .g1,.g8{grid-column:span 6}.g2,.g3,.g4,.g5,.g6,.g7{grid-column:span 3;grid-row:span 2}
 }
-/* TESTIMONIOS — editorial */
-.tst{background:var(--ink);color:var(--paper);padding:clamp(80px,11vw,150px) 0;position:relative;overflow:hidden}
-.tst::before{content:"“";position:absolute;right:-2vw;top:-6vw;font:400 clamp(260px,38vw,560px)/1 var(--serif);color:rgba(232,192,112,.07);pointer-events:none}
-.tst-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:clamp(40px,6vw,72px);border-bottom:1px solid rgba(243,237,226,.14);padding-bottom:18px}
-.tst-head h2{font:500 clamp(40px,6vw,84px)/.95 var(--serif);letter-spacing:-.01em}
-.tst-head h2 em{color:var(--amber);font-style:italic}
-.tst-count{font:400 13px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:rgba(243,237,226,.55);white-space:nowrap}
-.tst-count b{color:var(--amber);font-weight:500}
-.tst-body{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:clamp(32px,6vw,96px);align-items:start}
-.tst-tabs{list-style:none;display:flex;flex-direction:column}
-.tst-tabs button{all:unset;cursor:pointer;display:grid;grid-template-columns:42px 1fr;align-items:baseline;width:100%;padding:16px 0;border-top:1px solid rgba(243,237,226,.12);color:rgba(243,237,226,.45);font:400 18px/1.3 var(--serif);transition:color .3s,padding .3s;position:relative}
-.tst-tabs li:last-child button{border-bottom:1px solid rgba(243,237,226,.12)}
-.tst-tabs button span{font:400 12px/1 var(--sans);letter-spacing:.14em}
-.tst-tabs button:hover{color:var(--paper)}
-.tst-tabs button[aria-selected="true"]{color:var(--paper);padding-left:10px}
-.tst-tabs button[aria-selected="true"] span{color:var(--amber)}
-.tst-tabs button i{position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--amber)}
-.tst-tabs button[aria-selected="true"] i{animation:tstbar var(--dur,7s) linear forwards}
-.tst.paused .tst-tabs button i{animation-play-state:paused}
-@keyframes tstbar{to{width:100%}}
-.tst-stage{position:relative;min-height:clamp(300px,34vw,420px)}
-.tst-q{position:absolute;inset:0;opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
-.tst-q.on{opacity:1;transform:none;pointer-events:auto;position:relative}
-.tst-q blockquote{font:400 clamp(26px,3.3vw,46px)/1.22 var(--serif);font-style:italic;letter-spacing:-.005em;max-width:24ch}
-.tst-q blockquote .w{display:inline-block;opacity:0;transform:translateY(.4em);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*22ms)}
-.tst-q.on blockquote .w{opacity:1;transform:none}
-.tst-q figcaption{margin-top:32px;display:flex;align-items:center;gap:16px;font:500 14px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
-.tst-q figcaption::before{content:"";width:48px;height:1px;background:var(--amber)}
-.tst-nav{display:flex;gap:10px;margin-top:40px}
-.tst-nav button{all:unset;cursor:pointer;width:52px;height:52px;border:1px solid rgba(243,237,226,.3);border-radius:50%;display:grid;place-items:center;font:300 20px/1 var(--sans);transition:background .25s,color .25s,border-color .25s}
-.tst-nav button:hover{background:var(--amber);color:var(--ink);border-color:var(--amber)}
-.tst :focus-visible{outline:2px solid var(--amber);outline-offset:4px}
-@media (max-width:900px){
-  .tst-body{grid-template-columns:1fr}
-  .tst-tabs{flex-direction:row;overflow-x:auto;gap:8px;scrollbar-width:none;order:2}
-  .tst-tabs::-webkit-scrollbar{display:none}
-  .tst-tabs li{flex:0 0 auto}
-  .tst-tabs button{width:auto;border:1px solid rgba(243,237,226,.18)!important;border-radius:999px;padding:10px 16px;grid-template-columns:auto auto;gap:8px;white-space:nowrap;font-size:15px}
-  .tst-count{white-space:normal;letter-spacing:.12em;line-height:1.5}
-  .tst-tabs button[aria-selected="true"]{padding-left:16px;border-color:var(--amber)!important}
-  .tst-tabs button i{display:none}
-  .tst-stage{min-height:0}
-  .tst-head{flex-direction:column;align-items:flex-start}
+/* TESTIMONIOS — versión B: marquesina en movimiento */
+.tsb{position:relative;overflow:hidden;background:var(--paper);padding:clamp(80px,11vw,150px) 0 clamp(70px,9vw,120px)}
+.tsb-bg{position:absolute;left:0;top:clamp(40px,6vw,80px);white-space:nowrap;font:500 clamp(120px,20vw,300px)/1 var(--serif);font-style:italic;color:transparent;-webkit-text-stroke:1px rgba(160,114,42,.28);pointer-events:none;will-change:transform;user-select:none}
+.tsb-head{position:relative;text-align:center;margin-bottom:clamp(48px,7vw,88px)}
+.tsb-head p{font:500 13px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--amber-d);margin-bottom:14px}
+.tsb-head h2{font:500 clamp(40px,6vw,80px)/1 var(--serif)}
+.tsb-head h2 em{font-style:italic;color:var(--amber-d)}
+.tsb-rows{position:relative;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.tsb-row{position:relative;display:flex;width:max-content;gap:28px;padding:14px 0;animation:tsbL var(--spd,60s) linear infinite}
+.tsb-row.r2{animation-name:tsbR;margin-top:14px}
+.tsb-rows:hover .tsb-row,.tsb-rows:focus-within .tsb-row{animation-play-state:paused}
+@keyframes tsbL{to{transform:translateX(calc(-50% - 14px))}}
+@keyframes tsbR{from{transform:translateX(calc(-50% - 14px))}to{transform:translateX(0)}}
+.tsb-c{flex:0 0 auto;width:clamp(290px,30vw,420px);background:#fbf7ef;border:1px solid var(--line);border-radius:22px;padding:30px 30px 26px;display:flex;flex-direction:column;gap:22px;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,background .35s;position:relative}
+.tsb-c::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(232,192,112,.28),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.tsb-c:hover{--ty:-6px;box-shadow:0 24px 50px -24px rgba(20,17,13,.35);background:#fff}
+.tsb-c:hover::after{opacity:1}
+.tsb-c q{font:400 clamp(19px,1.55vw,23px)/1.45 var(--serif);font-style:italic;quotes:"“" "”"}
+.tsb-who{display:flex;align-items:center;gap:12px;margin-top:auto;font:500 14px/1.2 var(--sans)}
+.tsb-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--amber);font:500 15px/1 var(--serif);flex:0 0 auto}
+.tsb-c.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tsb-c.dark .tsb-av{background:var(--amber);color:var(--ink)}
+.tsb-c.dark:hover{background:#1c1813}
+.tsb-cta{position:relative;text-align:center;margin-top:clamp(40px,6vw,64px);font-size:15px;color:var(--muted)}
+.tsb-cta a{color:var(--ink);font-weight:500;text-underline-offset:4px}
+@media (max-width:900px){.tsb-row{--spd:45s}.tsb-c{width:82vw}}
+@media (prefers-reduced-motion:reduce){
+  .tsb-row{animation:none;width:auto;flex-wrap:wrap;justify-content:center;padding-inline:16px}
+  .tsb-row [aria-hidden="true"]{display:none}.tsb-row.r2{display:none}
+  .tsb-rows{-webkit-mask:none;mask:none}.tsb-bg{display:none}
 }
-@media (prefers-reduced-motion:reduce){.tst-q,.tst-q blockquote .w{transition:none}.tst-tabs button i{display:none}}
+/* LIGHTBOX */
+.lightbox-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:9999;align-items:center;justify-content:center}
+.lightbox-overlay.active{display:flex}
+.lightbox-img{max-width:90vw;max-height:85vh;object-fit:contain}
+.lightbox-close,.lightbox-nav{position:fixed;color:#fff;background:none;border:none;cursor:pointer;opacity:.7;transition:opacity .2s;line-height:1}
+.lightbox-close{top:1.5rem;right:1.5rem;font-size:2rem}
+.lightbox-nav{top:50%;transform:translateY(-50%);font-size:2.5rem;padding:1rem}
+.lightbox-close:hover,.lightbox-nav:hover{opacity:1}
+.lightbox-prev{left:1rem}.lightbox-next{right:1rem}
 </style>
 </head>
 <body>
@@ -288,20 +328,8 @@ footer a{color:rgba(243,237,226,.75)}
   </div>
 </section>
 
-<section class="gallery" aria-label="Matrimonios fotografiados en Chile">
-  <div class="wrap">
-    <div class="grid">
-      <figure class="g1"><img loading="lazy" src="https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-09.jpg" alt="Retrato de los novios"></figure>
-      <figure class="g2"><img loading="lazy" src="https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-ceremony-01.jpg" alt="Ceremonia de matrimonio"></figure>
-      <figure class="g3"><img loading="lazy" src="https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-bouquet-rings-01.jpg" alt="Anillos y ramo de novia"></figure>
-      <figure class="g4"><img loading="lazy" src="https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-ceremony-01.jpg" alt="Ceremonia de matrimonio"></figure>
-      <figure class="g5"><img loading="lazy" src="https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-hoi-an-ceremony-05.jpg" alt="Momento de la ceremonia de matrimonio"></figure>
-      <figure class="g6"><img loading="lazy" src="https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-party-08.jpg" alt="Fiesta de matrimonio"></figure>
-      <figure class="g7"><img loading="lazy" src="https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-couple-013.jpg" alt="Retrato de los novios"></figure>
-      <figure class="g8"><img loading="lazy" src="https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-party-03.jpg" alt="Fiesta de matrimonio en la pista de baile"></figure>
-    </div>
-    <p class="more"><a href="https://www.crismaturana.com/hoi-an-wedding-photographer">Ver más matrimonios</a></p>
-  </div>
+<section class="reel-wrap" aria-label="Matrimonios fotografiados">
+  <Gallery images={weddingImages} layout="reel" lang="es" featured={[2, 3, 5, 10, 9, 11, 26, 40, 12, 29, 8, 30, 50, 45, 52]} />
 </section>
 
 <section class="approach">
@@ -315,50 +343,39 @@ footer a{color:rgba(243,237,226,.75)}
   </div>
 </section>
 
-<section class="tst" id="testimonios" aria-label="Testimonios">
-  <div class="wrap">
-    <header class="tst-head">
-      <h2>Testi<em>monios</em></h2>
-      <p class="tst-count"><b data-tst-cur>01</b> / 05 · Parejas que fotografié en Chile</p>
-    </header>
-    <div class="tst-body">
-      <ul class="tst-tabs" role="tablist" aria-label="Parejas">
-        <li><button role="tab" id="tst-tab-0" aria-controls="tst-p-0" aria-selected="true" tabindex="0"><span>01</span>Felipe y Carolina<i></i></button></li>
-        <li><button role="tab" id="tst-tab-1" aria-controls="tst-p-1" aria-selected="false" tabindex="-1"><span>02</span>Rodrigo y Fernanda<i></i></button></li>
-        <li><button role="tab" id="tst-tab-2" aria-controls="tst-p-2" aria-selected="false" tabindex="-1"><span>03</span>María José y Camilo<i></i></button></li>
-        <li><button role="tab" id="tst-tab-3" aria-controls="tst-p-3" aria-selected="false" tabindex="-1"><span>04</span>Sofía y Ignacio<i></i></button></li>
-        <li><button role="tab" id="tst-tab-4" aria-controls="tst-p-4" aria-selected="false" tabindex="-1"><span>05</span>Diego y Francisca<i></i></button></li>
-      </ul>
-      <div>
-        <div class="tst-stage">
-        <figure class="tst-q on" role="tabpanel" id="tst-p-0" aria-labelledby="tst-tab-0">
-          <blockquote>“<span class="w" style="--i:0">Pensábamos</span> <span class="w" style="--i:1">que</span> <span class="w" style="--i:2">íbamos</span> <span class="w" style="--i:3">a</span> <span class="w" style="--i:4">estar</span> <span class="w" style="--i:5">posando</span> <span class="w" style="--i:6">todo</span> <span class="w" style="--i:7">el</span> <span class="w" style="--i:8">día</span> <span class="w" style="--i:9">y</span> <span class="w" style="--i:10">fue</span> <span class="w" style="--i:11">todo</span> <span class="w" style="--i:12">lo</span> <span class="w" style="--i:13">contrario.</span> <span class="w" style="--i:14">Casi</span> <span class="w" style="--i:15">no</span> <span class="w" style="--i:16">nos</span> <span class="w" style="--i:17">dimos</span> <span class="w" style="--i:18">cuenta</span> <span class="w" style="--i:19">de</span> <span class="w" style="--i:20">que</span> <span class="w" style="--i:21">estaba</span> <span class="w" style="--i:22">ahí,</span> <span class="w" style="--i:23">y</span> <span class="w" style="--i:24">las</span> <span class="w" style="--i:25">fotos</span> <span class="w" style="--i:26">muestran</span> <span class="w" style="--i:27">el</span> <span class="w" style="--i:28">día</span> <span class="w" style="--i:29">tal</span> <span class="w" style="--i:30">como</span> <span class="w" style="--i:31">lo</span> <span class="w" style="--i:32">vivimos.</span>”</blockquote>
-          <figcaption>Felipe y Carolina</figcaption>
-        </figure>
-        <figure class="tst-q" role="tabpanel" id="tst-p-1" aria-labelledby="tst-tab-1" hidden>
-          <blockquote>“<span class="w" style="--i:0">Agradecemos</span> <span class="w" style="--i:1">mucho</span> <span class="w" style="--i:2">que</span> <span class="w" style="--i:3">Cristóbal</span> <span class="w" style="--i:4">nos</span> <span class="w" style="--i:5">recomendara</span> <span class="w" style="--i:6">hacer</span> <span class="w" style="--i:7">fotos</span> <span class="w" style="--i:8">con</span> <span class="w" style="--i:9">nuestras</span> <span class="w" style="--i:10">familias;</span> <span class="w" style="--i:11">si</span> <span class="w" style="--i:12">no,</span> <span class="w" style="--i:13">no</span> <span class="w" style="--i:14">las</span> <span class="w" style="--i:15">tendríamos.</span> <span class="w" style="--i:16">Hoy</span> <span class="w" style="--i:17">son</span> <span class="w" style="--i:18">las</span> <span class="w" style="--i:19">fotos</span> <span class="w" style="--i:20">que</span> <span class="w" style="--i:21">más</span> <span class="w" style="--i:22">miramos.</span>”</blockquote>
-          <figcaption>Rodrigo y Fernanda</figcaption>
-        </figure>
-        <figure class="tst-q" role="tabpanel" id="tst-p-2" aria-labelledby="tst-tab-2" hidden>
-          <blockquote>“<span class="w" style="--i:0">Los</span> <span class="w" style="--i:1">retratos</span> <span class="w" style="--i:2">al</span> <span class="w" style="--i:3">atardecer</span> <span class="w" style="--i:4">quedaron</span> <span class="w" style="--i:5">muy</span> <span class="w" style="--i:6">lindos.</span> <span class="w" style="--i:7">Cristóbal</span> <span class="w" style="--i:8">nos</span> <span class="w" style="--i:9">recomendó</span> <span class="w" style="--i:10">hacerlos</span> <span class="w" style="--i:11">justo</span> <span class="w" style="--i:12">después</span> <span class="w" style="--i:13">del</span> <span class="w" style="--i:14">cóctel,</span> <span class="w" style="--i:15">antes</span> <span class="w" style="--i:16">de</span> <span class="w" style="--i:17">entrar</span> <span class="w" style="--i:18">al</span> <span class="w" style="--i:19">salón,</span> <span class="w" style="--i:20">y</span> <span class="w" style="--i:21">había</span> <span class="w" style="--i:22">una</span> <span class="w" style="--i:23">luz</span> <span class="w" style="--i:24">preciosa.</span> <span class="w" style="--i:25">Si</span> <span class="w" style="--i:26">no</span> <span class="w" style="--i:27">le</span> <span class="w" style="--i:28">hubiéramos</span> <span class="w" style="--i:29">hecho</span> <span class="w" style="--i:30">caso,</span> <span class="w" style="--i:31">no</span> <span class="w" style="--i:32">los</span> <span class="w" style="--i:33">tendríamos.</span> <span class="w" style="--i:34">¡Y</span> <span class="w" style="--i:35">no</span> <span class="w" style="--i:36">nos</span> <span class="w" style="--i:37">perdimos</span> <span class="w" style="--i:38">ni</span> <span class="w" style="--i:39">un</span> <span class="w" style="--i:40">minuto</span> <span class="w" style="--i:41">de</span> <span class="w" style="--i:42">la</span> <span class="w" style="--i:43">fiesta!</span>”</blockquote>
-          <figcaption>María José y Camilo</figcaption>
-        </figure>
-        <figure class="tst-q" role="tabpanel" id="tst-p-3" aria-labelledby="tst-tab-3" hidden>
-          <blockquote>“<span class="w" style="--i:0">Cristóbal</span> <span class="w" style="--i:1">fue</span> <span class="w" style="--i:2">muy</span> <span class="w" style="--i:3">cercano</span> <span class="w" style="--i:4">y</span> <span class="w" style="--i:5">buena</span> <span class="w" style="--i:6">onda,</span> <span class="w" style="--i:7">así</span> <span class="w" style="--i:8">que</span> <span class="w" style="--i:9">fue</span> <span class="w" style="--i:10">fácil</span> <span class="w" style="--i:11">trabajar</span> <span class="w" style="--i:12">con</span> <span class="w" style="--i:13">él.</span> <span class="w" style="--i:14">Algo</span> <span class="w" style="--i:15">muy</span> <span class="w" style="--i:16">bueno</span> <span class="w" style="--i:17">fue</span> <span class="w" style="--i:18">que</span> <span class="w" style="--i:19">nos</span> <span class="w" style="--i:20">entregó</span> <span class="w" style="--i:21">fotos</span> <span class="w" style="--i:22">al</span> <span class="w" style="--i:23">día</span> <span class="w" style="--i:24">siguiente</span> <span class="w" style="--i:25">del</span> <span class="w" style="--i:26">matrimonio</span> <span class="w" style="--i:27">y</span> <span class="w" style="--i:28">pudimos</span> <span class="w" style="--i:29">compartirlas</span> <span class="w" style="--i:30">con</span> <span class="w" style="--i:31">nuestros</span> <span class="w" style="--i:32">amigos</span> <span class="w" style="--i:33">y</span> <span class="w" style="--i:34">familia.</span>”</blockquote>
-          <figcaption>Sofía y Ignacio</figcaption>
-        </figure>
-        <figure class="tst-q" role="tabpanel" id="tst-p-4" aria-labelledby="tst-tab-4" hidden>
-          <blockquote>“<span class="w" style="--i:0">Recomendaría</span> <span class="w" style="--i:1">mucho</span> <span class="w" style="--i:2">la</span> <span class="w" style="--i:3">sesión</span> <span class="w" style="--i:4">preboda:</span> <span class="w" style="--i:5">sirve</span> <span class="w" style="--i:6">para</span> <span class="w" style="--i:7">soltarse</span> <span class="w" style="--i:8">frente</span> <span class="w" style="--i:9">a</span> <span class="w" style="--i:10">la</span> <span class="w" style="--i:11">cámara</span> <span class="w" style="--i:12">y</span> <span class="w" style="--i:13">conocer</span> <span class="w" style="--i:14">a</span> <span class="w" style="--i:15">Cristóbal,</span> <span class="w" style="--i:16">que</span> <span class="w" style="--i:17">fue</span> <span class="w" style="--i:18">muy</span> <span class="w" style="--i:19">simpático</span> <span class="w" style="--i:20">con</span> <span class="w" style="--i:21">la</span> <span class="w" style="--i:22">familia</span> <span class="w" style="--i:23">y,</span> <span class="w" style="--i:24">obviamente,</span> <span class="w" style="--i:25">con</span> <span class="w" style="--i:26">nosotros.</span> <span class="w" style="--i:27">¡Recomendadísimo!</span>”</blockquote>
-          <figcaption>Diego y Francisca</figcaption>
-        </figure>
-        </div>
-        <div class="tst-nav">
-          <button type="button" data-tst-prev aria-label="Testimonio anterior">←</button>
-          <button type="button" data-tst-next aria-label="Testimonio siguiente">→</button>
-        </div>
-      </div>
-    </div>
+<section class="tsb" id="testimonios" aria-label="Testimonios">
+  <div class="tsb-bg" data-tsb-bg aria-hidden="true">testimonios · testimonios · testimonios · testimonios</div>
+  <div class="wrap tsb-head">
+    <p>Parejas que fotografié en Chile</p>
+    <h2>Testi<em>monios</em></h2>
   </div>
+  <div class="tsb-rows">
+      <div class="tsb-row r1">
+        <figure class="tsb-c"><q>Pensábamos que íbamos a estar posando todo el día y fue todo lo contrario. Casi no nos dimos cuenta de que estaba ahí, y las fotos muestran el día tal como lo vivimos.</q><figcaption class="tsb-who"><span class="tsb-av" aria-hidden="true">FC</span>Felipe y Carolina</figcaption></figure>
+        <figure class="tsb-c dark"><q>Agradecemos mucho que Cristóbal nos recomendara hacer fotos con nuestras familias; si no, no las tendríamos. Hoy son las fotos que más miramos.</q><figcaption class="tsb-who"><span class="tsb-av" aria-hidden="true">RF</span>Rodrigo y Fernanda</figcaption></figure>
+        <figure class="tsb-c"><q>Los retratos al atardecer quedaron muy lindos. Cristóbal nos recomendó hacerlos justo después del cóctel, antes de entrar al salón, y había una luz preciosa. Si no le hubiéramos hecho caso, no los tendríamos. ¡Y no nos perdimos ni un minuto de la fiesta!</q><figcaption class="tsb-who"><span class="tsb-av" aria-hidden="true">MC</span>María José y Camilo</figcaption></figure>
+        <figure class="tsb-c dark"><q>Cristóbal fue muy cercano y buena onda, así que fue fácil trabajar con él. Algo muy bueno fue que nos entregó fotos al día siguiente del matrimonio y pudimos compartirlas con nuestros amigos y familia.</q><figcaption class="tsb-who"><span class="tsb-av" aria-hidden="true">SI</span>Sofía y Ignacio</figcaption></figure>
+        <figure class="tsb-c"><q>Recomendaría mucho la sesión preboda: sirve para soltarse frente a la cámara y conocer a Cristóbal, que fue muy simpático con la familia y, obviamente, con nosotros. ¡Recomendadísimo!</q><figcaption class="tsb-who"><span class="tsb-av" aria-hidden="true">DF</span>Diego y Francisca</figcaption></figure>
+        <figure class="tsb-c" aria-hidden="true"><q>Pensábamos que íbamos a estar posando todo el día y fue todo lo contrario. Casi no nos dimos cuenta de que estaba ahí, y las fotos muestran el día tal como lo vivimos.</q><figcaption class="tsb-who"><span class="tsb-av" aria-hidden="true">FC</span>Felipe y Carolina</figcaption></figure>
+        <figure class="tsb-c dark" aria-hidden="true"><q>Agradecemos mucho que Cristóbal nos recomendara hacer fotos con nuestras familias; si no, no las tendríamos. Hoy son las fotos que más miramos.</q><figcaption class="tsb-who"><span class="tsb-av" aria-hidden="true">RF</span>Rodrigo y Fernanda</figcaption></figure>
+        <figure class="tsb-c" aria-hidden="true"><q>Los retratos al atardecer quedaron muy lindos. Cristóbal nos recomendó hacerlos justo después del cóctel, antes de entrar al salón, y había una luz preciosa. Si no le hubiéramos hecho caso, no los tendríamos. ¡Y no nos perdimos ni un minuto de la fiesta!</q><figcaption class="tsb-who"><span class="tsb-av" aria-hidden="true">MC</span>María José y Camilo</figcaption></figure>
+        <figure class="tsb-c dark" aria-hidden="true"><q>Cristóbal fue muy cercano y buena onda, así que fue fácil trabajar con él. Algo muy bueno fue que nos entregó fotos al día siguiente del matrimonio y pudimos compartirlas con nuestros amigos y familia.</q><figcaption class="tsb-who"><span class="tsb-av" aria-hidden="true">SI</span>Sofía y Ignacio</figcaption></figure>
+        <figure class="tsb-c" aria-hidden="true"><q>Recomendaría mucho la sesión preboda: sirve para soltarse frente a la cámara y conocer a Cristóbal, que fue muy simpático con la familia y, obviamente, con nosotros. ¡Recomendadísimo!</q><figcaption class="tsb-who"><span class="tsb-av" aria-hidden="true">DF</span>Diego y Francisca</figcaption></figure>
+      </div>
+      <div class="tsb-row r2">
+        <figure class="tsb-c dark"><q>Cristóbal fue muy cercano y buena onda, así que fue fácil trabajar con él. Algo muy bueno fue que nos entregó fotos al día siguiente del matrimonio y pudimos compartirlas con nuestros amigos y familia.</q><figcaption class="tsb-who"><span class="tsb-av" aria-hidden="true">SI</span>Sofía y Ignacio</figcaption></figure>
+        <figure class="tsb-c"><q>Recomendaría mucho la sesión preboda: sirve para soltarse frente a la cámara y conocer a Cristóbal, que fue muy simpático con la familia y, obviamente, con nosotros. ¡Recomendadísimo!</q><figcaption class="tsb-who"><span class="tsb-av" aria-hidden="true">DF</span>Diego y Francisca</figcaption></figure>
+        <figure class="tsb-c dark"><q>Pensábamos que íbamos a estar posando todo el día y fue todo lo contrario. Casi no nos dimos cuenta de que estaba ahí, y las fotos muestran el día tal como lo vivimos.</q><figcaption class="tsb-who"><span class="tsb-av" aria-hidden="true">FC</span>Felipe y Carolina</figcaption></figure>
+        <figure class="tsb-c"><q>Agradecemos mucho que Cristóbal nos recomendara hacer fotos con nuestras familias; si no, no las tendríamos. Hoy son las fotos que más miramos.</q><figcaption class="tsb-who"><span class="tsb-av" aria-hidden="true">RF</span>Rodrigo y Fernanda</figcaption></figure>
+        <figure class="tsb-c"><q>Los retratos al atardecer quedaron muy lindos. Cristóbal nos recomendó hacerlos justo después del cóctel, antes de entrar al salón, y había una luz preciosa. Si no le hubiéramos hecho caso, no los tendríamos. ¡Y no nos perdimos ni un minuto de la fiesta!</q><figcaption class="tsb-who"><span class="tsb-av" aria-hidden="true">MC</span>María José y Camilo</figcaption></figure>
+        <figure class="tsb-c dark" aria-hidden="true"><q>Cristóbal fue muy cercano y buena onda, así que fue fácil trabajar con él. Algo muy bueno fue que nos entregó fotos al día siguiente del matrimonio y pudimos compartirlas con nuestros amigos y familia.</q><figcaption class="tsb-who"><span class="tsb-av" aria-hidden="true">SI</span>Sofía y Ignacio</figcaption></figure>
+        <figure class="tsb-c" aria-hidden="true"><q>Recomendaría mucho la sesión preboda: sirve para soltarse frente a la cámara y conocer a Cristóbal, que fue muy simpático con la familia y, obviamente, con nosotros. ¡Recomendadísimo!</q><figcaption class="tsb-who"><span class="tsb-av" aria-hidden="true">DF</span>Diego y Francisca</figcaption></figure>
+        <figure class="tsb-c dark" aria-hidden="true"><q>Pensábamos que íbamos a estar posando todo el día y fue todo lo contrario. Casi no nos dimos cuenta de que estaba ahí, y las fotos muestran el día tal como lo vivimos.</q><figcaption class="tsb-who"><span class="tsb-av" aria-hidden="true">FC</span>Felipe y Carolina</figcaption></figure>
+        <figure class="tsb-c" aria-hidden="true"><q>Agradecemos mucho que Cristóbal nos recomendara hacer fotos con nuestras familias; si no, no las tendríamos. Hoy son las fotos que más miramos.</q><figcaption class="tsb-who"><span class="tsb-av" aria-hidden="true">RF</span>Rodrigo y Fernanda</figcaption></figure>
+        <figure class="tsb-c" aria-hidden="true"><q>Los retratos al atardecer quedaron muy lindos. Cristóbal nos recomendó hacerlos justo después del cóctel, antes de entrar al salón, y había una luz preciosa. Si no le hubiéramos hecho caso, no los tendríamos. ¡Y no nos perdimos ni un minuto de la fiesta!</q><figcaption class="tsb-who"><span class="tsb-av" aria-hidden="true">MC</span>María José y Camilo</figcaption></figure>
+      </div>
+  </div>
+  <p class="wrap tsb-cta">¿Quieren ser la próxima historia? <a href="#paquetes">Ver precios de la temporada</a></p>
 </section>
 
 <section class="packages" id="paquetes">
@@ -476,19 +493,32 @@ footer a{color:rgba(243,237,226,.75)}
 </script>
 <script is:inline>
 (()=>{const root=document.getElementById('testimonios');if(!root)return;
-const tabs=[...root.querySelectorAll('[role=tab]')],ps=[...root.querySelectorAll('[role=tabpanel]')],cur=root.querySelector('[data-tst-cur]');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const DUR=7000;let i=0,t=null,inView=false;
-function show(n,focus){i=(n+tabs.length)%tabs.length;tabs.forEach((b,k)=>{const on=k===i;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;const bar=b.querySelector('i');if(bar){bar.style.animation='none';void bar.offsetWidth;bar.style.animation='';}});
-ps.forEach((p,k)=>{const on=k===i;p.hidden=!on;p.classList.toggle('on',false);if(on)requestAnimationFrame(()=>p.classList.add('on'));});
-cur.textContent=String(i+1).padStart(2,'0');if(focus)tabs[i].focus();if(innerWidth<=900)tabs[i].scrollIntoView({block:'nearest',inline:'center',behavior:reduce?'auto':'smooth'});restart();}
-function restart(){clearTimeout(t);if(!reduce&&inView&&!root.classList.contains('paused'))t=setTimeout(()=>show(i+1),DUR);}
-root.style.setProperty('--dur',DUR+'ms');
-tabs.forEach((b,k)=>{b.addEventListener('click',()=>show(k));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();show(i+1,true)}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();show(i-1,true)}});});
-root.querySelector('[data-tst-next]').addEventListener('click',()=>show(i+1));root.querySelector('[data-tst-prev]').addEventListener('click',()=>show(i-1));
-const pause=on=>{root.classList.toggle('paused',on);on?clearTimeout(t):show(i);};
-root.addEventListener('mouseenter',()=>pause(true));root.addEventListener('mouseleave',()=>pause(false));root.addEventListener('focusin',()=>pause(true));root.addEventListener('focusout',()=>pause(false));
-new IntersectionObserver(es=>{inView=es[0].isIntersecting;inView?restart():clearTimeout(t);},{threshold:.35}).observe(root);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const bg=root.querySelector('[data-tsb-bg]');let tick=false;
+const onScroll=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const r=root.getBoundingClientRect();const p=(innerHeight-r.top)/(innerHeight+r.height);bg.style.transform=`translateX(${(-p*35).toFixed(2)}%)`;tick=false;});};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+if(matchMedia('(hover: hover)').matches){root.querySelectorAll('.tsb-c').forEach(c=>{
+c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+c.style.setProperty('--ry',((x-.5)*10).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y)*10).toFixed(2)+'deg');c.style.setProperty('--mx',(x*100)+'%');c.style.setProperty('--my',(y*100)+'%');});
+c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');});});}
 })();
+</script>
+<div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto en grande">
+  <button class="lightbox-close" id="lightbox-close" aria-label="Cerrar">&times;</button>
+  <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Anterior">&#8249;</button>
+  <img class="lightbox-img" id="lightbox-img" src="" alt="">
+  <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Siguiente">&#8250;</button>
+</div>
+<script is:inline>
+(()=>{const lb=document.getElementById('lightbox'),im=document.getElementById('lightbox-img');let g=[],i=0;
+const show=()=>{im.src=g[i]};
+window.openLightbox=(imgs,idx)=>{g=imgs;i=idx;show();lb.classList.add('active');document.body.style.overflow='hidden'};
+const close=()=>{lb.classList.remove('active');document.body.style.overflow=''};
+document.getElementById('lightbox-close').onclick=close;
+document.getElementById('lightbox-prev').onclick=()=>{i=(i-1+g.length)%g.length;show()};
+document.getElementById('lightbox-next').onclick=()=>{i=(i+1)%g.length;show()};
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('active'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft'){i=(i-1+g.length)%g.length;show()}if(e.key==='ArrowRight'){i=(i+1)%g.length;show()}});})();
 </script>
 </body>
 </html>
