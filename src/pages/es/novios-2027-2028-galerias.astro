@@ -1,0 +1,175 @@
+---
+// Página oculta (noindex) para que Cris compare 4 estilos de galería modernos con sus fotos reales.
+const C = 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-';
+const hoi = ['hoi-an-hero-01','hoi-an-ceremony-01','hoi-an-ceremony-02','hoi-an-ceremony-05','hoi-an-couple-portrait-01','hoi-an-couple-portrait-03','hoi-an-ceremony-08','hoi-an-couple-portrait-02','hoi-an-reception-01'];
+const chi = ['chile-couple-09','chile-ceremony-01','chile-bouquet-rings-01','chile-party-08','chile-couple-013','chile-just-married-01','chile-party-03','chile-embrace-01','chile-veil-portrait-01'];
+const src = (k) => `${C}${k}.jpg`;
+const chapters = [
+  { n: '01', t: 'Hội An', s: 'Ceremonia entre arrozales', k: 'hoi-an-ceremony-01' },
+  { n: '02', t: 'Da Nang', s: 'Retratos al atardecer', k: 'hoi-an-couple-portrait-01' },
+  { n: '03', t: 'Santiago', s: 'La pista llena', k: 'chile-party-08' },
+  { n: '04', t: 'Valle Central', s: 'El sí, sin poses', k: 'chile-ceremony-01' },
+  { n: '05', t: 'Sur de Chile', s: 'Luz de tarde', k: 'chile-couple-09' },
+];
+const strip = [...hoi.slice(0,6), ...chi.slice(0,6)];
+const cols = [[hoi[0],chi[0],hoi[3],chi[3],hoi[6]],[chi[1],hoi[1],chi[4],hoi[4],chi[7]],[hoi[2],chi[2],hoi[5],chi[5],hoi[7]]];
+---
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estilos de galería · Cris Maturana</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style is:global>
+:root{--ink:#14110d;--ink2:#0d0c0a;--paper:#f3ede2;--paper2:#e9e1d2;--amber:#e8c070;--amberd:#a0722a;--muted:#6f665a;--line:#d8cdb9;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--paper);font:300 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+.top{position:sticky;top:0;z-index:50;background:rgba(13,12,10,.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(243,237,226,.1)}
+.top .wrap{display:flex;gap:6px;align-items:center;justify-content:space-between;padding:12px 0;flex-wrap:wrap}
+.top b{font:500 20px/1 var(--serif)}
+.top nav{display:flex;gap:6px;flex-wrap:wrap}
+.top a{color:var(--paper);text-decoration:none;font-size:14px;padding:8px 14px;border:1px solid rgba(243,237,226,.2);border-radius:999px}
+.top a:hover{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+.lab{padding:clamp(56px,8vw,110px) 0 clamp(24px,3vw,40px)}
+.lab span{font:500 13px/1 var(--sans);letter-spacing:.2em;color:var(--amber)}
+.lab h2{font:500 clamp(36px,5.5vw,72px)/1 var(--serif);margin:10px 0 8px}
+.lab p{color:rgba(243,237,226,.65);max-width:60ch}
+
+/* 1 · Scroll horizontal fijado */
+.hs{height:calc(var(--n)*55vh + 100vh);position:relative}
+.hs-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+.hs-track{display:flex;gap:2vw;padding-left:5vw;will-change:transform}
+.hs-item{flex:0 0 auto;height:70vh;position:relative}
+.hs-item img{height:100%;width:auto;object-fit:cover;filter:saturate(.95)}
+.hs-item:nth-child(even){margin-top:12vh}
+.hs-item figcaption{position:absolute;left:0;bottom:-30px;font:400 13px/1 var(--sans);letter-spacing:.14em;color:rgba(243,237,226,.6)}
+.hs-count{position:absolute;right:5vw;bottom:5vh;font:400 clamp(40px,7vw,96px)/1 var(--serif);font-style:italic;color:var(--amber)}
+.hs-bar{position:absolute;left:5vw;right:5vw;bottom:3vh;height:1px;background:rgba(243,237,226,.15)}
+.hs-bar i{display:block;height:100%;width:0;background:var(--amber)}
+
+/* 2 · Índice con imagen que sigue al cursor */
+.idx{position:relative;border-top:1px solid rgba(243,237,226,.14)}
+.idx a{display:grid;grid-template-columns:70px 1fr auto;align-items:baseline;gap:16px;padding:clamp(18px,2.6vw,30px) 0;border-bottom:1px solid rgba(243,237,226,.14);color:var(--paper);text-decoration:none;transition:padding .4s cubic-bezier(.2,.7,.2,1),color .3s}
+.idx a span{font-size:13px;letter-spacing:.14em;color:rgba(243,237,226,.45)}
+.idx a b{font:400 clamp(36px,6.5vw,92px)/1 var(--serif)}
+.idx a em{font-style:normal;color:rgba(243,237,226,.55);font-size:15px}
+.idx a:hover{padding-left:24px;color:var(--amber)}
+.idx-float{position:fixed;left:0;top:0;width:clamp(220px,24vw,360px);aspect-ratio:4/5;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) scale(.85) rotate(-3deg);transition:opacity .3s,transform .4s cubic-bezier(.2,.7,.2,1);overflow:hidden}
+.idx-float.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
+.idx-float img{width:100%;height:100%;object-fit:cover}
+.idx-thumb{display:none}
+
+/* 3 · Columnas con parallax */
+.px{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:20vh}
+.px-col{display:flex;flex-direction:column;gap:14px;will-change:transform}
+.px-col img{width:100%;height:auto;border-radius:4px;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .4s}
+.px-col figure{overflow:hidden;border-radius:4px}
+.px-col figure:hover img{transform:scale(1.05)}
+
+/* 4 · Mosaico con apertura a pantalla completa */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(90px,11vw,160px);gap:10px;padding-bottom:12vh}
+.bento button{all:unset;cursor:zoom-in;position:relative;overflow:hidden;border-radius:6px;clip-path:inset(12% 12% 12% 12% round 6px);opacity:0;transition:clip-path 1s cubic-bezier(.2,.7,.2,1),opacity .8s}
+.bento button.in{clip-path:inset(0 0 0 0 round 6px);opacity:1}
+.bento button img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.bento button:hover img{transform:scale(1.06)}
+.bento button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.b1{grid-column:span 3;grid-row:span 3}.b2{grid-column:span 3;grid-row:span 2}.b3{grid-column:span 2;grid-row:span 2}.b4{grid-column:span 1;grid-row:span 2}.b5{grid-column:span 2;grid-row:span 2}.b6{grid-column:span 2;grid-row:span 2}.b7{grid-column:span 2;grid-row:span 2}
+.lb{position:fixed;inset:0;z-index:80;background:rgba(13,12,10,.94);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .35s}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{max-width:92vw;max-height:86vh;transform:scale(.94);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.lb.on img{transform:none}
+.lb button{all:unset;cursor:pointer;position:absolute;width:52px;height:52px;border-radius:50%;border:1px solid rgba(243,237,226,.35);display:grid;place-items:center;font-size:20px}
+.lb .x{top:20px;right:20px}.lb .p{left:20px;top:50%}.lb .n{right:20px;top:50%}
+.end{padding:12vh 0;text-align:center;color:rgba(243,237,226,.6)}
+
+@media (max-width:760px){
+  .hs{height:auto}.hs-pin{position:relative;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 0 50px}
+  .hs-track{transform:none!important;padding-right:5vw}.hs-item{height:56vh;scroll-snap-align:center}.hs-item:nth-child(even){margin-top:0}.hs-count,.hs-bar{display:none}
+  .idx a{grid-template-columns:44px 1fr}.idx a em{grid-column:2}.idx-float{display:none}
+  .idx-thumb{display:block;grid-column:1/-1;aspect-ratio:16/10;object-fit:cover;width:100%;margin-top:8px}
+  .px{grid-template-columns:repeat(2,minmax(0,1fr))}.px-col:nth-child(3){display:none}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:42vw}.bento button{grid-column:span 1!important;grid-row:span 1!important}.bento .b1{grid-column:span 2!important;grid-row:span 2!important}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.bento button{clip-path:none;opacity:1}.hs{height:auto}.hs-pin{position:relative;height:auto;overflow-x:auto}.hs-track{transform:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><b>Estilos de galería</b><nav><a href="#g1">1 · Horizontal</a><a href="#g2">2 · Índice</a><a href="#g3">3 · Parallax</a><a href="#g4">4 · Mosaico</a></nav></div></header>
+
+<section id="g1">
+  <div class="wrap lab"><span>ESTILO 1</span><h2>Recorrido horizontal</h2><p>Al bajar con la rueda del mouse, las fotos avanzan de lado como una película. Muy usado en sitios premiados de fotógrafos y estudios.</p></div>
+  <div class="hs" style={`--n:${strip.length}`} data-hs>
+    <div class="hs-pin">
+      <div class="hs-track" data-hs-track>
+        {strip.map((k,i)=>(<figure class="hs-item"><img loading="lazy" src={src(k)} alt="Fotografía de matrimonio"><figcaption>{String(i+1).padStart(2,'0')} · {k.startsWith('hoi') ? 'Hội An' : 'Chile'}</figcaption></figure>))}
+      </div>
+      <div class="hs-count"><span data-hs-n>01</span> / {String(strip.length).padStart(2,'0')}</div>
+      <div class="hs-bar"><i data-hs-bar></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="g2" class="wrap">
+  <div class="lab"><span>ESTILO 2</span><h2>Índice de historias</h2><p>Una lista tipográfica grande. Al pasar el mouse por cada matrimonio aparece su foto flotando junto al cursor. En el celular, la foto se muestra bajo cada nombre.</p></div>
+  <div class="idx" data-idx>
+    {chapters.map(c=>(<a href="#g2" data-img={src(c.k)}><span>{c.n}</span><b>{c.t}</b><em>{c.s}</em><img class="idx-thumb" loading="lazy" src={src(c.k)} alt=""></a>))}
+  </div>
+  <div class="idx-float" data-float aria-hidden="true"><img alt=""></div>
+</section>
+
+<section id="g3" class="wrap">
+  <div class="lab"><span>ESTILO 3</span><h2>Columnas en movimiento</h2><p>Tres columnas que se desplazan a distinta velocidad al bajar. Da profundidad sin distraer de las fotos.</p></div>
+  <div class="px" data-px>
+    {cols.map((c,ci)=>(<div class="px-col" data-speed={[0.08,-0.06,0.12][ci]}>{c.map(k=>(<figure><img loading="lazy" src={src(k)} alt="Fotografía de matrimonio"></figure>))}</div>))}
+  </div>
+</section>
+
+<section id="g4" class="wrap">
+  <div class="lab"><span>ESTILO 4</span><h2>Mosaico que se revela</h2><p>Las fotos se abren como una cortina al llegar a ellas. Al hacer clic se ven a pantalla completa, con flechas y teclado.</p></div>
+  <div class="bento" data-bento>
+    {[hoi[0],chi[0],hoi[4],chi[2],hoi[1],chi[3],hoi[5]].map((k,i)=>(<button type="button" class={`b${i+1}`} data-full={src(k)} aria-label="Ver foto en grande"><img loading="lazy" src={src(k)} alt="Fotografía de matrimonio"></button>))}
+  </div>
+</section>
+<div class="lb" data-lb role="dialog" aria-modal="true" aria-label="Foto en grande"><img alt=""><button class="x" type="button" aria-label="Cerrar">✕</button><button class="p" type="button" aria-label="Anterior">←</button><button class="n" type="button" aria-label="Siguiente">→</button></div>
+
+<p class="end wrap">Elige el estilo que más te guste y lo aplico a tu galería de matrimonios.</p>
+
+<script is:inline>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, wide=()=>innerWidth>760;
+// 1 horizontal
+const hs=document.querySelector('[data-hs]'),tr=document.querySelector('[data-hs-track]'),nEl=document.querySelector('[data-hs-n]'),bar=document.querySelector('[data-hs-bar]'),total=tr.children.length;
+// 3 parallax
+const cols=[...document.querySelectorAll('[data-px] .px-col')],px=document.querySelector('[data-px]');
+let tick=false;
+function frame(){tick=false;if(reduce)return;
+ if(wide()){const r=hs.getBoundingClientRect(),max=hs.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/max)),dist=tr.scrollWidth-innerWidth+innerWidth*.1;
+  tr.style.transform=`translate3d(${-p*dist}px,0,0)`;bar.style.width=(p*100)+'%';nEl.textContent=String(Math.min(total,1+Math.floor(p*total))).padStart(2,'0');}
+ const pr=px.getBoundingClientRect();cols.forEach(c=>{c.style.transform=`translate3d(0,${(pr.top-innerHeight/2)*+c.dataset.speed}px,0)`;});}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});addEventListener('resize',frame);frame();
+// 2 index float
+const fl=document.querySelector('[data-float]'),fi=fl.querySelector('img');let fx=0,fy=0,tx=0,ty=0,raf=null;
+function follow(){fx+=(tx-fx)*.15;fy+=(ty-fy)*.15;fl.style.left=fx+'px';fl.style.top=fy+'px';raf=requestAnimationFrame(follow)}
+document.querySelectorAll('[data-idx] a').forEach(a=>{
+ a.addEventListener('click',e=>e.preventDefault());
+ a.addEventListener('mouseenter',e=>{fi.src=a.dataset.img;fl.classList.add('on');tx=fx=e.clientX;ty=fy=e.clientY;if(!raf&&!reduce)raf=requestAnimationFrame(follow)});
+ a.addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;if(reduce){fl.style.left=tx+'px';fl.style.top=ty+'px'}});
+ a.addEventListener('mouseleave',()=>{fl.classList.remove('on');cancelAnimationFrame(raf);raf=null});});
+// 4 bento reveal + lightbox
+const bs=[...document.querySelectorAll('[data-bento] button')];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.2});
+bs.forEach((b,i)=>{b.style.transitionDelay=(i%4)*90+'ms';io.observe(b)});
+const lb=document.querySelector('[data-lb]'),li=lb.querySelector('img');let cur=0,last=null;
+const open=i=>{cur=(i+bs.length)%bs.length;li.src=bs[cur].dataset.full;lb.classList.add('on');lb.querySelector('.x').focus()};
+const close=()=>{lb.classList.remove('on');last&&last.focus()};
+bs.forEach((b,i)=>b.addEventListener('click',()=>{last=b;open(i)}));
+lb.querySelector('.x').onclick=close;lb.querySelector('.p').onclick=()=>open(cur-1);lb.querySelector('.n').onclick=()=>open(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')open(cur+1);if(e.key==='ArrowLeft')open(cur-1)});
+}
+</script>
+</body>
+</html>
