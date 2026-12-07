@@ -59,7 +59,7 @@ const images = [
   { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-reception-decor-01.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-reception-decor-01.jpg' },
   { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-reception-night-01.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-reception-night-01.jpg' },
   { thumb: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-veil-portrait-01.jpg', full: 'https://CrisMaturana.b-cdn.net/Weddings/wedding-photographer-chile-veil-portrait-01.jpg' },
-].map(img => ({ ...img, alt: 'Fotografía de matrimonio por Cris Maturana' }));
+].map(img => ({ ...img, alt: 'Fotografía de matrimonio por Cris Maturana', vertical: ['hoi-an-couple-portrait-02','hoi-an-couple-portrait-03','hoi-an-couple-portrait-04','hoi-an-couple-portrait-05','hoi-an-groom-portrait-01','chile-couple-08'].some(v => img.thumb.includes(v)) }));
 ---
 
 <Layout
@@ -102,7 +102,7 @@ const images = [
   </div>
   <section class="section gallery-section">
     <div class="container">
-      <Gallery images={images} layout="rows" columns={3} />
+      <Gallery images={images} layout="reel" />
     </div>
   </section>
 
