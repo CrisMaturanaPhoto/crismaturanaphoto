@@ -49,7 +49,7 @@ const alternates = buildAlternates('/wedding-prices', '/es/precios-matrimonios')
           "name": "¿Qué incluye cada paquete de matrimonio?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Todos los paquetes incluyen fotos editadas en alta resolución y galería privada online. Desde La Jornada Completa en adelante se suma sesión de pareja antes de la boda y llamada de planificación previa; El Día Entero además incluye un álbum impreso de 30×30 cm."
+            "text": "Todos los paquetes incluyen fotos editadas en alta resolución y galería privada online. Desde La Jornada Completa en adelante se suma sesión de pareja antes de la boda y llamada de planificación previa; El Día Entero además incluye un photobook Lay Flat de 30×30 cm (30 páginas, 130 fotos), que también se puede sumar a cualquier otro paquete por $160.000 CLP."
           }
         },
         {
@@ -175,7 +175,7 @@ const alternates = buildAlternates('/wedding-prices', '/es/precios-matrimonios')
             <li><span class="icon-check">✓</span><span>700+ fotos editadas en alta resolución</span></li>
             <li><span class="icon-check">✓</span><span>Galería privada online</span></li>
             <li class="value-add"><span class="icon-star">★</span><span>Sesión de pareja antes de la boda</span></li>
-            <li class="value-add"><span class="icon-star">★</span><span>Photobook de regalo: 30×30 cm · 30 páginas · 130 fotos · formato tradicional con folia</span></li>
+            <li class="value-add"><span class="icon-star">★</span><span>Photobook incluido: 30×30 cm · 30 páginas · 130 fotos · Lay Flat profesional, tapa impresa</span></li>
             <li class="delivery"><span class="icon-del">↓</span><span>JPG web/redes + resolución completa para imprimir</span></li>
           </ul>
           <div class="pkg-cta-group">
@@ -191,30 +191,53 @@ const alternates = buildAlternates('/wedding-prices', '/es/precios-matrimonios')
 
       <p class="extra-hour-note">Hora extra: <strong>$110.000 CLP</strong></p>
 
-      <div class="photobook-addon">
-        <p class="photobook-label">Álbum impreso · Opcional</p>
-        <h2 class="section-title" style="text-align:center;">Photobooks</h2>
-        <p class="photobook-heading">Formato profesional Lay Flat 30×30 cm · 30 páginas</p>
-        <p class="photobook-text">Impreso en papel fotográfico FUJIFILM de 400 grs, con apertura totalmente plana (180°). Súmalo a cualquier paquete de matrimonio.</p>
+      <div class="photobook-addon" id="photobook">
+        <div class="pb-layout">
+          <section class="pb-media" id="pb-carousel" aria-roledescription="carrusel" aria-label="Fotos del photobook">
+            <div class="pb-stage" id="pb-stage">
+            <img class="pb-slide is-active" src="/images/photobook/photobook-01.webp" alt="Photobook de matrimonio 30×30 cm con tapa impresa sobre una mesa de madera" data-label="Tapa" loading="lazy" width="1200" height="1600" />
+            <img class="pb-slide" src="/images/photobook/photobook-02.webp" alt="Photobook Lay Flat abierto en 180°, con una foto de los novios a doble página" data-label="Apertura plana" loading="lazy" width="1200" height="1600" />
+            <img class="pb-slide" src="/images/photobook/photobook-03.webp" alt="Photobook de matrimonio en una mesa de living junto a una taza de café" data-label="En casa" loading="lazy" width="1200" height="1600" />
+            <img class="pb-slide" src="/images/photobook/photobook-04.webp" alt="Photobook de matrimonio de pie, vista frontal de la tapa impresa" data-label="Detalle" loading="lazy" width="1200" height="1600" />
+            </div>
+            <div class="pb-viewbar">
+              <button type="button" class="pb-round" data-step="-1" aria-label="Foto anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+              <div class="pb-thumbs">
+            <button type="button" class="pb-thumb" data-go="0" aria-label="Tapa" aria-pressed="true"><img src="/images/photobook/photobook-01.webp" alt="" loading="lazy" /></button>
+            <button type="button" class="pb-thumb" data-go="1" aria-label="Apertura plana" aria-pressed="false"><img src="/images/photobook/photobook-02.webp" alt="" loading="lazy" /></button>
+            <button type="button" class="pb-thumb" data-go="2" aria-label="En casa" aria-pressed="false"><img src="/images/photobook/photobook-03.webp" alt="" loading="lazy" /></button>
+            <button type="button" class="pb-thumb" data-go="3" aria-label="Detalle" aria-pressed="false"><img src="/images/photobook/photobook-04.webp" alt="" loading="lazy" /></button>
+              </div>
+              <button type="button" class="pb-round" data-step="1" aria-label="Foto siguiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+            </div>
+            <p class="pb-viewlabel" id="pb-viewlabel" aria-live="polite">Tapa · 1 / 4</p>
+          </section>
 
-        <div class="photobook-grid">
-          <div class="photobook-item">
-            <p class="photobook-item-name">Tapa Impresa</p>
-            <p class="photobook-item-desc">Tapa en cartón piedra de 3mm con acabado impreso termolaminado.</p>
-            <div class="photobook-item-divider"></div>
-            <p class="photobook-item-price"><span class="currency">CLP</span> $160.000</p>
-          </div>
-          <div class="photobook-item">
-            <p class="photobook-item-name">Tapa con Folia</p>
-            <p class="photobook-item-desc">Tapa con grabado en folia dorada o plateada.</p>
-            <div class="photobook-item-divider"></div>
-            <p class="photobook-item-price"><span class="currency">CLP</span> $180.000</p>
-          </div>
-          <div class="photobook-item">
-            <p class="photobook-item-name">Tapa Acrílico</p>
-            <p class="photobook-item-desc">Tapa en acrílico impreso de primer nivel.</p>
-            <div class="photobook-item-divider"></div>
-            <p class="photobook-item-price"><span class="currency">CLP</span> $200.000</p>
+          <div class="pb-info">
+            <p class="photobook-label">Álbum impreso · Incluido en El Día Entero</p>
+            <h2 class="section-title">El Photobook</h2>
+            <p class="photobook-heading">Formato profesional Lay Flat · 30×30 cm</p>
+            <p class="pb-text">Es el álbum que se entrega con <strong>El Día Entero + Photobook</strong>: tu matrimonio contado en papel, diseñado por mí a partir de tus mejores fotos e impreso en un laboratorio profesional.</p>
+
+            <ul class="pb-specs">
+              <li><span>Tamaño</span><span>30×30 cm</span></li>
+              <li><span>Páginas</span><span>30 páginas (15 hojas)</span></li>
+              <li><span>Fotos</span><span>130 fotos seleccionadas</span></li>
+              <li><span>Papel</span><span>Fotográfico FUJIFILM de 400 grs</span></li>
+              <li><span>Tapa</span><span>Impresa, en cartón piedra de 3 mm con acabado termolaminado</span></li>
+              <li><span>Apertura</span><span>Totalmente plana (180°)</span></li>
+            </ul>
+
+            <div class="pb-layflat">
+              <p class="pb-layflat-title">¿Qué es la apertura plana Lay Flat?</p>
+              <p>A diferencia de un álbum tradicional, que se abre «estilo paloma» y esconde parte de la foto en el pliegue central, el formato profesional se abre completamente plano, en 180°. Así una misma fotografía puede ocupar las dos páginas sin cortes. Además, se imprime en papel fotográfico —no en papel couché de 250 grs como los formatos tradicionales—, con una calidad de impresión superior.</p>
+            </div>
+
+            <div class="pb-price-box">
+              <p class="pb-price-label">¿Lo quieres con otro paquete?</p>
+              <p class="pb-price-text">Súmalo a Matrimonio Civil, Lo Esencial o La Jornada Completa:</p>
+              <p class="photobook-item-price"><span class="currency">CLP</span> $160.000</p>
+            </div>
           </div>
         </div>
       </div>
@@ -235,7 +258,7 @@ const alternates = buildAlternates('/wedding-prices', '/es/precios-matrimonios')
         </div>
         <div class="faq-item">
           <h3>¿Qué incluye cada paquete de matrimonio?</h3>
-          <p>Todos los paquetes incluyen fotos editadas en alta resolución y galería privada online. Desde La Jornada Completa en adelante se suma sesión de pareja antes de la boda y llamada de planificación previa; El Día Entero además incluye un álbum impreso de 30×30 cm.</p>
+          <p>Todos los paquetes incluyen fotos editadas en alta resolución y galería privada online. Desde La Jornada Completa en adelante se suma sesión de pareja antes de la boda y llamada de planificación previa; El Día Entero además incluye un photobook Lay Flat de 30×30 cm (30 páginas, 130 fotos), que también se puede sumar a cualquier otro paquete por $160.000 CLP.</p>
         </div>
         <div class="faq-item">
           <h3>¿Trabajas matrimonios en todo Chile?</h3>
@@ -254,14 +277,52 @@ const alternates = buildAlternates('/wedding-prices', '/es/precios-matrimonios')
     </div>
   </section>
 
+<script is:inline>
+  (function () {
+    var root = document.getElementById('pb-carousel');
+    if (!root) return;
+    var slides = root.querySelectorAll('.pb-slide');
+    var thumbs = root.querySelectorAll('.pb-thumb');
+    var label = document.getElementById('pb-viewlabel');
+    var n = slides.length, i = 0, timer = null;
+    function show(k) {
+      i = (k + n) % n;
+      slides.forEach(function (s, j) { s.classList.toggle('is-active', j === i); });
+      thumbs.forEach(function (t, j) { t.setAttribute('aria-pressed', String(j === i)); });
+      label.textContent = slides[i].getAttribute('data-label') + ' · ' + (i + 1) + ' / ' + n;
+    }
+    function start() { stop(); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(function () { show(i + 1); }, 5000); }
+    function stop() { if (timer) clearInterval(timer); timer = null; }
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      if (b.hasAttribute('data-step')) show(i + Number(b.getAttribute('data-step')));
+      else if (b.hasAttribute('data-go')) show(Number(b.getAttribute('data-go')));
+      start();
+    });
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', start);
+    var x0 = null;
+    var stage = document.getElementById('pb-stage');
+    stage.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+      start();
+    });
+    show(0); start();
+  })();
+</script>
+
 </Layout>
 
 <style>
   .pricing-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    align-items: start;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: stretch;
   }
 
   .pkg-card {
@@ -468,46 +529,125 @@ const alternates = buildAlternates('/wedding-prices', '/es/precios-matrimonios')
     text-align: center;
   }
 
-  .photobook-text {
-    font-size: 0.9rem;
+  .pb-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .pb-media { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+  .pb-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #ece6db;
+    border-radius: 2px;
+    touch-action: pan-y;
+  }
+  .pb-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.035);
+    transition: opacity 0.9s ease, transform 6s ease;
+  }
+  .pb-slide.is-active { opacity: 1; transform: scale(1); }
+
+  .pb-viewbar { display: flex; align-items: center; gap: 12px; }
+  .pb-round {
+    flex: 0 0 auto;
+    width: 44px; height: 44px; padding: 0;
+    border-radius: 50%;
+    border: 1px solid #cfc5b3;
+    background: #fbf9f4;
+    color: #14110d;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.3s;
+  }
+  .pb-round:hover { border-color: var(--color-accent); }
+  .pb-thumbs { flex: 1 1 auto; min-width: 0; display: flex; justify-content: center; gap: 10px; }
+  .pb-thumb {
+    width: 60px; height: 80px; padding: 0;
+    border: 1px solid #cfc5b3; border-radius: 2px;
+    overflow: hidden; cursor: pointer; background: #ece6db;
+    opacity: 0.7; transition: opacity 0.3s;
+  }
+  .pb-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pb-thumb:hover { opacity: 1; }
+  .pb-thumb[aria-pressed="true"] { opacity: 1; outline: 2px solid #14110d; outline-offset: 1px; }
+  .pb-viewlabel {
+    margin: 0; text-align: center;
+    font-family: var(--font-sans);
+    font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .pb-info .photobook-label,
+  .pb-info .photobook-heading,
+  .pb-info .section-title { text-align: left; }
+
+  .pb-text {
+    font-size: 0.95rem;
+    color: var(--color-text);
+    line-height: 1.75;
+    font-weight: 300;
+    margin: 0.75rem 0 1.5rem;
+  }
+  .pb-text strong { font-weight: 500; color: var(--color-heading); }
+
+  .pb-specs { list-style: none; padding: 0; margin: 0 0 1.75rem; border-top: 1px solid var(--color-border); }
+  .pb-specs li {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  .pb-specs li span:first-child {
+    font-family: var(--font-sans);
+    font-size: 0.62rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--color-accent);
+    padding-top: 0.2rem;
+  }
+  .pb-specs li span:last-child { color: var(--color-heading); font-weight: 300; }
+
+  .pb-layflat { margin-bottom: 1.75rem; }
+  .pb-layflat-title {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--color-heading);
+    margin-bottom: 0.4rem;
+  }
+  .pb-layflat p:last-child {
+    font-size: 0.88rem;
     color: var(--color-text-muted);
     line-height: 1.7;
-    max-width: 560px;
-    margin: 0 auto 2rem;
     font-weight: 300;
-    text-align: center;
   }
 
-  .photobook-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-  }
-
-  .photobook-item {
-    padding: 1.5rem;
+  .pb-price-box {
+    padding: 1.25rem 1.5rem;
     border: 1px solid var(--color-border);
-    text-align: center;
+    background: #fff;
   }
-
-  .photobook-item-name {
-    font-family: var(--font-serif);
-    font-size: 1.1rem;
-    font-style: italic;
-    color: var(--color-heading);
-    margin-bottom: 0.5rem;
+  .pb-price-label {
+    font-family: var(--font-sans);
+    font-size: 0.62rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 0.35rem;
   }
-
-  .photobook-item-desc {
-    font-size: 0.8rem;
-    color: var(--color-text-muted);
-    line-height: 1.5;
-    font-weight: 300;
-    min-height: 2.4em;
-    margin-bottom: 1rem;
-  }
-
-  .photobook-item-divider { height: 1px; background: var(--color-border); margin-bottom: 1rem; }
+  .pb-price-text { font-size: 0.88rem; color: var(--color-text-muted); font-weight: 300; margin-bottom: 0.4rem; line-height: 1.6; }
 
   .photobook-item-price {
     font-family: var(--font-serif);
@@ -523,7 +663,8 @@ const alternates = buildAlternates('/wedding-prices', '/es/precios-matrimonios')
   }
 
   @media (max-width: 900px) {
-    .photobook-grid { grid-template-columns: 1fr; }
+    .pb-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .pb-media { max-width: 520px; margin: 0 auto; width: 100%; }
     .photobook-addon { padding: 1.75rem 1.5rem; }
   }
 
@@ -644,8 +785,12 @@ const alternates = buildAlternates('/wedding-prices', '/es/precios-matrimonios')
     }
   }
 
-  @media (max-width: 900px) {
-    .pricing-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
+  @media (max-width: 1180px) {
+    .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 880px; margin: 0 auto; row-gap: 2rem; }
+  }
+
+  @media (max-width: 700px) {
+    .pricing-grid { grid-template-columns: 1fr; max-width: 440px; }
   }
 
   .pricing-faq {
