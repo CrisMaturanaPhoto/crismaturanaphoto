@@ -180,6 +180,37 @@ a{color:inherit}
 .p .btn{align-self:flex-start;margin-top:8px}
 .civil{margin-top:22px;font-size:15px;color:var(--muted)}
 
+/* PHOTOBOOK */
+.photobook{background:var(--paper-2);border-top:1px solid var(--line);padding:clamp(64px,9vw,112px) 0}
+.pb-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:start}
+.pb-media{display:flex;flex-direction:column;gap:14px;min-width:0}
+.pb-stage{position:relative;aspect-ratio:3/4;overflow:hidden;background:#ece6db;touch-action:pan-y}
+.pb-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.035);transition:opacity .9s ease,transform 6s ease}
+.pb-slide.is-active{opacity:1;transform:scale(1)}
+.pb-viewbar{display:flex;align-items:center;gap:12px}
+.pb-round{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #cfc5b3;background:#fbf9f4;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .3s}
+.pb-round:hover{border-color:var(--amber-d)}
+.pb-thumbs{flex:1;display:flex;justify-content:center;gap:10px;min-width:0}
+.pb-thumb{width:60px;height:80px;padding:0;border:1px solid #cfc5b3;overflow:hidden;cursor:pointer;opacity:.7;transition:opacity .3s;background:#ece6db}
+.pb-thumb img{width:100%;height:100%;object-fit:cover}
+.pb-thumb:hover{opacity:1}
+.pb-thumb[aria-pressed="true"]{opacity:1;outline:2px solid var(--ink);outline-offset:1px}
+.pb-viewlabel{text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pb-kicker{font:500 13px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--amber-d);margin-bottom:14px}
+.pb-info h2{font:500 clamp(34px,4.2vw,50px)/1.05 var(--serif);margin-bottom:14px}
+.pb-lead{color:var(--muted);max-width:52ch;margin-bottom:26px}
+.pb-specs{list-style:none;border-top:2px solid var(--ink);margin-bottom:24px}
+.pb-specs li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:16px}
+.pb-specs li span{font:500 12px/1.9 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--amber-d)}
+.pb-note{font-size:15px;color:var(--muted);margin-bottom:26px}
+.pb-note b{font:italic 500 20px/1.3 var(--serif);color:var(--ink);display:block;margin-bottom:4px}
+.pb-price{display:flex;justify-content:space-between;align-items:center;gap:20px;background:#fbf7ef;border-left:3px solid var(--amber-d);padding:18px 20px}
+.pb-price p{font-size:15px;color:var(--muted)}
+.pb-price .pb-price-k{font:600 16px/1.25 var(--sans);color:var(--amber-d);margin-bottom:2px}
+.pb-price-v{font:500 34px/1 var(--serif)!important;color:var(--ink)!important;white-space:nowrap}
+.pb-price-v small{font:300 14px var(--sans);color:var(--muted)}
+@media (max-width:900px){.pb-layout{grid-template-columns:1fr}.pb-media{max-width:520px;width:100%;margin-inline:auto}.pb-price{flex-direction:column;align-items:flex-start}.pb-specs li{grid-template-columns:96px 1fr}}
+
 /* STEPS (real sequence) */
 .steps{background:var(--paper-2);padding:clamp(64px,9vw,104px) 0;border-top:1px solid var(--line)}
 .steps h2{font:500 clamp(30px,3.8vw,46px)/1.1 var(--serif);margin-bottom:36px}
@@ -424,14 +455,59 @@ footer a{color:rgba(243,237,226,.75)}
         <ul>
           <li class="hl"><strong>Sesión preboda de regalo</strong>Fotos de pareja antes del matrimonio</li>
           <li class="hl"><strong>+1 hora de regalo</strong>13 horas de cobertura en total</li>
-          <li class="hl"><strong>Photobook 30×30</strong>Álbum impreso con sus mejores fotos</li>
+          <li class="hl"><strong>Photobook Lay Flat 30×30</strong>30 páginas, 130 fotos, tapa impresa</li>
           <li>12 horas, de los preparativos al cierre de la fiesta</li>
           <li>700+ fotos editadas, entrega en 14 días</li>
         </ul>
         <a class="btn" href="https://www.crismaturana.com/es/contact?session=Wedding&package=El+D%C3%ADa+Entero&utm_source=email&utm_medium=campana&utm_campaign=novios2728#contact-form">Pedir El Día Entero</a>
       </article>
     </div>
-    <p class="civil">Viáticos fuera de la Región Metropolitana se cotizan según lugar y fecha. <a href="https://www.crismaturana.com/es/precios-matrimonios">Ver todos los detalles y photobooks</a>.</p>
+    <p class="civil">Viáticos fuera de la Región Metropolitana se cotizan según lugar y fecha. <a href="https://www.crismaturana.com/es/precios-matrimonios">Ver todos los detalles</a>.</p>
+  </div>
+</section>
+
+<section class="photobook" id="photobook">
+  <div class="wrap pb-layout">
+    <div class="pb-media" id="pb-carousel" aria-roledescription="carrusel" aria-label="Fotos del photobook">
+      <div class="pb-stage" id="pb-stage">
+      <img class="pb-slide is-active" src="/images/photobook/photobook-01.webp" alt="Photobook de matrimonio 30×30 cm con tapa impresa sobre una mesa de madera" data-label="Tapa" loading="lazy" width="1200" height="1600">
+      <img class="pb-slide" src="/images/photobook/photobook-02.webp" alt="Photobook Lay Flat abierto en 180°, con una foto de los novios a doble página" data-label="Apertura plana" loading="lazy" width="1200" height="1600">
+      <img class="pb-slide" src="/images/photobook/photobook-03.webp" alt="Photobook de matrimonio en una mesa de living junto a una taza de café" data-label="En casa" loading="lazy" width="1200" height="1600">
+      <img class="pb-slide" src="/images/photobook/photobook-04.webp" alt="Photobook de matrimonio de pie, vista frontal de la tapa impresa" data-label="Detalle" loading="lazy" width="1200" height="1600">
+      </div>
+      <div class="pb-viewbar">
+        <button type="button" class="pb-round" data-step="-1" aria-label="Foto anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+        <div class="pb-thumbs">
+        <button type="button" class="pb-thumb" data-go="0" aria-label="Tapa" aria-pressed="true"><img src="/images/photobook/photobook-01.webp" alt="" loading="lazy"></button>
+        <button type="button" class="pb-thumb" data-go="1" aria-label="Apertura plana" aria-pressed="false"><img src="/images/photobook/photobook-02.webp" alt="" loading="lazy"></button>
+        <button type="button" class="pb-thumb" data-go="2" aria-label="En casa" aria-pressed="false"><img src="/images/photobook/photobook-03.webp" alt="" loading="lazy"></button>
+        <button type="button" class="pb-thumb" data-go="3" aria-label="Detalle" aria-pressed="false"><img src="/images/photobook/photobook-04.webp" alt="" loading="lazy"></button>
+        </div>
+        <button type="button" class="pb-round" data-step="1" aria-label="Foto siguiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+      </div>
+      <p class="pb-viewlabel" id="pb-viewlabel" aria-live="polite">Tapa · 1 / 4</p>
+    </div>
+    <div class="pb-info">
+      <p class="pb-kicker">Incluido en El Día Entero + Photobook</p>
+      <h2>El photobook de su matrimonio</h2>
+      <p class="pb-lead">Su historia en papel: lo diseño yo a partir de sus mejores fotos y se imprime en un laboratorio profesional en Chile.</p>
+      <ul class="pb-specs">
+        <li><span>Tamaño</span>30×30 cm</li>
+        <li><span>Páginas</span>30 páginas (15 hojas)</li>
+        <li><span>Fotos</span>130 fotos seleccionadas</li>
+        <li><span>Papel</span>Fotográfico FUJIFILM de 400 grs</li>
+        <li><span>Tapa</span>Impresa, en cartón piedra de 3 mm con acabado termolaminado</li>
+        <li><span>Apertura</span>Totalmente plana (180°), formato Lay Flat</li>
+      </ul>
+      <p class="pb-note"><b>¿Por qué Lay Flat?</b> Un álbum tradicional se abre «estilo paloma» y esconde parte de la foto en el pliegue. Este se abre completamente plano, así una misma fotografía puede ocupar las dos páginas sin cortes, y va impreso en papel fotográfico, no en papel couché.</p>
+      <div class="pb-price">
+        <div>
+          <p class="pb-price-k">¿Prefieren otro paquete?</p>
+          <p>Súmenlo a Matrimonio Civil, Lo Esencial o La Jornada Completa, con el precio 2026 congelado.</p>
+        </div>
+        <p class="pb-price-v">$190.000 <small>CLP</small></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -453,6 +529,7 @@ footer a{color:rgba(243,237,226,.75)}
       <details><summary>Si vives en Vietnam, ¿cómo sé que vas a estar en Chile?</summary><p>Estaré en Chile del 15 de septiembre de 2027 al 20 de abril de 2028, toda la temporada. Su fecha queda firmada en contrato, y como estaré allá, podemos juntarnos en persona antes del matrimonio para la sesión de pareja y para afinar cada detalle.</p></details>
       <details><summary>¿Cuánto es el abono para reservar?</summary><p>Se reserva con un abono del 30% del valor del paquete y el saldo se paga cuando se entregan las fotografías.</p></details>
       <details><summary>Todavía no tenemos fecha exacta, ¿podemos igual?</summary><p>Sí. Pueden asegurar el beneficio con el mes aproximado y definimos el día cuando tengan el lugar confirmado, según disponibilidad.</p></details>
+      <details><summary>¿Podemos sumar el photobook a otro paquete?</summary><p>Sí. El photobook Lay Flat de 30×30 cm viene incluido en El Día Entero, y pueden sumarlo a Matrimonio Civil, Lo Esencial o La Jornada Completa por $190.000 CLP, también con el precio 2026 congelado.</p></details>
       <details><summary>¿Fotografías fuera de Santiago?</summary><p>Sí, en todo Chile. Los viáticos fuera de la Región Metropolitana se cotizan aparte según la ciudad y la fecha.</p></details>
       <details><summary>¿Qué pasa si cambiamos la fecha?</summary><p>Con la reserva flexible de esta campaña podemos mover la fecha una vez sin costo, sujeto a disponibilidad.</p></details>
     </div>
@@ -519,6 +596,18 @@ document.getElementById('lightbox-prev').onclick=()=>{i=(i-1+g.length)%g.length;
 document.getElementById('lightbox-next').onclick=()=>{i=(i+1)%g.length;show()};
 lb.addEventListener('click',e=>{if(e.target===lb)close()});
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('active'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft'){i=(i-1+g.length)%g.length;show()}if(e.key==='ArrowRight'){i=(i+1)%g.length;show()}});})();
+</script>
+<script is:inline>
+(function(){var r=document.getElementById('pb-carousel');if(!r)return;var sl=r.querySelectorAll('.pb-slide'),th=r.querySelectorAll('.pb-thumb'),lb=document.getElementById('pb-viewlabel'),n=sl.length,i=0,t=null;
+function show(k){i=(k+n)%n;sl.forEach(function(s,j){s.classList.toggle('is-active',j===i)});th.forEach(function(b,j){b.setAttribute('aria-pressed',String(j===i))});lb.textContent=sl[i].getAttribute('data-label')+' · '+(i+1)+' / '+n;}
+function stop(){if(t)clearInterval(t);t=null}
+function start(){stop();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(function(){show(i+1)},5000)}
+r.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-step'))show(i+Number(b.getAttribute('data-step')));else if(b.hasAttribute('data-go'))show(Number(b.getAttribute('data-go')));start()});
+r.addEventListener('mouseenter',stop);r.addEventListener('mouseleave',start);
+var st=document.getElementById('pb-stage'),x0=null;
+st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;stop()},{passive:true});
+st.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40)show(i+(d<0?1:-1));start()});
+show(0);start();})();
 </script>
 </body>
 </html>
