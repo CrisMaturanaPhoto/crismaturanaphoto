@@ -1,0 +1,208 @@
+---
+// Pricing shown as Instagram-style stories: 3 session types (highlight circles), 3 packages each.
+interface Props { lang?: 'en' | 'es' }
+const { lang = 'en' } = Astro.props;
+const C = 'https://CrisMaturana.b-cdn.net/';
+const F = 'COUPLES%26FAMILY-SELECTION/';
+const P = 'PORTRAITS-SELECTION/';
+const es = lang === 'es';
+
+const sessions = [
+  {
+    n: es ? 'Familia' : 'Family', sub: es ? 'Para toda la familia' : 'For the whole family', cv: F + 'jose-photos-%40-80.jpg',
+    p: [
+      ['Essentials', es ? 'Un momento, un recuerdo.' : 'One moment. One memory.', 160, F + 'jose-photos-%40-16.jpg',
+        es ? ['Sesión de 1 hora', '1 locación a elección', '15 fotos editadas', 'Galería privada online', 'Entrega en 5–7 días']
+           : ['1-hour session', '1 location of your choice', '15 edited photos', 'Private online gallery', 'Delivery in 5–7 days']],
+      ['Story', es ? 'La sesión familiar completa.' : 'The complete family session.', 280, F + 'jose-photos-%40-55.jpg',
+        es ? ['Sesión de 2 horas', '2 locaciones a elección', '30 fotos editadas', 'Galería privada online', 'Entrega en 5–7 días']
+           : ['2-hour session', '2 locations of your choice', '30 edited photos', 'Private online gallery', 'Delivery in 5–7 days']],
+      ['Heritage', es ? 'Para atesorar por generaciones.' : 'To treasure for generations.', 450, F + 'familia.santiago.chile.jpg',
+        es ? ['Sesión de 3–4 horas', 'Locaciones ilimitadas', '50 fotos editadas', 'Galería privada online', 'Entrega en 7–10 días']
+           : ['3–4 hour session', 'Unlimited locations', '50 edited photos', 'Private online gallery', 'Delivery in 7–10 days']],
+    ],
+  },
+  {
+    n: 'Branding', sub: es ? 'Marca personal' : 'Personal brand', cv: P + 'MonseRetratos%40-30.jpg',
+    p: [
+      ['Portrait', es ? 'Tu presencia, en una imagen.' : 'Your presence, in one image.', 150, P + 'MonseRetratos%40-18.jpg',
+        es ? ['Sesión de 45 minutos', '1 look', '1 locación a elección', '10 fotos editadas', 'Dirección de poses incluida']
+           : ['45-min session', '1 look / outfit', '1 location of your choice', '10 edited photos', 'Posing guidance included']],
+      ['Brand', es ? 'Contenido listo para usar.' : 'Content ready to use.', 290, P + 'MonseRetratos%40-30.jpg',
+        es ? ['Sesión de 2 horas', '2–3 looks', '2 locaciones a elección', '30 fotos editadas', 'Dirección de poses incluida']
+           : ['2-hour session', '2–3 looks / outfits', '2 locations of your choice', '30 edited photos', 'Posing guidance included']],
+      ['Presence', es ? 'Tu marca, en profundidad.' : 'Your brand, in depth.', 480, 'Expo/Mujer-Tabaco-%40/elderly-woman-hand-on-cheek-laughing-portrait-hoi-an-vietnam-cris-maturana-3165.jpg',
+        es ? ['Sesión de 3–4 horas', '4+ looks y locaciones', '50 fotos editadas', 'Dirección de poses incluida', 'Entrega en 7–10 días']
+           : ['3–4 hour session', '4+ looks / locations', '50 edited photos', 'Posing guidance included', 'Delivery in 7–10 days']],
+    ],
+  },
+  {
+    n: es ? 'Parejas' : 'Couples', sub: es ? 'Ustedes dos' : 'Just the two of you', cv: F + 'Alistair%26Emma-10.jpg',
+    p: [
+      ['Intimate', es ? 'Un momento real entre ustedes.' : 'A real moment between you two.', 160, F + 'Gina%26Nick%40-12.jpg',
+        es ? ['Sesión de 1 hora', '1 locación a elección', '15 fotos editadas', 'Galería privada online', 'Entrega en 5–7 días']
+           : ['1-hour session', '1 location of your choice', '15 edited photos', 'Private online gallery', 'Delivery in 5–7 days']],
+      ['Golden', es ? 'Hội An en su mejor luz.' : 'Hội An in its best light.', 280, F + 'Alistair%26Emma-3.jpg',
+        es ? ['Sesión de 2 horas', '2 locaciones a elección', '30 fotos editadas', 'Galería privada online', 'Entrega en 5–7 días']
+           : ['2-hour session', '2 locations of your choice', '30 edited photos', 'Private online gallery', 'Delivery in 5–7 days']],
+      ['Journey', es ? 'Una historia para enmarcar.' : 'A story worth framing.', 450, F + 'pareja-gam-santiago-chile.jpg',
+        es ? ['Medio día — 4 horas', 'Hội An y Da Nang', '50 fotos editadas', 'Galería privada online', 'Entrega en 7–10 días']
+           : ['Half day — 4 hours', 'Hội An and Da Nang', '50 edited photos', 'Private online gallery', 'Delivery in 7–10 days']],
+    ],
+  },
+];
+
+const t = es ? {
+  eyebrow: 'Sesiones fotográficas en Hội An',
+  h1: '3 tipos de sesión.', h2: '3 packs en cada una.',
+  lead: 'Primero elige qué quieres fotografiar: tu familia, tu marca personal o tu historia en pareja. Después elige el pack que más te acomode.',
+  s1: ['Elige tu sesión', ' en los círculos sobre el teléfono.'],
+  s2: ['Desliza o toca a los lados', ' para ver sus 3 packs y lo que incluye cada uno.'],
+  s3: ['Reserva por WhatsApp', ' directo desde el pack que te guste.'],
+  packs: '3 packs', session: 'Sesión', pack: 'Pack', of: 'de', book: 'Reservar', via: 'por WhatsApp', list: 'Los 3 packs de',
+  msg: (s: string, p: string, pr: number) => `Hola Cris, me interesa la sesión de ${s}, pack ${p} (USD ${pr})`,
+} : {
+  eyebrow: 'Photo sessions in Hội An',
+  h1: '3 types of session.', h2: '3 packages in each.',
+  lead: 'First choose what you want photographed: your family, your personal brand or your story as a couple. Then pick the package that suits you best.',
+  s1: ['Choose your session', ' in the circles above the phone.'],
+  s2: ['Swipe or tap the sides', ' to see its 3 packages and what each one includes.'],
+  s3: ['Book on WhatsApp', ' straight from the package you like.'],
+  packs: '3 packages', session: '', pack: 'Package', of: 'of', book: 'Book', via: 'on WhatsApp', list: 'The 3 packages for',
+  msg: (s: string, p: string, pr: number) => `Hi Cris, I'm interested in the ${s} session, ${p} package (USD ${pr})`,
+};
+
+const data = sessions.map(s => ({
+  ...s,
+  p: s.p.map(p => ({ name: p[0], tag: p[1], price: p[2], img: C + p[3], inc: p[4],
+    wa: 'https://wa.me/56999679935?text=' + encodeURIComponent(t.msg(s.n, p[0] as string, p[2] as number)) })),
+  cv: C + s.cv,
+}));
+const ui = { session: t.session, pack: t.pack, of: t.of, book: t.book, via: t.via, list: t.list };
+---
+
+<div class="sp-wrap">
+  <div class="sp-intro">
+    <p class="sp-eyebrow">{t.eyebrow}</p>
+    <h2 class="sp-title">{t.h1}<br /><em>{t.h2}</em></h2>
+    <p class="sp-lead">{t.lead}</p>
+    <ol class="sp-steps">
+      <li><b>1</b><span><strong>{t.s1[0]}</strong>{t.s1[1]}</span></li>
+      <li><b>2</b><span><strong>{t.s2[0]}</strong>{t.s2[1]}</span></li>
+      <li><b>3</b><span><strong>{t.s3[0]}</strong>{t.s3[1]}</span></li>
+    </ol>
+  </div>
+
+  <div class="sp-center">
+    <div class="sp-hl" id="sp-hl">
+      {data.map((s, i) => (
+        <button type="button" data-i={i} class={i === 0 ? 'on' : ''} aria-label={s.n}>
+          <span class="sp-ring"><img src={s.cv} alt="" loading="lazy" /></span>
+          <span class="sp-hl-name">{s.n}</span>
+          <small>{t.packs}</small>
+        </button>
+      ))}
+    </div>
+    <div class="sp-phone" id="sp-ph">
+      <div class="sp-top"><div class="sp-bars" id="sp-bars"></div><div class="sp-who" id="sp-who"></div></div>
+      <div class="sp-nav"><span id="sp-pv" aria-label="Previous"></span><span id="sp-nx" aria-label="Next"></span></div>
+      <div class="sp-st" id="sp-st"></div>
+    </div>
+  </div>
+
+  <div class="sp-cmp" id="sp-cmp"></div>
+</div>
+
+<style is:global>
+  .sp-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4vw;align-items:center;padding:1rem 0 3rem}
+  .sp-eyebrow{font-family:var(--font-sans);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent);margin:0 0 .8rem}
+  .sp-title{font-family:var(--font-serif);font-weight:400;font-size:clamp(2rem,3.4vw,3.1rem);line-height:1.08;color:var(--color-heading);margin:0}
+  .sp-title em{color:var(--color-accent)}
+  .sp-lead{margin:1.1rem 0 1.6rem;color:var(--color-text-muted);font-size:1rem;line-height:1.6;max-width:440px}
+  .sp-steps{list-style:none;padding:0;margin:0;display:grid;gap:.9rem;max-width:440px}
+  .sp-steps li{display:flex;gap:.8rem;align-items:flex-start;font-size:.95rem;color:var(--color-text);line-height:1.5}
+  .sp-steps b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--color-heading);color:#fff;display:grid;place-items:center;font-weight:400;font-size:.8rem}
+  .sp-hl{display:flex;gap:1.2rem;justify-content:center;margin-bottom:1rem}
+  .sp-hl button{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.35rem;font-family:var(--font-sans);font-size:.82rem;color:var(--color-heading)}
+  .sp-hl small{color:var(--color-text-muted);font-size:.7rem}
+  .sp-ring{width:72px;height:72px;border-radius:50%;padding:3px;background:var(--color-border);transition:background .3s}
+  .sp-hl button.on .sp-ring{background:conic-gradient(#e8c070,#a0722a,#c4553a,#e8c070)}
+  .sp-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff;display:block}
+  .sp-phone{width:min(360px,88vw);aspect-ratio:9/18;border-radius:38px;overflow:hidden;position:relative;background:#000;box-shadow:0 30px 70px rgba(0,0,0,.25);border:9px solid #0d0c0a;margin:0 auto}
+  .sp-phone img.sp-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s,transform 6s linear}
+  .sp-phone img.sp-bg.on{opacity:1;transform:scale(1.08)}
+  .sp-top{position:absolute;top:0;left:0;right:0;padding:12px 14px 30px;z-index:3;background:linear-gradient(rgba(0,0,0,.6),transparent)}
+  .sp-bars{display:flex;gap:4px}.sp-bars i{flex:1;height:3px;background:rgba(255,255,255,.35);border-radius:3px;overflow:hidden}.sp-bars i b{display:block;height:100%;width:0;background:#fff}
+  .sp-who{display:flex;align-items:center;gap:8px;margin-top:10px;color:#fff;font-size:.8rem;font-family:var(--font-sans)}
+  .sp-who img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid #fff}
+  .sp-who span{opacity:.75}
+  .sp-st{position:absolute;inset:auto 0 0 0;padding:70px 18px 18px;color:#fff;z-index:3;background:linear-gradient(transparent,rgba(0,0,0,.85) 32%);font-family:var(--font-sans)}
+  .sp-st .k{font-size:.75rem;color:#e8c070;margin:0}
+  .sp-st h3{font-family:var(--font-serif);font-weight:400;font-size:2.4rem;line-height:1;margin:.15rem 0 0;color:#fff}
+  .sp-st .tg{font-size:.82rem;opacity:.85;margin:.2rem 0 0}
+  .sp-st .pp{font-family:var(--font-serif);font-size:1.7rem;color:#e8c070;margin:.35rem 0 .5rem}
+  .sp-st ul{list-style:none;padding:0;margin:0;display:grid;gap:5px;font-size:.88rem}
+  .sp-st li{display:flex;gap:8px;align-items:center;animation:spUp .4s both}
+  .sp-st li::before{content:'✓';color:#e8c070;font-size:.75rem}
+  .sp-st a{display:block;margin-top:14px;text-align:center;background:#fff;color:#000;border-radius:30px;padding:12px;text-decoration:none;font-size:.88rem;font-weight:700}
+  @keyframes spUp{from{opacity:0;transform:translateY(8px)}}
+  .sp-nav{position:absolute;inset:0 0 160px 0;display:flex;z-index:2}.sp-nav span{flex:1;cursor:pointer}
+  .sp-cmp{max-width:360px;font-family:var(--font-sans)}
+  .sp-cmp .t{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--color-accent);margin:0 0 .6rem}
+  .sp-cmp button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 14px;width:100%;padding:14px 0;border-top:1px solid var(--color-border);transition:padding .3s}
+  .sp-cmp button:last-child{border-bottom:1px solid var(--color-border)}
+  .sp-cmp button b{font-family:var(--font-serif);font-weight:400;font-size:1.6rem;line-height:1.1;color:var(--color-heading)}
+  .sp-cmp button span{font-family:var(--font-serif);font-size:1.4rem;text-align:right;color:var(--color-heading)}
+  .sp-cmp button small{grid-column:1/-1;font-size:.8rem;color:var(--color-text-muted)}
+  .sp-cmp button.on{padding-left:14px;border-left:3px solid var(--color-accent)}
+  .sp-cmp button.on b{font-style:italic}
+  @media(max-width:1000px){.sp-wrap{grid-template-columns:1fr;justify-items:center}.sp-intro,.sp-cmp{width:100%;max-width:440px}}
+  @media (prefers-reduced-motion:reduce){.sp-phone img.sp-bg{transition:opacity .3s}.sp-st li{animation:none}}
+</style>
+
+<script is:inline define:vars={{ data, ui }}>
+  (function () {
+    var ph = document.getElementById('sp-ph'), hl = document.getElementById('sp-hl'), bars = document.getElementById('sp-bars'),
+        st = document.getElementById('sp-st'), who = document.getElementById('sp-who'), cmp = document.getElementById('sp-cmp');
+    if (!ph) return;
+    var si = 0, pi = 0, t0 = performance.now(), imgs = [], D = 6000, paused = false;
+    function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+    function load(i){
+      si = i; pi = 0;
+      ph.querySelectorAll('img.sp-bg').forEach(function(m){m.remove()});
+      imgs = data[si].p.map(function(p){var m=document.createElement('img');m.className='sp-bg';m.src=p.img;m.alt='';ph.insertBefore(m,ph.firstChild);return m});
+      bars.innerHTML = data[si].p.map(function(){return '<i><b></b></i>'}).join('');
+      hl.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j==si)});
+      who.innerHTML = '<img src="'+data[si].cv+'" alt=""><strong>'+esc((ui.session?ui.session+' ':'')+data[si].n)+'</strong><span>· '+esc(data[si].sub)+'</span>';
+      cmp.innerHTML = '<p class="t">'+esc(ui.list+' '+data[si].n)+'</p>'+data[si].p.map(function(p,j){return '<button type="button" data-j="'+j+'"><b>'+esc(p.name)+'</b><span>$'+p.price+'</span><small>'+esc(p.inc.slice(0,3).join(' · '))+'</small></button>'}).join('');
+      show(0);
+    }
+    function show(n){
+      var s = data[si];
+      if (n >= s.p.length) { load((si+1)%data.length); return; }
+      if (n < 0) { if (si > 0) { load(si-1); show(2); } return; }
+      pi = n; t0 = performance.now(); var p = s.p[pi];
+      imgs.forEach(function(m,j){m.classList.toggle('on',j==pi)});
+      st.innerHTML = '<p class="k">'+esc(s.n)+' · '+ui.pack+' '+(pi+1)+' '+ui.of+' 3</p><h3>'+esc(p.name)+'</h3><p class="tg">'+esc(p.tag)+'</p><div class="pp">USD '+p.price+'</div><ul>'+p.inc.map(function(x,k){return '<li style="animation-delay:'+(k*70)+'ms">'+esc(x)+'</li>'}).join('')+'</ul><a href="'+p.wa+'" target="_blank" rel="noopener">'+ui.book+' '+esc(p.name)+' '+ui.via+'</a>';
+      [].forEach.call(bars.children,function(b,j){b.firstChild.style.width=j<pi?'100%':'0'});
+      cmp.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j==pi)});
+    }
+    function tick(t){
+      if (paused) t0 += 16;
+      var k = Math.min(1,(t-t0)/D);
+      if (bars.children[pi]) bars.children[pi].firstChild.style.width = (k*100)+'%';
+      if (k >= 1) show(pi+1);
+      requestAnimationFrame(tick);
+    }
+    hl.addEventListener('click',function(e){var b=e.target.closest('button');if(b)load(+b.dataset.i)});
+    cmp.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.dataset.j)});
+    document.getElementById('sp-nx').addEventListener('click',function(){show(pi+1)});
+    document.getElementById('sp-pv').addEventListener('click',function(){show(pi-1)});
+    ph.addEventListener('mouseenter',function(){paused=true});ph.addEventListener('mouseleave',function(){paused=false});
+    var x0=null;
+    ph.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+    ph.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(pi+(dx<0?1:-1));x0=null});
+    load(0);
+    requestAnimationFrame(tick);
+  })();
+</script>
