@@ -9,45 +9,45 @@ const es = lang === 'es';
 
 const sessions = [
   {
-    n: es ? 'Familia' : 'Family', sub: es ? 'Para toda la familia' : 'For the whole family', cv: F + 'jose-photos-%40-80.jpg',
+    n: es ? 'Familia' : 'Family', sub: es ? 'Hasta 5 personas' : 'Up to 5 people', cv: F + 'jose-photos-%40-80.jpg',
     p: [
       ['Essentials', es ? 'Un momento, un recuerdo.' : 'One moment. One memory.', 170, F + 'Gina%26Nick%40-55.jpg',
-        es ? ['Sesión de 1 hora', '1 locación a elección', '15 fotos editadas', 'Galería privada online', 'Entrega en 5–7 días']
-           : ['1-hour session', '1 location of your choice', '15 edited photos', 'Private online gallery', 'Delivery in 5–7 days']],
+        es ? ['Sesión de 1 hora', '1 locación a elección', '25 fotos editadas', 'Galería privada online', 'Entrega en 5–7 días']
+           : ['1-hour session', '1 location of your choice', '25 edited photos', 'Private online gallery', 'Delivery in 5–7 days']],
       ['Story', es ? 'La sesión familiar completa.' : 'The complete family session.', 300, F + 'Alistair%26Emma-3.jpg',
-        es ? ['Sesión de 2 horas', '2 locaciones a elección', '30 fotos editadas', 'Galería privada online', 'Entrega en 5–7 días']
-           : ['2-hour session', '2 locations of your choice', '30 edited photos', 'Private online gallery', 'Delivery in 5–7 days']],
+        es ? ['Sesión de 2 horas', '2 locaciones a elección', '50 fotos editadas', 'Galería privada online', 'Entrega en 5–7 días']
+           : ['2-hour session', '2 locations of your choice', '50 edited photos', 'Private online gallery', 'Delivery in 5–7 days']],
       ['Heritage', es ? 'Para atesorar por generaciones.' : 'To treasure for generations.', 490, F + 'jose-photos-%40-80.jpg',
-        es ? ['Sesión de 3–4 horas', 'Locaciones ilimitadas', '50 fotos editadas', 'Galería privada online', 'Entrega en 7–10 días']
-           : ['3–4 hour session', 'Unlimited locations', '50 edited photos', 'Private online gallery', 'Delivery in 7–10 days']],
+        es ? ['Sesión de 3–4 horas', 'Locaciones ilimitadas', '80 fotos editadas', 'Galería privada online', 'Entrega en 7–10 días']
+           : ['3–4 hour session', 'Unlimited locations', '80 edited photos', 'Private online gallery', 'Delivery in 7–10 days']],
     ],
   },
   {
     n: 'Branding', sub: es ? 'Marca personal' : 'Personal brand', cv: P + 'MonseRetratos%40-30.jpg',
     p: [
-      ['Portrait', es ? 'Tu presencia, en una imagen.' : 'Your presence, in one image.', 150, P + 'MonseRetratos%40-18.jpg',
-        es ? ['Sesión de 45 minutos', '1 look', '1 locación a elección', '10 fotos editadas', 'Dirección de poses incluida']
-           : ['45-min session', '1 look / outfit', '1 location of your choice', '10 edited photos', 'Posing guidance included']],
-      ['Brand', es ? 'Contenido listo para usar.' : 'Content ready to use.', 290, P + 'MonseRetratos%40-30.jpg',
-        es ? ['Sesión de 2 horas', '2–3 looks', '2 locaciones a elección', '30 fotos editadas', 'Dirección de poses incluida']
-           : ['2-hour session', '2–3 looks / outfits', '2 locations of your choice', '30 edited photos', 'Posing guidance included']],
-      ['Presence', es ? 'Tu marca, en profundidad.' : 'Your brand, in depth.', 480, 'Expo/Mujer-Tabaco-%40/elderly-woman-hand-on-cheek-laughing-portrait-hoi-an-vietnam-cris-maturana-3165.jpg',
-        es ? ['Sesión de 3–4 horas', '4+ looks y locaciones', '50 fotos editadas', 'Dirección de poses incluida', 'Entrega en 7–10 días']
-           : ['3–4 hour session', '4+ looks / locations', '50 edited photos', 'Posing guidance included', 'Delivery in 7–10 days']],
+      ['Portrait', es ? 'Tu presencia, en una imagen.' : 'Your presence, in one image.', 170, P + 'MonseRetratos%40-18.jpg',
+        es ? ['Sesión de 45 minutos', '1 look', '1 locación a elección', '25 fotos editadas', 'Dirección de poses incluida']
+           : ['45-min session', '1 look / outfit', '1 location of your choice', '25 edited photos', 'Posing guidance included']],
+      ['Brand', es ? 'Contenido listo para usar.' : 'Content ready to use.', 300, P + 'MonseRetratos%40-30.jpg',
+        es ? ['Sesión de 2 horas', '2–3 looks', '2 locaciones a elección', '50 fotos editadas', 'Dirección de poses incluida']
+           : ['2-hour session', '2–3 looks / outfits', '2 locations of your choice', '50 edited photos', 'Posing guidance included']],
+      ['Presence', es ? 'Tu marca, en profundidad.' : 'Your brand, in depth.', 490, 'Expo/Mujer-Tabaco-%40/elderly-woman-hand-on-cheek-laughing-portrait-hoi-an-vietnam-cris-maturana-3165.jpg',
+        es ? ['Sesión de 3–4 horas', '4+ looks y locaciones', '80 fotos editadas', 'Dirección de poses incluida', 'Entrega en 7–10 días']
+           : ['3–4 hour session', '4+ looks / locations', '80 edited photos', 'Posing guidance included', 'Delivery in 7–10 days']],
     ],
   },
   {
     n: es ? 'Parejas' : 'Couples', sub: es ? 'Ustedes dos' : 'Just the two of you', cv: F + 'Alistair%26Emma-10.jpg',
     p: [
-      ['Intimate', es ? 'Un momento real entre ustedes.' : 'A real moment between you two.', 160, F + 'Gina%26Nick%40-12.jpg',
-        es ? ['Sesión de 1 hora', '1 locación a elección', '15 fotos editadas', 'Galería privada online', 'Entrega en 5–7 días']
-           : ['1-hour session', '1 location of your choice', '15 edited photos', 'Private online gallery', 'Delivery in 5–7 days']],
-      ['Golden', es ? 'Hội An en su mejor luz.' : 'Hội An in its best light.', 280, F + 'Alistair%26Emma-3.jpg',
-        es ? ['Sesión de 2 horas', '2 locaciones a elección', '30 fotos editadas', 'Galería privada online', 'Entrega en 5–7 días']
-           : ['2-hour session', '2 locations of your choice', '30 edited photos', 'Private online gallery', 'Delivery in 5–7 days']],
-      ['Journey', es ? 'Una historia para enmarcar.' : 'A story worth framing.', 450, F + 'pareja-gam-santiago-chile.jpg',
-        es ? ['Medio día — 4 horas', 'Hội An y Da Nang', '50 fotos editadas', 'Galería privada online', 'Entrega en 7–10 días']
-           : ['Half day — 4 hours', 'Hội An and Da Nang', '50 edited photos', 'Private online gallery', 'Delivery in 7–10 days']],
+      ['Intimate', es ? 'Un momento real entre ustedes.' : 'A real moment between you two.', 170, F + 'Gina%26Nick%40-12.jpg',
+        es ? ['Sesión de 1 hora', '1 locación a elección', '25 fotos editadas', 'Galería privada online', 'Entrega en 5–7 días']
+           : ['1-hour session', '1 location of your choice', '25 edited photos', 'Private online gallery', 'Delivery in 5–7 days']],
+      ['Golden', es ? 'Hội An en su mejor luz.' : 'Hội An in its best light.', 300, F + 'Alistair%26Emma-3.jpg',
+        es ? ['Sesión de 2 horas', '2 locaciones a elección', '50 fotos editadas', 'Galería privada online', 'Entrega en 5–7 días']
+           : ['2-hour session', '2 locations of your choice', '50 edited photos', 'Private online gallery', 'Delivery in 5–7 days']],
+      ['Journey', es ? 'Una historia para enmarcar.' : 'A story worth framing.', 490, F + 'pareja-gam-santiago-chile.jpg',
+        es ? ['Medio día — 4 horas', 'Hội An y Da Nang', '80 fotos editadas', 'Galería privada online', 'Entrega en 7–10 días']
+           : ['Half day — 4 hours', 'Hội An and Da Nang', '80 edited photos', 'Private online gallery', 'Delivery in 7–10 days']],
     ],
   },
 ];
