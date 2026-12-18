@@ -26,8 +26,8 @@ const sessions = [
     n: 'Branding', sub: es ? 'Marca personal' : 'Personal brand', cv: P + 'MonseRetratos%40-30.jpg',
     p: [
       ['Portrait', es ? 'Tu presencia, en una imagen.' : 'Your presence, in one image.', 170, P + 'MonseRetratos%40-18.jpg',
-        es ? ['Sesión de 45 minutos', '1 look', '1 locación a elección', '25 fotos editadas', 'Dirección de poses incluida']
-           : ['45-min session', '1 look / outfit', '1 location of your choice', '25 edited photos', 'Posing guidance included']],
+        es ? ['Sesión de 1 hora', '1 look', '1 locación a elección', '25 fotos editadas', 'Dirección de poses incluida']
+           : ['1-hour session', '1 look / outfit', '1 location of your choice', '25 edited photos', 'Posing guidance included']],
       ['Brand', es ? 'Contenido listo para usar.' : 'Content ready to use.', 300, P + 'MonseRetratos%40-30.jpg',
         es ? ['Sesión de 2 horas', '2–3 looks', '2 locaciones a elección', '50 fotos editadas', 'Dirección de poses incluida']
            : ['2-hour session', '2–3 looks / outfits', '2 locations of your choice', '50 edited photos', 'Posing guidance included']],
@@ -131,12 +131,12 @@ const ui = { session: t.session, pack: t.pack, of: t.of, book: t.book, via: t.vi
   .sp-phone{width:min(360px,88vw);aspect-ratio:9/18;border-radius:38px;overflow:hidden;position:relative;background:#000;box-shadow:0 30px 70px rgba(0,0,0,.25);border:9px solid #0d0c0a;margin:0 auto}
   .sp-phone img.sp-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s,transform 6s linear}
   .sp-phone img.sp-bg.on{opacity:1;transform:scale(1.08)}
-  .sp-top{position:absolute;top:0;left:0;right:0;padding:12px 14px 30px;z-index:3;background:linear-gradient(rgba(0,0,0,.6),transparent)}
+  .sp-top{position:absolute;top:0;left:0;right:0;padding:12px 14px 30px;z-index:3;background:linear-gradient(rgba(0,0,0,.35),transparent);text-shadow:0 1px 6px rgba(0,0,0,.5)}
   .sp-bars{display:flex;gap:4px}.sp-bars i{flex:1;height:3px;background:rgba(255,255,255,.35);border-radius:3px;overflow:hidden}.sp-bars i b{display:block;height:100%;width:0;background:#fff}
   .sp-who{display:flex;align-items:center;gap:8px;margin-top:10px;color:#fff;font-size:.8rem;font-family:var(--font-sans)}
   .sp-who img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid #fff}
   .sp-who span{opacity:.75}
-  .sp-st{position:absolute;inset:auto 0 0 0;padding:70px 18px 18px;color:#fff;z-index:3;background:linear-gradient(transparent,rgba(0,0,0,.85) 32%);font-family:var(--font-sans)}
+  .sp-st{position:absolute;inset:auto 0 0 0;padding:70px 18px 18px;color:#fff;z-index:3;background:linear-gradient(transparent,rgba(0,0,0,.18) 30%,rgba(0,0,0,.55) 62%,rgba(0,0,0,.7));text-shadow:0 1px 8px rgba(0,0,0,.55);font-family:var(--font-sans)}
   .sp-st .k{font-size:.75rem;color:#e8c070;margin:0}
   .sp-st h3{font-family:var(--font-serif);font-weight:400;font-size:2.4rem;line-height:1;margin:.15rem 0 0;color:#fff}
   .sp-st .tg{font-size:.82rem;opacity:.85;margin:.2rem 0 0}
@@ -144,7 +144,7 @@ const ui = { session: t.session, pack: t.pack, of: t.of, book: t.book, via: t.vi
   .sp-st ul{list-style:none;padding:0;margin:0;display:grid;gap:5px;font-size:.88rem}
   .sp-st li{display:flex;gap:8px;align-items:center;animation:spUp .4s both}
   .sp-st li::before{content:'✓';color:#e8c070;font-size:.75rem}
-  .sp-st a{display:block;margin-top:14px;text-align:center;background:#fff;color:#000;border-radius:30px;padding:12px;text-decoration:none;font-size:.88rem;font-weight:700}
+  .sp-st a{text-shadow:none;display:block;margin-top:14px;text-align:center;background:#fff;color:#000;border-radius:30px;padding:12px;text-decoration:none;font-size:.88rem;font-weight:700}
   @keyframes spUp{from{opacity:0;transform:translateY(8px)}}
   .sp-nav{position:absolute;inset:0 0 160px 0;display:flex;z-index:2}.sp-nav span{flex:1;cursor:pointer}
   .sp-cmp{max-width:360px;font-family:var(--font-sans)}
