@@ -79,4 +79,4 @@ A few things that make a real difference:
 
 ---
 
-If you're planning a [couple photography session in Hội An](/family-portrait-photography-hoi-an), I offer packages starting from $160 USD — from a 1-hour session in the Old Town to a full golden hour experience in the rice fields. [Check the packages and availability here](/prices), or [get in touch directly](/contact).
+If you're planning a [couple photography session in Hội An](/family-portrait-photography-hoi-an), I offer packages starting from $170 USD — from a 1-hour session in the Old Town to a full golden hour experience in the rice fields. [Check the packages and availability here](/prices), or [get in touch directly](/contact).
