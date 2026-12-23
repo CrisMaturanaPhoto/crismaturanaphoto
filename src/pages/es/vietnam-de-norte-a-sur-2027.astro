@@ -14,22 +14,14 @@ const stops = [
   { place: 'Delta del Mekong', nights: '1 noche', dates: '11 oct', note: 'Cosecha de nenúfares en Long An y mercado flotante de Cái Răng' },
 ];
 
-const hotels = [
-  { city: 'Hanói', name: 'Le Premier Hotel & Rooftop Bar', note: 'Barrio Antiguo, a pasos del lago Hoàn Kiếm' },
-  { city: 'Nghĩa Lộ', name: 'Mường Lò Retreat', note: 'Entre arrozales, a la entrada de las montañas del noroeste' },
-  { city: 'Mù Cang Chải', name: 'Mù Cang Chải Ecolodge', note: 'Bungalows frente a las terrazas, vida local alrededor' },
-  { city: 'Hội An', name: 'Little Oasis · Eco Friendly Hotel & Spa', note: '5★, dos piscinas y spa, shuttle al casco antiguo' },
-  { city: 'Saigón', name: 'Liberty Central Saigon Riverside', note: 'Frente al río Saigón, en el Distrito 1' },
-  { city: 'Cần Thơ', name: 'Wink Cần Thơ Centre', note: 'Céntrico, junto al malecón del Mekong' },
-];
 
 const included = [
-  'Alojamiento en hoteles 4★ (o el mejor disponible en zonas remotas) con desayuno',
-  'Transporte privado con aire acondicionado durante todo el viaje',
+  'Alojamiento en hoteles 4★ y 5★ con desayuno, en habitación individual (o la mejor alternativa disponible en zonas remotas)',
+  'Todos los traslados, en vehículos privados con aire acondicionado',
   'Vuelos internos Hanói → Đà Nẵng y Đà Nẵng → Saigón',
   'Guía local de habla inglesa (Ha Nguyen) y dos líderes de habla hispana',
   'Acompañamiento fotográfico de Cris Maturana en cada salida',
-  'Coordinación con artesanos, pescadores y familias locales, entradas y set-ups',
+  'Coordinación con artesanos, pescadores y familias locales, entradas y pagos a quienes posan',
   'Almuerzos y cenas durante el programa',
 ];
 const notIncluded = ['Vuelos internacionales', 'Seguro de viaje', 'Gastos personales y propinas'];
@@ -135,16 +127,17 @@ h2.sec{font:500 clamp(32px,4vw,52px)/1.05 var(--serif);margin:.4em 0 .5em}
 .day li::before{content:'';position:absolute;left:2px;top:15px;width:8px;height:1px;background:var(--amber-d)}
 .night{display:inline-block;margin-top:6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--jade);font-weight:500}
 .dph{display:grid;gap:12px;position:sticky;top:24px}
-.dph.two{grid-template-columns:1.35fr 1fr}
+.dph.two{grid-template-columns:1fr}
 .dph img{width:100%;height:100%;max-height:560px;object-fit:cover}
-.dph.two img{aspect-ratio:3/4}
+.dph.two img{aspect-ratio:3/2;height:auto}
+.dph img.full{aspect-ratio:auto!important;height:auto!important;max-height:none!important;object-fit:contain}
 .dph.one img{aspect-ratio:4/3}
 
 /* LILIES */
 .lilies{background:#2b2a22;color:var(--paper);padding:clamp(64px,9vw,110px) 0}
 .lilies .kicker{color:var(--amber)}
-.lilies .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:28px}
-.lilies .grid img{width:100%;height:100%;object-fit:cover}
+.lilies .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.lilies .grid img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .lilies .stack{display:grid;gap:14px}
 .lilies p.txt{max-width:62ch;color:rgba(243,237,226,.85)}
 .lilies .credit{color:rgba(243,237,226,.6)}
@@ -168,16 +161,29 @@ h2.sec{font:500 clamp(32px,4vw,52px)/1.05 var(--serif);margin:.4em 0 .5em}
 .ap h4{font:500 24px/1.15 var(--serif);margin-bottom:8px}
 .ap p{font-size:15.5px;color:#3a332a}
 
-/* GALLERY */
+/* GALLERY: slider (mismo estilo que /expo) */
 .gallery{padding:clamp(64px,9vw,120px) 0}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 26px}
-.filters button{font:400 14px/1 var(--sans);padding:10px 16px;border:1px solid var(--line);background:transparent;cursor:pointer;color:var(--ink)}
-.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.masonry{columns:3;column-gap:10px}
-.masonry figure{break-inside:avoid;margin-bottom:10px;position:relative;overflow:hidden}
-.masonry figure img{width:100%;transition:transform .6s,filter .3s}
-.masonry figure:hover img{transform:scale(1.035)}
-.masonry figure[hidden]{display:none}
+.series-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.series-nav{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.series-count{font-size:13px;letter-spacing:.08em;color:var(--muted);font-variant-numeric:tabular-nums;min-width:64px;text-align:right}
+.series-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:18px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.series-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.series-track{width:100vw;margin-left:calc(50% - 50vw);margin-top:30px;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:10px max(28px,calc(50vw - 430px)) 26px;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+.series-track::-webkit-scrollbar{display:none}
+.series-track.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.series-item{flex:0 0 min(78vw,860px);aspect-ratio:3/2;scroll-snap-align:center;position:relative;overflow:hidden;background:var(--paper-2);border-radius:3px;display:block;transform:scale(.9);opacity:.45;filter:saturate(.6);transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .7s,filter .7s,box-shadow .7s}
+.series-item.is-active{transform:scale(1);opacity:1;filter:none;box-shadow:0 30px 60px -30px rgba(20,17,13,.55)}
+.series-item img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.series-item::before{content:"";position:absolute;inset:0;z-index:1}
+.series-item::after{content:"⤢";position:absolute;right:14px;bottom:12px;color:#fff;font-size:18px;opacity:0;transition:opacity .3s;text-shadow:0 1px 6px rgba(0,0,0,.5);z-index:2}
+.series-item.is-active:hover::after{opacity:.9}
+.series-cap{position:absolute;left:16px;right:50px;bottom:12px;color:#fff;font:400 20px/1.25 var(--serif);text-shadow:0 1px 8px rgba(0,0,0,.55);opacity:0;transform:translateY(6px);transition:opacity .6s .15s,transform .6s .15s;z-index:2}
+.series-item.is-active .series-cap{opacity:1;transform:none}
+.series-progress{height:2px;background:var(--line);margin-top:4px;position:relative;overflow:hidden}
+.series-progress span{position:absolute;inset:0;background:var(--amber-d);transform-origin:left;transform:scaleX(0);transition:transform .4s ease}
+.series-hint{font-size:14px;color:var(--muted)}
+@media (max-width:600px){.series-item{flex-basis:86vw}.series-track{gap:12px}.series-btn{display:none}.series-cap{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.series-item{transform:none!important;opacity:1!important;filter:none!important}.series-track{scroll-behavior:auto}}
 
 /* LEADERS + CTA */
 .leaders{padding:clamp(64px,9vw,110px) 0;border-top:1px solid var(--line)}
@@ -216,10 +222,9 @@ footer{background:var(--ink);color:rgba(243,237,226,.55);font-size:12.5px;paddin
   .stops{grid-template-columns:1fr 1fr;gap:26px 14px}.stops::before{display:none}
   .trip .grid,.ap,.lead3{grid-template-columns:1fr}
   .lilies .grid{grid-template-columns:1fr}
-  .masonry{columns:2}
   .hotels li{grid-template-columns:1fr;gap:2px}
 }
-@media (max-width:520px){.masonry{columns:1}.facts{grid-template-columns:1fr}.fact{border-right:0!important}}
+@media (max-width:520px){.facts{grid-template-columns:1fr}.fact{border-right:0!important}}
 </style>
 </head>
 <body>
@@ -232,7 +237,7 @@ footer{background:var(--ink);color:rgba(243,237,226,.55);font-size:12.5px;paddin
     <p class="sub">Doce días fotografiando Vietnam a través de su gente, sus oficios y su luz.</p>
     <div class="meta">
       <span><b>12 días</b> · 11 noches</span>
-      <span><b>6 fotógrafos</b> · grupo íntimo</span>
+      <span><b>7 fotógrafos</b> · grupo íntimo</span>
       <span>Hanói · Mù Cang Chải · Hội An · Saigón · Mekong</span>
     </div>
   </div>
@@ -299,7 +304,7 @@ footer{background:var(--ink);color:rgba(243,237,226,.55);font-size:12.5px;paddin
       <div class={`dph reveal ${d.photos.length > 1 ? 'two' : 'one'}`}>
         {d.photos.map((p: any) => (
           <figure class="zoom" data-lb={idx(p.src)}>
-            <img src={p.src} alt={p.alt} loading="lazy">
+            <img src={p.src} alt={p.alt} loading="lazy" class={p.full ? 'full' : undefined}>
             <figcaption class="credit">{p.alt} · {p.credit}</figcaption>
           </figure>
         ))}
@@ -316,10 +321,7 @@ footer{background:var(--ink);color:rgba(243,237,226,.55);font-size:12.5px;paddin
     <p class="txt">Al amanecer, las mujeres de Long An entran al agua y arman ruedas de flores rosadas y blancas alrededor de sus botes. Desde el aire parecen mandalas. Si los permisos lo permiten, la fotografiamos también con dron.</p>
     <div class="grid">
       <figure class="zoom" data-lb={idx(P.lilyd1.src)}><img src={P.lilyd1.src} alt={P.lilyd1.alt} loading="lazy"><figcaption class="credit">{P.lilyd1.alt} · {P.lilyd1.credit}</figcaption></figure>
-      <div class="stack">
-        <figure class="zoom" data-lb={idx(P.lilyd2.src)}><img src={P.lilyd2.src} alt={P.lilyd2.alt} loading="lazy"><figcaption class="credit">{P.lilyd2.credit}</figcaption></figure>
-        <figure class="zoom" data-lb={idx(P.cantho.src)}><img src={P.cantho.src} alt={P.cantho.alt} loading="lazy"><figcaption class="credit">{P.cantho.alt} · {P.cantho.credit}</figcaption></figure>
-      </div>
+      <figure class="zoom" data-lb={idx(P.lily.src)}><img src={P.lily.src} alt={P.lily.alt} loading="lazy"><figcaption class="credit">{P.lily.alt} · {P.lily.credit}</figcaption></figure>
     </div>
   </div>
 </section>
@@ -328,10 +330,10 @@ footer{background:var(--ink);color:rgba(243,237,226,.55);font-size:12.5px;paddin
   <div>
     <p class="kicker">Dónde dormimos</p>
     <h2 class="sec">Hoteles con carácter</h2>
-    <ul class="hotels">
-      {hotels.map((h) => <li><span class="c">{h.city}</span><div><div class="h">{h.name}</div><div class="x">{h.note}</div></div></li>)}
+    <p style="font-size:17px">Preferentemente hoteles 4★ y 5★ con desayuno, en habitación individual. En las zonas remotas del norte, las mejores alternativas disponibles, elegidas por su ubicación y su vida local.</p>
+    <ul class="hotels" style="margin-top:18px">
+      {stops.map((s) => <li><span class="c">{s.place}</span><div><div class="h">{s.nights}</div><div class="x">{s.dates}</div></div></li>)}
     </ul>
-    <p class="credit" style="margin-top:12px">Hoteles propuestos; se confirman al reservar.</p>
   </div>
   <div>
     <p class="kicker">Qué incluye</p>
@@ -339,7 +341,7 @@ footer{background:var(--ink);color:rgba(243,237,226,.55);font-size:12.5px;paddin
     <ul class="inc">{included.map((i) => <li>{i}</li>)}</ul>
     <h4 style="font:500 22px/1.2 var(--serif);margin:26px 0 6px">No incluye</h4>
     <ul class="inc no">{notIncluded.map((i) => <li>{i}</li>)}</ul>
-    <div class="room"><b style="font-weight:500">Habitaciones:</b> doble compartida, con opción de habitación individual con suplemento.</div>
+    <div class="room"><b style="font-weight:500">Habitaciones:</b> individuales para cada participante.</div>
   </div>
 </section>
 
@@ -356,29 +358,16 @@ footer{background:var(--ink);color:rgba(243,237,226,.55);font-size:12.5px;paddin
   </div>
 </section>
 
-<section class="wrap gallery" id="galeria">
-  <p class="kicker">Galería</p>
-  <h2 class="sec">Lo que se puede fotografiar</h2>
-  <div class="filters" role="group" aria-label="Filtrar galería">
-    <button type="button" data-f="all" aria-pressed="true">Todas</button>
-    <button type="button" data-f="retrato" aria-pressed="false">Retratos</button>
-    <button type="button" data-f="paisaje" aria-pressed="false">Paisajes y dron</button>
-    <button type="button" data-f="oficios" aria-pressed="false">Oficios y pesca</button>
-    <button type="button" data-f="ciudad" aria-pressed="false">Ciudad</button>
+<section class="wrap gallery series-section" id="galeria">
+  <div class="series-head">
+    <div><p class="kicker">Galería</p><h2 class="sec">Lo que se puede fotografiar</h2><p class="series-hint">Arrastra o desliza para recorrerlas. Haz clic en la foto del centro para verla en grande.</p></div>
+    <div class="series-nav"><span class="series-count">01 / {String(gal.length).padStart(2, '0')}</span><button type="button" class="series-btn series-prev" aria-label="Anterior">←</button><button type="button" class="series-btn series-next" aria-label="Siguiente">→</button></div>
   </div>
-  <div class="masonry">
-    {gal.map((g: any, i: number) => {
-      const a = g.alt.toLowerCase();
-      const tags = [
-        /retrato|madre|mujer|shared|hands|waiting|pescadoras/.test(a) ? 'retrato' : '',
-        /terraza|aire|dron|nenúfar|cosecha|té|cocoteros/.test(a) ? 'paisaje' : '',
-        /pesca|red|bote|incienso|mercado|artesan|nenúfar/.test(a) ? 'oficios' : '',
-        /hanói|hội an|saigón|calle|casco/.test(a) ? 'ciudad' : '',
-      ].filter(Boolean).join(' ');
-      return <figure class="zoom" data-lb={i} data-tags={tags}><img src={g.src} alt={g.alt} loading="lazy"></figure>;
-    })}
+  <div class="series-track" role="region" aria-label="Galería de fotos">
+    {gal.map((g: any, i: number) => <a class="series-item" href="#galeria" data-i={i} draggable="false"><img src={g.src} alt={g.alt} loading="lazy" decoding="async" draggable="false"><span class="series-cap">{g.alt}</span></a>)}
   </div>
-  <p class="credit" style="margin-top:14px">Fotos de Cris Maturana salvo donde se indica autor y licencia (Wikimedia Commons y Pexels). Haz clic en cualquier foto para verla en grande.</p>
+  <div class="series-progress"><span></span></div>
+  <p class="credit" style="margin-top:14px">Fotos de Cris Maturana salvo donde se indica autor y licencia (Wikimedia Commons y Pexels).</p>
 </section>
 
 <section class="wrap leaders">
@@ -393,7 +382,7 @@ footer{background:var(--ink);color:rgba(243,237,226,.55);font-size:12.5px;paddin
 
 <section class="cta">
   <div class="wrap">
-    <p class="kicker" style="color:var(--amber)">Solo 6 cupos</p>
+    <p class="kicker" style="color:var(--amber)">Solo 7 cupos</p>
     <h2>¿Vienes a fotografiar Vietnam?</h2>
     <p>Las inscripciones se hacen a través de Sylvia Pinilla. Si tienes preguntas sobre la parte fotográfica, escríbeme directamente.</p>
     <a class="btn" href="/es/contact">Escribir a Cris →</a>
@@ -415,7 +404,7 @@ footer{background:var(--ink);color:rgba(243,237,226,.55);font-size:12.5px;paddin
 const lb = document.getElementById('lb'), im = document.getElementById('lbimg'), cap = document.getElementById('lbcap'), cnt = document.getElementById('lbcnt');
 let cur = 0, list = items.map((_, i) => i);
 function show(i){ cur = (i + list.length) % list.length; const it = items[list[cur]]; im.src = it.src; im.alt = it.alt; cap.innerHTML = ''; cap.append(it.alt); const s = document.createElement('small'); s.textContent = 'Foto: ' + it.credit; cap.append(s); cnt.textContent = (cur + 1) + ' / ' + list.length; }
-function open(i){ const vis = [...document.querySelectorAll('.masonry figure:not([hidden])')].map(f => +f.dataset.lb); list = vis.includes(i) ? vis : items.map((_, k) => k); show(list.indexOf(i)); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+function open(i){ list = items.map((_, k) => k); show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
 function close(){ lb.classList.remove('open'); document.body.style.overflow = ''; }
 document.querySelectorAll('[data-lb]').forEach(el => { const i = +el.dataset.lb; if (i < 0) { el.classList.remove('zoom'); return; } el.addEventListener('click', () => open(i)); });
 lb.querySelector('.x').onclick = close; lb.querySelector('.pv').onclick = () => show(cur - 1); lb.querySelector('.nx').onclick = () => show(cur + 1);
@@ -423,10 +412,32 @@ lb.addEventListener('click', e => { if (e.target === lb) close(); });
 document.addEventListener('keydown', e => { if (!lb.classList.contains('open')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
 let x0 = null; lb.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
 lb.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); x0 = null; });
-document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-  const f = b.dataset.f; document.querySelectorAll('.masonry figure').forEach(fig => { fig.hidden = f !== 'all' && !(fig.dataset.tags || '').split(' ').includes(f); });
-}));
+// Galería: slider arrastrable (mismo comportamiento que /expo)
+(() => {
+  const track = document.querySelector('.series-track'); if (!track) return;
+  const its = [...track.querySelectorAll('.series-item')], n = its.length; let c = 0;
+  const count = document.querySelector('.series-count'), bar = document.querySelector('.series-progress span');
+  const pad = x => String(x).padStart(2, '0');
+  const center = i => { const it = its[i]; track.scrollTo({ left: it.offsetLeft - (track.clientWidth - it.clientWidth) / 2 }); };
+  function update(){
+    const mid = track.scrollLeft + track.clientWidth / 2; let best = 0, bd = 1e9;
+    its.forEach((it, i) => { const d = Math.abs(it.offsetLeft + it.clientWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+    its.forEach((it, i) => it.classList.toggle('is-active', i === best)); c = best;
+    if (count) count.textContent = pad(c + 1) + ' / ' + pad(n);
+    if (bar) bar.style.transform = 'scaleX(' + ((c + 1) / n) + ')';
+  }
+  let raf = 0; track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener('resize', update);
+  document.querySelector('.series-prev')?.addEventListener('click', () => center(Math.max(0, c - 1)));
+  document.querySelector('.series-next')?.addEventListener('click', () => center(Math.min(n - 1, c + 1)));
+  let down = false, sx = 0, sl = 0, moved = 0;
+  track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = 0; sx = e.clientX; sl = track.scrollLeft; track.classList.add('dragging'); });
+  window.addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); track.scrollLeft = sl - dx; });
+  window.addEventListener('pointerup', () => { if (!down) return; down = false; track.classList.remove('dragging'); update(); center(c); });
+  its.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); if (moved > 6) { moved = 0; return; } if (i !== c) { center(i); return; } open(+a.dataset.i); }));
+  ['contextmenu', 'dragstart'].forEach(ev => track.addEventListener(ev, e => e.preventDefault()));
+  update();
+})();
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
