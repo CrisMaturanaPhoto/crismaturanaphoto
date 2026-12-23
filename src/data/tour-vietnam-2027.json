@@ -168,14 +168,10 @@
    "night": "Noche: Hội An",
    "photos": [
     {
-     "src": "/tour-vietnam-2027/hoi-an-tejados-faroles.jpg",
-     "alt": "Tejados y faroles del casco antiguo de Hội An",
-     "credit": "Cris Maturana"
-    },
-    {
      "src": "/tour-vietnam-2027/hoi-an-casco-antiguo-dron.jpg",
      "alt": "Casco antiguo de Hội An y el río Hoài desde el aire",
-     "credit": "Cris Maturana"
+     "credit": "Cris Maturana",
+     "full": true
     }
    ]
   },

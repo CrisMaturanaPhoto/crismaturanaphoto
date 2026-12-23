@@ -127,16 +127,17 @@ h2.sec{font:500 clamp(32px,4vw,52px)/1.05 var(--serif);margin:.4em 0 .5em}
 .day li::before{content:'';position:absolute;left:2px;top:15px;width:8px;height:1px;background:var(--amber-d)}
 .night{display:inline-block;margin-top:6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--jade);font-weight:500}
 .dph{display:grid;gap:12px;position:sticky;top:24px}
-.dph.two{grid-template-columns:1.35fr 1fr}
+.dph.two{grid-template-columns:1fr}
 .dph img{width:100%;height:100%;max-height:560px;object-fit:cover}
-.dph.two img{aspect-ratio:3/4}
+.dph.two img{aspect-ratio:3/2;height:auto}
+.dph img.full{aspect-ratio:auto!important;height:auto!important;max-height:none!important;object-fit:contain}
 .dph.one img{aspect-ratio:4/3}
 
 /* LILIES */
 .lilies{background:#2b2a22;color:var(--paper);padding:clamp(64px,9vw,110px) 0}
 .lilies .kicker{color:var(--amber)}
-.lilies .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:28px}
-.lilies .grid img{width:100%;height:100%;object-fit:cover}
+.lilies .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.lilies .grid img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .lilies .stack{display:grid;gap:14px}
 .lilies p.txt{max-width:62ch;color:rgba(243,237,226,.85)}
 .lilies .credit{color:rgba(243,237,226,.6)}
@@ -303,7 +304,7 @@ footer{background:var(--ink);color:rgba(243,237,226,.55);font-size:12.5px;paddin
       <div class={`dph reveal ${d.photos.length > 1 ? 'two' : 'one'}`}>
         {d.photos.map((p: any) => (
           <figure class="zoom" data-lb={idx(p.src)}>
-            <img src={p.src} alt={p.alt} loading="lazy">
+            <img src={p.src} alt={p.alt} loading="lazy" class={p.full ? 'full' : undefined}>
             <figcaption class="credit">{p.alt} · {p.credit}</figcaption>
           </figure>
         ))}
@@ -319,11 +320,8 @@ footer{background:var(--ink);color:rgba(243,237,226,.55);font-size:12.5px;paddin
     <h2 class="sec">La cosecha de los nenúfares</h2>
     <p class="txt">Al amanecer, las mujeres de Long An entran al agua y arman ruedas de flores rosadas y blancas alrededor de sus botes. Desde el aire parecen mandalas. Si los permisos lo permiten, la fotografiamos también con dron.</p>
     <div class="grid">
-      <figure class="zoom" data-lb={idx(P.lilyn.src)}><img src={P.lilyn.src} alt={P.lilyn.alt} loading="lazy"><figcaption class="credit">{P.lilyn.alt} · {P.lilyn.credit}</figcaption></figure>
-      <div class="stack">
-        <figure class="zoom" data-lb={idx(P.lilyd1.src)}><img src={P.lilyd1.src} alt={P.lilyd1.alt} loading="lazy"><figcaption class="credit">{P.lilyd1.credit}</figcaption></figure>
-        <figure class="zoom" data-lb={idx(P.lily.src)}><img src={P.lily.src} alt={P.lily.alt} loading="lazy"><figcaption class="credit">{P.lily.alt} · {P.lily.credit}</figcaption></figure>
-      </div>
+      <figure class="zoom" data-lb={idx(P.lilyd1.src)}><img src={P.lilyd1.src} alt={P.lilyd1.alt} loading="lazy"><figcaption class="credit">{P.lilyd1.alt} · {P.lilyd1.credit}</figcaption></figure>
+      <figure class="zoom" data-lb={idx(P.lily.src)}><img src={P.lily.src} alt={P.lily.alt} loading="lazy"><figcaption class="credit">{P.lily.alt} · {P.lily.credit}</figcaption></figure>
     </div>
   </div>
 </section>
