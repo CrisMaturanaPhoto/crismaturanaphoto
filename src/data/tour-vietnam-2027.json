@@ -20,9 +20,14 @@
    "night": "Noche: Hanói",
    "photos": [
     {
-     "src": "/tour-vietnam-2027/hanoi-vendedora.jpg",
-     "alt": "Vendedoras con canastos en el Barrio Antiguo de Hanói",
-     "credit": "yeowatzup · CC BY 2.0"
+     "src": "/tour-vietnam-2027/hanoi-vendedor-canastos.jpg",
+     "alt": "Vendedor de canastos y sombreros en el Barrio Antiguo de Hanói",
+     "credit": "Cris Maturana"
+    },
+    {
+     "src": "/tour-vietnam-2027/hanoi-barbero-vereda.jpg",
+     "alt": "Barbero en la vereda, Hanói",
+     "credit": "Cris Maturana"
     }
    ]
   },
@@ -41,9 +46,9 @@
    "night": "Noche: Hanói",
    "photos": [
     {
-     "src": "/tour-vietnam-2027/quang-phu-cau-incienso.jpg",
-     "alt": "Incienso secándose en la aldea de Quảng Phú Cầu",
-     "credit": "Trantuanviet · CC BY-SA 4.0"
+     "src": "/tour-vietnam-2027/quang-phu-cau-incienso-pexels.jpg",
+     "alt": "Incienso secándose en Quảng Phú Cầu",
+     "credit": "Quang Nguyen Vinh · Pexels"
     }
    ]
   },
@@ -67,9 +72,9 @@
    "night": "Noche: Nghĩa Lộ o Suối Giàng",
    "photos": [
     {
-     "src": "/tour-vietnam-2027/suoi-giang-te.jpg",
-     "alt": "Árboles de té centenarios en Suối Giàng",
-     "credit": "Viethavvh · dominio público"
+     "src": "/tour-vietnam-2027/colinas-te-aire-pexels.jpg",
+     "alt": "Colinas de té en el norte de Vietnam desde el aire",
+     "credit": "Quang Nguyen Vinh · Pexels"
     }
    ]
   },
@@ -91,14 +96,9 @@
    "night": "Noche: Mù Cang Chải",
    "photos": [
     {
-     "src": "/tour-vietnam-2027/mu-cang-chai-terrazas-2.jpg",
-     "alt": "Valle de terrazas en Mù Cang Chải en época de cosecha",
+     "src": "/tour-vietnam-2027/mu-cang-chai-valle-dron.jpg",
+     "alt": "Terrazas y valle de Mù Cang Chải desde el aire",
      "credit": "Cris Maturana"
-    },
-    {
-     "src": "/tour-vietnam-2027/mu-cang-chai-che-cu-nha.jpg",
-     "alt": "Terrazas en Chế Cu Nha, Mù Cang Chải",
-     "credit": "Doan Tuan · CC0"
     }
    ]
   },
@@ -119,13 +119,8 @@
    "night": "Noche: Mù Cang Chải",
    "photos": [
     {
-     "src": "/tour-vietnam-2027/mu-cang-chai-terrazas-1.jpg",
-     "alt": "Mujeres hmong caminando entre las terrazas de arroz de Mù Cang Chải",
-     "credit": "Cris Maturana"
-    },
-    {
-     "src": "/tour-vietnam-2027/hmong-madre-retrato-1.jpg",
-     "alt": "Joven madre hmong junto a la ventana de su casa en Mù Cang Chải",
+     "src": "/tour-vietnam-2027/mujer-hmong-perfil.jpg",
+     "alt": "Mujer hmong con pañuelo tradicional y aro de plata",
      "credit": "Cris Maturana"
     }
    ]
@@ -148,8 +143,8 @@
    "night": "Noche: Hội An",
    "photos": [
     {
-     "src": "/tour-vietnam-2027/mu-cang-chai-terrazas-3.jpg",
-     "alt": "Terrazas de arroz vistas desde el aire, Mù Cang Chải",
+     "src": "/tour-vietnam-2027/hmong-madre-hijo-maiz.jpg",
+     "alt": "Madre e hijo hmong desgranando maíz en el granero familiar",
      "credit": "Cris Maturana"
     }
    ]
@@ -173,13 +168,13 @@
    "night": "Noche: Hội An",
    "photos": [
     {
-     "src": "https://CrisMaturana.b-cdn.net/Photo-Tours-Vietnam/OldTown-SELECTION/01.25HoiAn%40-32.jpg",
-     "alt": "Casco antiguo de Hội An",
+     "src": "/tour-vietnam-2027/hoi-an-tejados-faroles.jpg",
+     "alt": "Tejados y faroles del casco antiguo de Hội An",
      "credit": "Cris Maturana"
     },
     {
-     "src": "https://CrisMaturana.b-cdn.net/Photo-Tours-Vietnam/OldTown-SELECTION/market-001.JPG",
-     "alt": "Mercado de Hội An",
+     "src": "/tour-vietnam-2027/hoi-an-casco-antiguo-dron.jpg",
+     "alt": "Casco antiguo de Hội An y el río Hoài desde el aire",
      "credit": "Cris Maturana"
     }
    ]
@@ -204,13 +199,8 @@
    "night": "Noche: Hội An",
    "photos": [
     {
-     "src": "https://CrisMaturana.b-cdn.net/TRAVEL%26CULTURE-SELECTION/man-fishing-net-001.JPEG",
-     "alt": "Pescador lanzando su red en el río Thu Bồn",
-     "credit": "Cris Maturana"
-    },
-    {
-     "src": "https://CrisMaturana.b-cdn.net/TRAVEL%26CULTURE-SELECTION/woman-fishing-net-001.JPG",
-     "alt": "Mujer reparando redes de pesca",
+     "src": "/tour-vietnam-2027/hoi-an-pescador-bote.jpg",
+     "alt": "Pescador con la captura del día en su bote de madera",
      "credit": "Cris Maturana"
     }
    ]
@@ -232,13 +222,8 @@
    "night": "Noche: Hội An",
    "photos": [
     {
-     "src": "https://CrisMaturana.b-cdn.net/TRAVEL%26CULTURE-SELECTION/DuyHaiSeleccion%40-1.JPG",
-     "alt": "Llegada de los botes canasto al amanecer, costa de Quảng Nam",
-     "credit": "Cris Maturana"
-    },
-    {
-     "src": "https://CrisMaturana.b-cdn.net/TRAVEL%26CULTURE-SELECTION/DuyHaiSeleccion%40-15.JPG",
-     "alt": "Pescadoras seleccionando la captura",
+     "src": "/tour-vietnam-2027/pescadora-bote-canasto-amanecer.jpg",
+     "alt": "Pescadora con su bote canasto al amanecer",
      "credit": "Cris Maturana"
     }
    ]
@@ -261,9 +246,9 @@
    "night": "Noche: Saigón",
    "photos": [
     {
-     "src": "/tour-vietnam-2027/saigon-noche.jpg",
-     "alt": "Vendedora nocturna bajo la lluvia, Saigón",
-     "credit": "M Huy Photography · CC BY 2.0"
+     "src": "/tour-vietnam-2027/saigon-noche-aire-pexels.jpg",
+     "alt": "Saigón de noche y el río Sài Gòn desde el aire",
+     "credit": "Duy Nguyen · Pexels"
     }
    ]
   },
@@ -285,14 +270,9 @@
    "night": "Noche: Cần Thơ",
    "photos": [
     {
-     "src": "/tour-vietnam-2027/long-an-nenufares-dron-1.jpg",
-     "alt": "Cosecha de nenúfares en Long An, vista con dron",
+     "src": "/tour-vietnam-2027/long-an-nenufares-aire-pexels.jpg",
+     "alt": "Cosecha de nenúfares desde el aire, delta del Mekong",
      "credit": "Quang Nguyen Vinh · Pexels"
-    },
-    {
-     "src": "/tour-vietnam-2027/long-an-nenufares-bote.jpg",
-     "alt": "Cosecha de nenúfares desde el bote",
-     "credit": "Aung Chan Thar Myanmar · CC BY-SA 4.0"
     }
    ]
   },
@@ -313,14 +293,84 @@
    "night": "Fin del tour en Saigón",
    "photos": [
     {
-     "src": "/tour-vietnam-2027/can-tho-mercado-flotante.jpg",
-     "alt": "Mercado flotante de Cái Răng, Cần Thơ",
-     "credit": "Vyacheslav Argenberg · CC BY 4.0"
+     "src": "/tour-vietnam-2027/mekong-mercado-flotante-aire-pexels.jpg",
+     "alt": "Mercado flotante en el delta del Mekong desde el aire",
+     "credit": "Quang Nguyen Vinh · Pexels"
     }
    ]
   }
  ],
  "gal": [
+  {
+   "src": "/tour-vietnam-2027/hanoi-vendedor-canastos.jpg",
+   "alt": "Vendedor de canastos y sombreros en el Barrio Antiguo de Hanói",
+   "credit": "Cris Maturana"
+  },
+  {
+   "src": "/tour-vietnam-2027/hanoi-barbero-vereda.jpg",
+   "alt": "Barbero en la vereda, Hanói",
+   "credit": "Cris Maturana"
+  },
+  {
+   "src": "/tour-vietnam-2027/quang-phu-cau-incienso-pexels.jpg",
+   "alt": "Incienso secándose en Quảng Phú Cầu",
+   "credit": "Quang Nguyen Vinh · Pexels"
+  },
+  {
+   "src": "/tour-vietnam-2027/colinas-te-aire-pexels.jpg",
+   "alt": "Colinas de té en el norte de Vietnam desde el aire",
+   "credit": "Quang Nguyen Vinh · Pexels"
+  },
+  {
+   "src": "/tour-vietnam-2027/mu-cang-chai-valle-dron.jpg",
+   "alt": "Terrazas y valle de Mù Cang Chải desde el aire",
+   "credit": "Cris Maturana"
+  },
+  {
+   "src": "/tour-vietnam-2027/mujer-hmong-perfil.jpg",
+   "alt": "Mujer hmong con pañuelo tradicional y aro de plata",
+   "credit": "Cris Maturana"
+  },
+  {
+   "src": "/tour-vietnam-2027/hmong-madre-hijo-maiz.jpg",
+   "alt": "Madre e hijo hmong desgranando maíz en el granero familiar",
+   "credit": "Cris Maturana"
+  },
+  {
+   "src": "/tour-vietnam-2027/hoi-an-tejados-faroles.jpg",
+   "alt": "Tejados y faroles del casco antiguo de Hội An",
+   "credit": "Cris Maturana"
+  },
+  {
+   "src": "/tour-vietnam-2027/hoi-an-casco-antiguo-dron.jpg",
+   "alt": "Casco antiguo de Hội An y el río Hoài desde el aire",
+   "credit": "Cris Maturana"
+  },
+  {
+   "src": "/tour-vietnam-2027/hoi-an-pescador-bote.jpg",
+   "alt": "Pescador con la captura del día en su bote de madera",
+   "credit": "Cris Maturana"
+  },
+  {
+   "src": "/tour-vietnam-2027/pescadora-bote-canasto-amanecer.jpg",
+   "alt": "Pescadora con su bote canasto al amanecer",
+   "credit": "Cris Maturana"
+  },
+  {
+   "src": "/tour-vietnam-2027/saigon-noche-aire-pexels.jpg",
+   "alt": "Saigón de noche y el río Sài Gòn desde el aire",
+   "credit": "Duy Nguyen · Pexels"
+  },
+  {
+   "src": "/tour-vietnam-2027/long-an-nenufares-aire-pexels.jpg",
+   "alt": "Cosecha de nenúfares desde el aire, delta del Mekong",
+   "credit": "Quang Nguyen Vinh · Pexels"
+  },
+  {
+   "src": "/tour-vietnam-2027/mekong-mercado-flotante-aire-pexels.jpg",
+   "alt": "Mercado flotante en el delta del Mekong desde el aire",
+   "credit": "Quang Nguyen Vinh · Pexels"
+  },
   {
    "src": "/tour-vietnam-2027/hmong-madre-retrato-1.jpg",
    "alt": "Joven madre hmong junto a la ventana de su casa en Mù Cang Chải",
@@ -432,11 +482,6 @@
    "credit": "Cris Maturana"
   },
   {
-   "src": "/tour-vietnam-2027/quang-phu-cau-incienso.jpg",
-   "alt": "Incienso secándose en la aldea de Quảng Phú Cầu",
-   "credit": "Trantuanviet · CC BY-SA 4.0"
-  },
-  {
    "src": "https://CrisMaturana.b-cdn.net/TRAVEL%26CULTURE-SELECTION/man-fishing-net-002.JPEG",
    "alt": "Pescador y su red al amanecer",
    "credit": "Cris Maturana"
@@ -452,11 +497,6 @@
    "credit": "Cris Maturana"
   },
   {
-   "src": "/tour-vietnam-2027/hanoi-vendedora.jpg",
-   "alt": "Vendedoras con canastos en el Barrio Antiguo de Hanói",
-   "credit": "yeowatzup · CC BY 2.0"
-  },
-  {
    "src": "https://CrisMaturana.b-cdn.net/TRAVEL%26CULTURE-SELECTION/DuyHaiSeleccion%40-4.JPG",
    "alt": "Botes canasto en la orilla",
    "credit": "Cris Maturana"
@@ -467,19 +507,9 @@
    "credit": "Cris Maturana"
   },
   {
-   "src": "/tour-vietnam-2027/suoi-giang-te.jpg",
-   "alt": "Árboles de té centenarios en Suối Giàng",
-   "credit": "Viethavvh · dominio público"
-  },
-  {
    "src": "https://CrisMaturana.b-cdn.net/TRAVEL%26CULTURE-SELECTION/man-fishing-net-004.JPEG",
    "alt": "Pescador del Thu Bồn",
    "credit": "Cris Maturana"
-  },
-  {
-   "src": "/tour-vietnam-2027/saigon-noche.jpg",
-   "alt": "Vendedora nocturna bajo la lluvia, Saigón",
-   "credit": "M Huy Photography · CC BY 2.0"
   },
   {
    "src": "https://CrisMaturana.b-cdn.net/Photo-Tours-Vietnam/OldTown-SELECTION/market-001.JPG",
@@ -551,7 +581,7 @@
   ],
   [
    "Tamaño del grupo",
-   "9 participantes (6 fotógrafos, 2 líderes de tour y 1 guía local)"
+   "10 personas (7 fotógrafos, 2 líderes de tour y 1 guía local)"
   ],
   [
    "Enfoque fotográfico",
@@ -559,7 +589,7 @@
   ],
   [
    "Transporte",
-   "Vehículo privado con aire acondicionado"
+   "Todos los traslados incluidos, en vehículos privados con aire acondicionado"
   ],
   [
    "Dificultad física",
@@ -567,7 +597,7 @@
   ],
   [
    "Alojamiento",
-   "Hoteles 4★ con desayuno, en habitación doble compartida (individual opcional), o las mejores alternativas disponibles en zonas remotas."
+   "Preferentemente hoteles 4★ y 5★, habitaciones individuales, o las mejores alternativas disponibles en zonas remotas."
   ]
  ],
  "P": {
@@ -765,6 +795,11 @@
    "src": "/tour-vietnam-2027/saigon-noche.jpg",
    "alt": "Vendedora nocturna bajo la lluvia, Saigón",
    "credit": "M Huy Photography · CC BY 2.0"
+  },
+  "lilyn": {
+   "src": "/tour-vietnam-2027/long-an-nenufares-aire-pexels.jpg",
+   "alt": "Cosecha de nenúfares desde el aire, delta del Mekong",
+   "credit": "Quang Nguyen Vinh · Pexels"
   }
  }
 }
